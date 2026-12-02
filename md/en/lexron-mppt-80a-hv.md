@@ -3,7 +3,7 @@ title: "Lexron 80A MPPT HV Charge Controller 12/24/36/48V | GESPA Energy"
 description: "Lexron 80 A MPPT HV solar charge controller for 12/24/36/48 V battery systems. Values from the product label; write to us for the full datasheet."
 canonical: https://www.gespaenerji.com/en/lexron-mppt-80a-hv.html
 lang: en
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -27,14 +27,14 @@ Price includes VAT.
 
 💳 Up to 12 monthly instalments by card (interest applies) — chosen on the payment page
 
-🚚 Shipping: **₺250** · Product + shipping: **₺10.350** · 2–5 working days
+🚚 Shipping: **₺250** · Product + shipping: **₺10.350** · dispatched within 2–5 business days
 
 [🛒 Add to cart](https://www.gespaenerji.com/en/sepet.html)
 
 [⚡ Buy it now](https://www.gespaenerji.com/en/sepet.html)
 [💬 Ask on WhatsApp](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22Lexron%2080%20A%20HV%20(15~230%20V)%20MPPT%20%C5%9Earj%20Kontrol%20Cihaz%C4%B1%2012%2F24%2F36%2F48%20V%22%20(GM-80AHV15230VMPP)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Flexron-mppt-80a-hv.html)
 
-- ⏱️ Estimated delivery after order confirmation: **2–5** business days.
+- ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
 - 🔒 Secure payment: iyzico / tami · invoice with every order
@@ -77,9 +77,9 @@ Values are taken from the product name and the label on the unit. For values suc
 What are PWM and MPPT? [Solar Glossary →](https://www.gespaenerji.com/en/sozluk.html#mppt)
 
 - Products are shipped by contracted courier to every province of Türkiye; delivery is not limited to Antalya.
-- Estimated delivery is 2–5 business days after order confirmation; the tracking number is sent via WhatsApp.
+- The product is handed to the courier within 2–5 business days after the payment reaches our account; the tracking number is sent via WhatsApp.
 - The shipping fee is added to the product price and shown separately in the cart; a shipping discount applies when you order more than one product. Prices include VAT.
-- Under distance-selling rules you may withdraw within 14 days of delivery; for a problem-free delivery the return shipping is paid by the buyer.
+- Under distance-selling rules you may withdraw within 14 days of delivery; return shipping is paid by us when sent with our contracted courier, and by the buyer if a different courier is chosen.
 - For damaged or defective goods all costs are ours — please inspect the parcel in front of the courier on delivery.
 - Optional on-site installation and training is offered in the Antalya region.
 

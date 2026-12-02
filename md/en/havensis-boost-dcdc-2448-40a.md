@@ -3,7 +3,7 @@ title: "Havensis BOOST DC-DC 40A Charger, 36/48V Battery | GESPA Energy"
 description: "Havensis BOOST DCDC-2448 40 A: DC-DC charger that charges a 36 and 48 V battery bank from a 12/24 V vehicle battery."
 canonical: https://www.gespaenerji.com/en/havensis-boost-dcdc-2448-40a.html
 lang: en
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -27,14 +27,14 @@ Price includes VAT.
 
 💳 Up to 12 monthly instalments by card (interest applies) — chosen on the payment page
 
-🚚 Shipping: **₺250** · Product + shipping: **₺10.450** · 2–5 working days
+🚚 Shipping: **₺250** · Product + shipping: **₺10.450** · dispatched within 2–5 business days
 
 [🛒 Add to cart](https://www.gespaenerji.com/en/sepet.html)
 
 [⚡ Buy it now](https://www.gespaenerji.com/en/sepet.html)
 [💬 Ask on WhatsApp](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22Havensis%20BOOST%20DCDC-2448%20DC-DC%20Ak%C3%BC%20%C5%9Earj%20Cihaz%C4%B1%2036%2F48%20V%2040%20A%22%20(DCDC-2448-40)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Fhavensis-boost-dcdc-2448-40a.html)
 
-- ⏱️ Estimated delivery after order confirmation: **2–5** business days.
+- ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
 - 🔒 Secure payment: iyzico / tami · invoice with every order
@@ -85,9 +85,9 @@ Values are taken from the manufacturer's (Havensis) product list. If you need a 
 What is a DC-DC battery charger? [Solar Glossary →](https://www.gespaenerji.com/en/sozluk.html#dc-dc-sarj)
 
 - Products are shipped by contracted courier to every province of Türkiye; delivery is not limited to Antalya.
-- Estimated delivery is 2–5 business days after order confirmation; the tracking number is sent via WhatsApp.
+- The product is handed to the courier within 2–5 business days after the payment reaches our account; the tracking number is sent via WhatsApp.
 - The shipping fee is added to the product price and shown separately in the cart; a shipping discount applies when you order more than one product. Prices include VAT.
-- Under distance-selling rules you may withdraw within 14 days of delivery; for a problem-free delivery the return shipping is paid by the buyer.
+- Under distance-selling rules you may withdraw within 14 days of delivery; return shipping is paid by us when sent with our contracted courier, and by the buyer if a different courier is chosen.
 - For damaged or defective goods all costs are ours — please inspect the parcel in front of the courier on delivery.
 - Optional on-site installation and training is offered in the Antalya region.
 

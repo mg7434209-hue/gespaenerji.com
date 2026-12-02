@@ -3,7 +3,7 @@ title: "Elektrikli Araç Güneş Dönüşümü — BOOST MPPT | GESPA"
 description: "Golf ve hizmet araçlarına güneş paneli dönüşümü. MS Teknik BOOST MPPT 24-72 V: AGM, jel, kurşun-asit ve lityum akü desteği, Bluetooth ile ayar."
 canonical: https://www.gespaenerji.com/elektrikli-arac-donusum.html
 lang: tr
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -29,14 +29,14 @@ KDV ve kargo dahil fiyattır.
 
 💳 Kredi kartına 12 aya kadar taksit (vade farkı uygulanır) — ödeme sayfasında seçilir
 
-🚚 Kargo ücretsiz — fiyata dahil · 2–5 iş günü
+🚚 Kargo ücretsiz — fiyata dahil · 2–5 iş günü içinde kargoya verilir
 
 [🛒 Sepete ekle](https://www.gespaenerji.com/sepet.html)
 
 [💬 WhatsApp'tan sor](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22MS%20Teknik%20BOOST%20MPPT%2024-72%20V%20%C5%9Earj%20Kontrol%20Cihaz%C4%B1%22%20(GES-EV-BOOST)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Felektrikli-arac-donusum.html)
 [❓ Aracıma uygun mu?](#sss)
 
-- ⏱️ Sipariş onayından sonra tahmini teslim: **2–5** iş günü.
+- ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **2 yıl**
 - 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura

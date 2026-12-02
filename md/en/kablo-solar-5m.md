@@ -3,7 +3,7 @@ title: "Solar Cable Set 5m Black + 5m Red | GESPA Energy"
 description: "Solar cable set, 5 m black + 5 m red, for connecting the panel to the charge controller."
 canonical: https://www.gespaenerji.com/en/kablo-solar-5m.html
 lang: en
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -27,14 +27,14 @@ Price includes VAT.
 
 💳 Up to 12 monthly instalments by card (interest applies) — chosen on the payment page
 
-🚚 Shipping: **₺250** · Product + shipping: **₺1.250** · 2–5 working days
+🚚 Shipping: **₺250** · Product + shipping: **₺1.250** · dispatched within 2–5 business days
 
 [🛒 Add to cart](https://www.gespaenerji.com/en/sepet.html)
 
 [⚡ Buy it now](https://www.gespaenerji.com/en/sepet.html)
 [💬 Ask on WhatsApp](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22Solar%20Kablo%20Tak%C4%B1m%C4%B1%20(5%20m%20Siyah%20%2B%205%20m%20K%C4%B1rm%C4%B1z%C4%B1)%22%20(GES-KBL-5M)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Fkablo-solar-5m.html)
 
-- ⏱️ Estimated delivery after order confirmation: **2–5** business days.
+- ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
 - 🔒 Secure payment: iyzico / tami · invoice with every order
@@ -53,9 +53,9 @@ The cable cross-section is 4 mm² or 6 mm² depending on stock; both suit these 
 What are MC4 and a string? [Solar Glossary →](https://www.gespaenerji.com/en/sozluk.html#mc4)
 
 - Products are shipped by contracted courier to every province of Türkiye; delivery is not limited to Antalya.
-- Estimated delivery is 2–5 business days after order confirmation; the tracking number is sent via WhatsApp.
+- The product is handed to the courier within 2–5 business days after the payment reaches our account; the tracking number is sent via WhatsApp.
 - The shipping fee is added to the product price and shown separately in the cart; a shipping discount applies when you order more than one product. Prices include VAT.
-- Under distance-selling rules you may withdraw within 14 days of delivery; for a problem-free delivery the return shipping is paid by the buyer.
+- Under distance-selling rules you may withdraw within 14 days of delivery; return shipping is paid by us when sent with our contracted courier, and by the buyer if a different courier is chosen.
 - For damaged or defective goods all costs are ours — please inspect the parcel in front of the courier on delivery.
 - Optional on-site installation and training is offered in the Antalya region.
 

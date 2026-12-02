@@ -255,7 +255,34 @@ assert.ok(/location\.hash/.test(fs.readFileSync(path.join(root,'odeme-sonuc.html
  t.cart.add('konut-baslangic',1);t.cart.add('teklif-urun',1);t.cart.setQty('set:kargo',2);
  assert.equal(t.cart.count(),1,'unknown or unpriced products are never added');
  t.cart.add('boost-mppt',2);t.cart.badge();assert.equal(t.cart.count(),3);assert.equal(t.badges[0].textContent,3,'badge shows the total quantity');
- for(const e of [run({}),run(undefined),run({'kit-2x540w':2})])assert.equal(e.io.writes,0,'a clean or missing cart is not rewritten on load');}
+ for(const e of [run({}),run(undefined),run({'kit-2x540w':2})])assert.equal(e.io.writes,0,'a clean or missing cart is not rewritten on load');
+ // Stock cap: a product with stock:1 ("Son 1 adet") can never sit in the cart twice.
+ const capSrc=src.slice(a,b+'\n    })();'.length)+';cart',capPk=[{id:'son-bir',price:10,stock:1},{id:'bol',price:10,stock:500},{id:'takipsiz',price:10}];
+ const capMem={'gespa-cart':JSON.stringify({'son-bir':4})};
+ const cap=require('node:vm').runInNewContext(capSrc,{localStorage:{getItem:k=>k in capMem?capMem[k]:null,setItem:(k,v)=>{capMem[k]=v;}},$$:()=>[],rawPkgOf:id=>capPk.find(p=>p.id===id)||null});
+ assert.equal(cap.read()['son-bir'],1,'a stored cart is cut back to the stock on load');
+ cap.add('son-bir',2);cap.setQty('son-bir',5);assert.equal(cap.read()['son-bir'],1,'add and setQty stop at the stock');
+ cap.add('bol',600);cap.add('takipsiz',600);assert.equal(cap.read().bol,99);assert.equal(cap.read().takipsiz,99,'99 stays the ceiling when stock is larger or untracked');
+ cap.clear();assert.equal(cap.count(),0,'cart.clear empties the cart');}
+// Checkout (sepet.html): the discount badge names the payment method it belongs to, the form helps
+// autofill and explains the ID field, the typed values survive a reload without the ID number, and
+// product pages repeat the binding policy pages instead of contradicting them.
+{const mj=fs.readFileSync(path.join(root,'assets/main.js'),'utf8'),sp=fs.readFileSync(path.join(root,'sepet.html'),'utf8'),sv=fs.readFileSync(path.join(root,'server.js'),'utf8');
+ assert.ok(!/Sepette %|off in cart|im Warenkorb", "−|indirimle al/.test(mj),'no badge promises a discount "in the cart"');
+ assert.ok(/return L\("Havale\/EFT'de %" \+ pct \+ " indirim"/.test(mj)&&(mj.match(/havaleBadge\((pct|cartPct)\)/g)||[]).length===3,'badge wording comes from one function and the config rate');
+ for(const a of ['name="ad" autocomplete="name"','type="tel" inputmode="tel" autocomplete="tel"','autocomplete="email"','autocomplete="address-level1"','autocomplete="street-address"','name="website" class="lead-hp"','id="payTcknHelp"','class="ord-ident"','data-c-text="registry.mersis"','data-c-text="registry.taxNo"'])assert.ok(sp.includes(a),'sepet.html: '+a);
+ assert.ok(/name="odeme" value="havale" checked/.test(sp)&&!/WhatsApp ile tamamla/.test(sp+mj),'havale stays preselected; the button no longer says the order goes through WhatsApp');
+ const memf=(mj.match(/MEMF = \[([^\]]*)\]/)||[])[1]||'';assert.ok(/"ad", "tel"/.test(memf)&&!/tckn|firma|vd|kart/.test(memf),'the ID number is never written to sessionStorage');
+ assert.ok(/fetch\("\/api\/order\/havale"/.test(mj)&&mj.indexOf('cart.clear();')>mj.indexOf('fetch("/api/order/havale"'),'the cart is emptied only after the server answered');
+ const cp=fs.readFileSync(path.join(root,'cerez-politikasi.html'),'utf8');for(const k of ['gespa-ord-form','gespa-ord-last'])assert.ok(mj.includes('"'+k+'"')&&cp.includes(k),'storage key '+k+' is listed in the cookie policy');
+ assert.ok(/checkout_open\|pay_method_havale\|pay_method_kart\|submit_try\|form_error\)\$/.test(sv)&&!/\|(order_havale|pay_start|pay_ok|pay_fail)[|)]/.test((sv.match(/if \(!\/\^\(wa\|tel[^\n]*/)||[''])[0]),'server-side counters are not accepted from the browser');
+ assert.ok(/PAY_PENDING_MS = \+process\.env\.PAY_PENDING_MS \|\| 30 \* 60 \* 1000/.test(sv)&&!/cron/i.test(fs.readFileSync(path.join(root,'railway.json'),'utf8')),'pending card payments are watched by an in-process timer');
+ const it=fs.readFileSync(path.join(root,'iade-teslimat.html'),'utf8');
+ assert.ok(/iş günü<\/strong> içinde kargoya verilir/.test(it)&&it.includes('iade kargo bedeli tarafımıza aittir'),'binding policy sentences are in place');
+ const sbc={window:{}};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),sbc);const cfgAll=sbc.window.GESPA.config;
+ for(const p of cfgAll.packages.filter(p=>p.url&&p.price!=null)){const h=fs.readFileSync(path.join(root,p.url),'utf8');
+  assert.ok(!/tahmini teslim|sorunsuz teslim edilen üründe iade kargo ücreti alıcıya aittir/.test(h),p.url+' does not contradict the delivery/return policy');
+  assert.ok(!/"transitTime"/.test(h),p.url+': the 2–5 day figure is a dispatch time, not a transit time');}}
 // Payment link amounts: Turkish writing wins ("120.000" is 120 thousand, not 120 TL), link t= values
 // are plain JS numbers. The link generator (admin.html) and the payment page share ONE rule.
 {const grab=(src,f)=>{const m=src.match(/function parseTL\(v\) \{[\s\S]*?\n\s*\}\n/);assert.ok(m,f+' parseTL');return m[0].replace(/\s+/g,' ').trim();};
@@ -479,7 +506,7 @@ console.log('Analytics: consent gate, exact AI source attribution and contact pa
   assert.equal((uk.match(/name="ilgi"/g)||[]).length,6,'six product interests');assert.equal((uk.match(/<option value="/g)||[]).length,5,'five professions');
   assert.ok(uk.includes('<a href="/kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>')&&/toplu alım fiyat listesi ve stok bilgisi için sizi arayalım/.test(uk)&&uk.includes('href="usta-cep-karti.html"'),'sign-up: consent line, the only promise, link to the card');
   const srv=fs.readFileSync(path.join(root,'server.js'),'utf8');for(const k of [...uk.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]).concat([...uk.matchAll(/name="ilgi" value="([^"]+)"/g)].map(m=>m[1])))assert.ok(new RegExp('"'+k+'": "').test(srv),'server accepts form value '+k);
-  assert.ok(/kaynak: "usta"/.test(ustaSrc)&&/usta_open/.test(ustaSrc)&&/usta_open\)\$/.test(srv)&&/usta_open/.test(fs.readFileSync(path.join(root,'admin.html'),'utf8')),'form posts as source usta; usta_open is tracked, whitelisted and shown in admin');
+  assert.ok(/kaynak: "usta"/.test(ustaSrc)&&/usta_open/.test(ustaSrc)&&/\|usta_open[|)]/.test(srv)&&/usta_open/.test(fs.readFileSync(path.join(root,'admin.html'),'utf8')),'form posts as source usta; usta_open is tracked, whitelisted and shown in admin');
   assert.equal((pg.match(/<a class="usta-link" href="usta-kaydi\.html">/g)||[]).length,toolIds.length,'every tool line links to the sign-up page');}
  // "Can I run this device on solar" pages: one per appliance that exists in config.builder.appliances; every number on the page is the
  // calculator's output for the prefilled values; a device missing from config (kombi) gets NO wattage; no promises, prices or savings.
@@ -730,6 +757,48 @@ server.stdout.on('data',async d=>{
    assert.deepEqual(u.ilgi,['Panel','Akü','Şarj kontrol'],'interests: listed values only, no duplicates');assert.equal(u.ilce,'Antalya / Manavgat');assert.equal(u.wa,'905321112233');assert.ok(!('ekstra' in u)&&u.not==='Aylık 20 panel','no unlisted field is stored');
    const ev=await fetch(B+'/api/ev',{method:'POST',headers:UA,body:JSON.stringify({t:'act',id:'usta_open'})});await ev.text();
    const st=await (await fetch(B+'/api/stats',{method:'POST',body:JSON.stringify({pass:ADMIN_TEST_PASS})})).json();assert.ok(Object.values(st.days).some(d=>d.act&&d.act.usta_open>=1),'usta_open act event is counted');}
+  // Havale/EFT order (sepet.html → /api/order/havale): the order is recorded on the server with a number
+  // BEFORE the customer is told anything. Totals come from the server only; stock caps the quantity.
+  {const post=(b,ip)=>fetch(B+'/api/order/havale',{method:'POST',headers:{...UA,'X-Forwarded-For':ip||'203.0.113.90'},body:typeof b==='string'?b:JSON.stringify(b)});
+   const sbx={window:{}};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),sbx);const C=sbx.window.GESPA.config;
+   const list=p=>p.currency==='USD'?kur.tlRound(p.price*C.usdTry):p.price,pct=p=>(p.discountPct!=null?p.discountPct:C.cartDiscountPct)||0;
+   const hav=p=>p.noCartDiscount?list(p):Math.min(list(p),Math.round(list(p)*(100-pct(p))/100/50)*50);
+   const buyer={ad:'Zeynep Gizli',tel:'0533 444 55 66',eposta:'',il:'Antalya / Manavgat',adres:'Örnek Mah. 5 Sok. No 7'};
+   const one=C.packages.find(p=>p.stock===1&&p.price!=null),paid=C.packages.find(p=>p.price!=null&&p.stock!==0&&!p.bulk&&!p.noCartDiscount&&C.shipCalc([{id:p.id,qty:1}],{listTL:list(p)}).total>0&&hav(p)<list(p));
+   assert.ok(one&&paid,'config has a last-unit product and a product with paid shipping');
+   let r=await post('{bozuk');assert.equal(r.status,400,'broken JSON');await r.text();
+   r=await post({items:[{id:one.id,qty:1}],buyer,ms:200});assert.equal(r.status,400,'three-second rule');await r.text();
+   r=await post({items:[{id:'yok-boyle-urun',qty:1}],buyer,ms:5000});assert.equal(r.status,400,'unknown product');await r.text();
+   r=await post({items:[{id:one.id,qty:1}],buyer:{...buyer,tel:'12345'},ms:5000});assert.equal(r.status,400);assert.equal((await r.json()).field,'tel','bad phone names the field');
+   r=await post({items:[{id:one.id,qty:1}],buyer:{...buyer,adres:''},ms:5000});assert.equal(r.status,400);assert.equal((await r.json()).field,'adres');
+   r=await post({items:[{id:one.id,qty:1}],buyer,ms:5000,website:'http://spam'});assert.equal(r.status,200);assert.ok(!('no' in await r.json()),'honeypot: accepted silently, no order');
+   const before=Object.keys(JSON.parse(fs.readFileSync(path.join(TEST_DATA,'orders.json'),'utf8'))).length;assert.equal(before,1,'nothing stored so far');
+   // Tampered totals and a quantity above the stock: both ignored.
+   r=await post({items:[{id:one.id,qty:2},{id:one.id,qty:3}],buyer,ms:5000,totalTL:1,expectTL:1,goodsTL:1,shipTL:-500,not:'Kapıya bırakın',tckn:'12345678901'});assert.equal(r.status,200);
+   const j=await r.json();assert.ok(j.ok&&/^GES[0-9A-Z]+$/.test(j.no),'order number returned');
+   const sh1=C.shipCalc([{id:one.id,qty:1}],{listTL:list(one)}).total;assert.equal(j.totalTL,hav(one)+sh1,'server total: havale price for ONE unit plus shipping');
+   const rec=JSON.parse(fs.readFileSync(path.join(TEST_DATA,'orders.json'),'utf8'))['havale:'+j.no];
+   assert.ok(rec&&rec.status==='havale-bekliyor'&&rec.method==='havale'&&rec.conversationId===j.no,'record stored with status');
+   assert.equal(rec.items.length,1);assert.equal(rec.items[0].qty,1,'quantity capped at stock');assert.equal(rec.totalTL,j.totalTL);assert.equal(rec.buyer.tel,'0533 444 55 66');assert.ok(!('tckn' in rec)&&!('tckn' in rec.buyer)&&rec.not==='Kapıya bırakın','only listed fields are stored');
+   // Shipping is charged in full (the discount never applies to it); pick-up removes it.
+   r=await post({items:[{id:paid.id,qty:1}],buyer,ms:5000},'203.0.113.91');const j2=await r.json(),sh2=C.shipCalc([{id:paid.id,qty:1}],{listTL:list(paid)}).total;
+   assert.equal(j2.totalTL,hav(paid)+sh2,'discounted goods + undiscounted shipping');assert.equal(j2.shipTL,sh2);
+   r=await post({items:[{id:paid.id,qty:1}],buyer,ms:5000,teslim:'isyeri'},'203.0.113.91');const j3=await r.json();assert.equal(j3.totalTL,hav(paid),'pick-up: no shipping');assert.notEqual(j3.no,j2.no,'numbers are unique');
+   r=await post({items:[{id:paid.id,qty:1}],buyer,ms:5000},'203.0.113.91');assert.equal(r.status,200);await r.text();
+   r=await post({items:[{id:paid.id,qty:1}],buyer,ms:5000},'203.0.113.91');assert.equal(r.status,429,'same limits as /api/lead: 3 per 10 minutes');await r.text();
+   // Funnel: browser steps are counted, order_havale only by the server (a browser cannot inflate it).
+   for(const id of ['checkout_open','pay_method_kart','submit_try','form_error','order_havale','pay_ok']){const e=await fetch(B+'/api/ev',{method:'POST',headers:UA,body:JSON.stringify({t:'act',id})});await e.text();}
+   const st=await (await fetch(B+'/api/stats',{method:'POST',body:JSON.stringify({pass:ADMIN_TEST_PASS})})).json(),act=st.days[st.today].act;
+   assert.ok(act.checkout_open===1&&act.pay_method_kart===1&&act.submit_try===1&&act.form_error===1,'checkout steps counted');assert.equal(act.order_havale,4,'one count per stored order');assert.ok(!act.pay_ok,'pay_ok cannot be sent by a browser');
+   // Admin list: number, status, total, method and the contact as for leads — no ID number, no e-mail.
+   r=await fetch(B+'/api/orders',{method:'POST',headers:{'X-Forwarded-For':'203.0.113.92'},body:JSON.stringify({pass:'yanlis'})});assert.equal(r.status,403,'orders need the admin password');await r.text();
+   let ol=(await (await fetch(B+'/api/orders',{method:'POST',body:JSON.stringify({pass:ADMIN_TEST_PASS})})).json()).orders;
+   const mine=ol.find(o=>o.no===j.no);assert.ok(mine&&mine.method==='havale'&&mine.status==='havale-bekliyor'&&mine.totalTL===j.totalTL&&mine.wa==='905334445566'&&mine.ad==='Zeynep Gizli','order listed');
+   assert.ok(ol.some(o=>o.no==='GSP-TEST-1'&&o.method==='kart'&&o.status==='paid')&&!/12345678901|ayse@example/.test(JSON.stringify(ol)),'card orders are listed too; ID number and e-mail stay out');
+   ol=(await (await fetch(B+'/api/orders',{method:'POST',body:JSON.stringify({pass:ADMIN_TEST_PASS,paid:j.no})})).json()).orders;assert.equal(ol.find(o=>o.no===j.no).status,'havale-odendi','"payment arrived" mark');
+   // Card path without provider keys answers with a clear message instead of hanging.
+   r=await fetch(B+'/api/pay/checkout',{method:'POST',headers:UA,body:JSON.stringify({items:[{id:one.id,qty:1}],buyer})});assert.equal(r.status,503);assert.ok((await r.json()).error,'card payment closed message');
+   assert.ok(logs.includes('havale siparişi kaydedildi '+j.no)&&!/0533 444|05334445566|Zeynep|Örnek Mah|Kapıya bırakın/.test(logs),'the log carries the order number only — no name, phone or address');}
   for(const u of ['/data/leads.json','/data/chats.json'])assert.equal((await fetch(B+u)).status,404,u+' not public');
   assert.ok(ex2.stats&&ex2.stats.days[stj.today]&&ex2.stats.days[stj.today].v===1,'stats travel with the visitor counter on redeploy handoff');
   // Payment receipt token: the receipt opens WITHOUT a server-side order record (Railway without a

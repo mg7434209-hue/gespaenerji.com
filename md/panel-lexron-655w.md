@@ -3,7 +3,7 @@ title: "Lexron 655 W TOPCon Güneş Paneli Fiyatı | GESPA Enerji"
 description: "Lexron 655 W TOPCon Güneş Paneli: Voc 50,34 V, 2382 × 1134 mm, 31 kg. Çatı ve arazi sistemleri, yüksek güç gerektiren kurulumlar için. Tüm Türkiye'ye kargo."
 canonical: https://www.gespaenerji.com/panel-lexron-655w.html
 lang: tr
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -27,14 +27,14 @@ KDV dahil fiyattır.
 
 💳 Kredi kartına 12 aya kadar taksit (vade farkı uygulanır) — ödeme sayfasında seçilir
 
-🚚 Kargo: **₺700** · 2 adet: **₺1.000** · Ürün + kargo: **₺10.700** · 2–5 iş günü
+🚚 Kargo: **₺700** · 2 adet: **₺1.000** · Ürün + kargo: **₺10.700** · 2–5 iş günü içinde kargoya verilir
 
 [🛒 Sepete ekle](https://www.gespaenerji.com/sepet.html)
 
 [⚡ Hemen satın al](https://www.gespaenerji.com/sepet.html)
 [💬 WhatsApp'tan sor](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22Lexron%20655%20W%20TOPCon%20G%C3%BCne%C5%9F%20Paneli%22%20(GES-PNL-655)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Fpanel-lexron-655w.html)
 
-- ⏱️ Sipariş onayından sonra tahmini teslim: **2–5** iş günü.
+- ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **12 yıl ürün · 30 yıl güç**
 - 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura
@@ -80,9 +80,9 @@ Değerler üreticinin teknik künyesinden alınmıştır. Künyede olmayan bir d
 Voc, Isc ve monokristal nedir? [GES Sözlüğü →](https://www.gespaenerji.com/sozluk.html#voc-isc)
 
 - Ürünler Türkiye'nin her iline anlaşmalı kargo ile gönderilir; teslimat için Antalya şartı yoktur.
-- Sipariş onayından sonra tahmini teslim süresi 2–5 iş günüdür; kargo takip numarası WhatsApp'tan iletilir.
+- Ödemenin hesabımıza geçmesinden itibaren ürün 2–5 iş günü içinde kargoya verilir; kargo takip numarası WhatsApp'tan iletilir.
 - Kargo ücreti ürün fiyatına eklenir ve sepette ayrıca gösterilir; birden fazla üründe kargoda indirim uygulanır. Fiyatlara KDV dahildir.
-- Mesafeli satış mevzuatı gereği teslim tarihinden itibaren 14 gün içinde cayma hakkınız vardır; sorunsuz teslim edilen üründe iade kargo ücreti alıcıya aittir.
+- Mesafeli satış mevzuatı gereği teslim tarihinden itibaren 14 gün içinde cayma hakkınız vardır; anlaşmalı kargo firmamızla yapılan iadede iade kargo bedeli bize, farklı bir kargo firması tercih edilirse alıcıya aittir.
 - Hasarlı veya ayıplı üründe tüm masraflar bize aittir — kargoyu teslim alırken paketi görevli önünde kontrol edin.
 - Antalya bölgesinde isteğe bağlı yerinde kurulum ve kullanım eğitimi sunulur.
 

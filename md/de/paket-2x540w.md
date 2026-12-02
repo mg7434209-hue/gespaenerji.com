@@ -3,7 +3,7 @@ title: "Solarsystem 2×540 W — LiFePO₄-Batterie | GESPA Energy"
 description: "2×540-W-Module + große Power-Box mit LiFePO₄-Batterie + Kabel: komplettes mobiles Solarsystem für Kühlschrank, TV, Wasch- und Spülmaschine."
 canonical: https://www.gespaenerji.com/de/paket-2x540w.html
 lang: de
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -27,14 +27,14 @@ Preis inkl. MwSt.
 
 💳 Bis zu 12 Monatsraten per Karte (mit Zinsaufschlag) — auf der Zahlungsseite wählbar
 
-🚚 Versand kostenlos · 2–5 Werktage
+🚚 Versand kostenlos · Versand innerhalb von 2–5 Werktagen
 
 [🛒 In den Warenkorb](https://www.gespaenerji.com/de/sepet.html)
 
 [💬 Per WhatsApp fragen](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22Tam%20Kapsaml%C4%B1%20G%C3%BCne%C5%9F%20Enerjisi%20Sistemi%22%20(GES-KIT-2X540)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Fpaket-2x540w.html)
 [🧮 Passt es zu mir?](https://www.gespaenerji.com/de/hesaplayici.html)
 
-- ⏱️ Voraussichtliche Lieferung nach Bestellbestätigung: **2–5** Werktage.
+- ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
 - 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
@@ -82,9 +82,9 @@ Der Lieferumfang kommt in einem Karton, alle Teile aufeinander abgestimmt.
 Was bedeuten PERC, Halbzellen, MPPT und LiFePO₄? [Solar-Glossar →](https://www.gespaenerji.com/de/sozluk.html#perc)
 
 - Die Produkte werden per Vertragsspedition in alle Provinzen der Türkei geliefert; die Lieferung ist nicht auf Antalya beschränkt.
-- Die Lieferzeit beträgt ca. 2–5 Werktage nach Bestellbestätigung; die Sendungsnummer kommt per WhatsApp.
+- Die Ware wird innerhalb von 2–5 Werktagen nach Zahlungseingang dem Versand übergeben; die Sendungsnummer kommt per WhatsApp.
 - Die Versandkosten werden zum Produktpreis addiert und im Warenkorb separat ausgewiesen; bei mehreren Produkten gibt es einen Versandrabatt. Preise inkl. MwSt.
-- Nach Fernabsatzrecht können Sie binnen 14 Tagen ab Lieferung widerrufen; bei einwandfreier Lieferung trägt der Käufer die Rücksendekosten.
+- Nach Fernabsatzrecht können Sie binnen 14 Tagen ab Lieferung widerrufen; die Rücksendekosten tragen wir bei Versand mit unserem Vertragskurier, bei einem anderen Kurier der Käufer.
 - Bei beschädigter oder mangelhafter Ware tragen wir alle Kosten — bitte prüfen Sie das Paket bei der Übergabe vor dem Zusteller.
 - In der Region Antalya bieten wir optional Vor-Ort-Montage und Einweisung an.
 

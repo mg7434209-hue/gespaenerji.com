@@ -3,7 +3,7 @@ title: "Frequently Asked Questions — Solar Power, Orders and Installation"
 description: "Answers about solar power plants, batteries, EV solar conversion, ordering, shipping, payment and installation in one place. GESPA Energy, Manavgat / Antalya."
 canonical: https://www.gespaenerji.com/en/sss.html
 lang: en
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -255,7 +255,7 @@ Products are shipped by contracted courier to every province of Türkiye. The sh
 
 Panels ship in pairs: for panels of 460 W and above, 1 pc ₺700, 2 pcs ₺1,000; for panels below 460 W, 1 pc ₺500, 2 pcs ₺750. With 2 or more different products in the cart, 20% is taken off the total shipping fee; shipping is free on orders with a product total of ₺50,000 or more. If you collect your order from our premises in Manavgat, no shipping fee is charged. The bank-transfer discount does not apply to the shipping fee.
 
-Estimated delivery after order confirmation: **2–5** business days.
+Dispatch after your payment reaches our account: **2–5** business days.
 
 ### Which payment methods can I use?
 

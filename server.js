@@ -303,7 +303,9 @@ function handleEvent(req, res) {
       } else if (b.t === "act") {
         // Dönüşüm hunisi: WhatsApp / telefon tıklaması, asistanın açılması, davet balonu
         const k = String(b.id || "");
-        if (!/^(wa|tel|chat_open|nudge|cb_open|ai_ok|ai_no|usta_open)$/.test(k)) return;
+        // Sipariş hunisinin istemci adımları da buradadır; order_havale ve pay_*
+        // sayaçlarını YALNIZ sunucu artırır (actBump), istemciden kabul edilmez.
+        if (!/^(wa|tel|chat_open|nudge|cb_open|ai_ok|ai_no|usta_open|checkout_open|pay_method_havale|pay_method_kart|submit_try|form_error)$/.test(k)) return;
         day.act[k] = (+day.act[k] || 0) + 1;
         saveStats();
       } else if (b.t === "view" || b.t === "cart") {
@@ -837,6 +839,47 @@ function pkgListTL(p, cfg, qty) {
   const bulk = p.bulk && p.bulk.price != null && qty >= (p.bulk.min || 0);
   const base = bulk ? p.bulk.price : p.price;
   return p.currency === "USD" ? kur.tlRound(base * RATE) : base;
+}
+
+// Havale/EFT birim fiyatı — assets/main.js pkgUnit().cart ve build.js havaleTL ile
+// AYNI kural: net fiyatlı üründe (noCartDiscount) indirim yok; oran ürünün
+// discountPct'i, yoksa cartDiscountPct; 50'ye yuvarlanır ve listeyi asla geçmez.
+function pkgHavaleTL(p, cfg, qty) {
+  const tl = pkgListTL(p, cfg, qty);
+  if (p.noCartDiscount) return tl;
+  const pct = (p.discountPct != null ? p.discountPct : cfg.cartDiscountPct) || 0;
+  return Math.min(tl, Math.round(tl * (100 - pct) / 100 / 50) * 50);
+}
+// Sepet kalemleri (kart ve havale AYNI süzgeç): tanınmayan, fiyatsız ve tükenmiş
+// ürün atılır; aynı ürün iki satırda gelirse birleştirilir; adet 99'u ve ürünün
+// `stock` adedini (sayıysa) aşamaz — "Son 1 adet" üründen 2 tane satılmaz.
+function basketLines(cfg, items) {
+  const qtyOf = {}, order = [];
+  (Array.isArray(items) ? items : []).slice(0, 60).forEach((it) => {
+    const id = String((it && it.id) || "");
+    const q = parseInt(it && it.qty, 10) || 0;
+    if (!id || q < 1) return;
+    if (!(id in qtyOf)) { qtyOf[id] = 0; order.push(id); }
+    qtyOf[id] += q;
+  });
+  const lines = [];
+  order.forEach((id) => {
+    const p = (cfg.packages || []).find((x) => x.id === id);
+    if (!p || p.price == null || p.stock === 0) return;   // stock:0 = tükendi
+    let qty = Math.max(1, Math.min(99, qtyOf[id]));
+    if (typeof p.stock === "number" && p.stock > 0) qty = Math.min(qty, p.stock);
+    lines.push({ p, qty, unit: pkgListTL(p, cfg, qty) });
+  });
+  return lines;
+}
+function kargoText(sh) {
+  return sh.free === "pickup" ? "İşyerinden teslim (kargo yok)"
+    : sh.free === "esik" ? "Ücretsiz (sipariş tutarı eşiğin üzerinde)"
+    : sh.free === "dahil" ? "Ücretsiz (fiyata dahil)" : "";
+}
+// Sipariş hunisi sayacı (anonim, günlük; /api/ev ile AYNI depo).
+function actBump(k) {
+  try { const d = statsDay(dayKey()); d.act[k] = (+d.act[k] || 0) + 1; saveStats(); } catch (e) {}
 }
 
 // Fiyat biçimi — resmî SDK ile aynı: tam sayıya ".0" eklenir ("50" -> "50.0").
@@ -1938,6 +1981,134 @@ function siteOrigin(req) {
 // yönlendirir ve (başarılıysa) iki e-postayı gönderir. iyzico ve tami dönüşleri
 // AYNI fonksiyonu kullanır; sağlayıcıya özel alanlar `fields` ile gelir.
 // key = sipariş kaydının anahtarı (iyzico token'ı / tami orderId).
+// ---- Havale/EFT siparişi — POST /api/order/havale ----
+// Sepetteki havale seçeneği eskiden yalnız WhatsApp penceresi açıyordu: sunucuda
+// kayıt, sipariş numarası ve bildirim yoktu; WhatsApp açılmazsa sipariş kayboluyordu.
+// Artık sipariş ÖNCE burada kaydedilir (durum "havale-bekliyor"), işletmeye e-posta
+// gider ve sayfa numarayı gösterir. Tutar kart yoluyla AYNI kalemlerden sunucuda
+// hesaplanır (basketLines + cfg.shipCalc); havale indirimi burada uygulanır, kargoya
+// uygulanmaz; istemcinin gönderdiği hiçbir tutar okunmaz.
+// Spam: /api/lead ile aynı kurallar — gizli `website` alanı doluysa sessizce kabul
+// edilip atılır, form 3 sn'den önce gönderilemez, IP başına 10 dk'da 3 / günde 10.
+// KVKK: alıcı bilgisi yalnız sipariş kaydında ve işletmeye giden e-postadadır;
+// log'a yalnız sipariş numarası yazılır.
+const orderHits = new Map();
+function havaleOrder(req, res) {
+  readBody(req, 16 * 1024, (raw) => {
+    let b; try { b = JSON.parse(raw); } catch (e) { return sendJson(res, 400, { error: "Geçersiz istek." }); }
+    if (!b || typeof b !== "object") return sendJson(res, 400, { error: "Geçersiz istek." });
+    if (String(b.website || "").trim()) return sendJson(res, 200, { ok: true });
+    if (!(+b.ms >= 3000)) return sendJson(res, 400, { error: "Lütfen birkaç saniye sonra tekrar deneyin.", retry: true });
+    let cfg; try { cfg = SITE_CFG || (SITE_CFG = loadSiteConfig()); } catch (e) { return sendJson(res, 500, { error: "Sunucu yapılandırması okunamadı." }); }
+    const lines = basketLines(cfg, b.items);
+    if (!lines.length) return sendJson(res, 400, { error: "Sepet boş veya ürünler tanınamadı.", field: "sepet" });
+    const buyer = (b.buyer && typeof b.buyer === "object") ? b.buyer : {};
+    const ad = qaClean(buyer.ad, 80).replace(/\n/g, " ");
+    const tel = String(buyer.tel || "").replace(/[^\d+ ]/g, "").trim().slice(0, 20);
+    const il = qaClean(buyer.il, 80).replace(/\n/g, " ");
+    const adres = qaClean(buyer.adres, 400);
+    const eposta = String(buyer.eposta || "").trim().slice(0, 120);
+    if (ad.length < 2) return sendJson(res, 400, { error: "Ad soyad gerekli.", field: "ad" });
+    if (tel.replace(/\D/g, "").length < 10) return sendJson(res, 400, { error: "Telefon numarası en az 10 haneli olmalıdır.", field: "tel" });
+    if (eposta && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta)) return sendJson(res, 400, { error: "E-posta adresi geçersiz.", field: "eposta" });
+    if (il.length < 2) return sendJson(res, 400, { error: "İl / ilçe gerekli.", field: "il" });
+    if (adres.length < 5) return sendJson(res, 400, { error: "Teslimat adresi gerekli.", field: "adres" });
+    const ip = clientIp(req);
+    const day = recentHits(orderHits, ip, 24 * 60 * 60 * 1000);
+    if (day.filter((t) => Date.now() - t < 10 * 60 * 1000).length >= 3 || day.length >= 10) {
+      return sendJson(res, 429, { error: "Kısa sürede çok fazla sipariş gönderimi; biraz sonra tekrar deneyin.", retry: true });
+    }
+    orderHits.set(ip, day.concat(Date.now()));
+    const pickup = b.teslim === "isyeri";
+    const listTL = lines.reduce((a, l) => a + l.unit * l.qty, 0);
+    const goods = lines.reduce((a, l) => a + pkgHavaleTL(l.p, cfg, l.qty) * l.qty, 0);
+    // Kargo: kart yoluyla AYNI çağrı — eşik LİSTE tutarına göredir, indirim kargoya uygulanmaz.
+    const sh = cfg.shipCalc ? cfg.shipCalc(lines.map((l) => ({ id: l.p.id, qty: l.qty })), { pickup: pickup, listTL: listTL }) : { total: 0, free: "dahil" };
+    const shipTL = sh.total;
+    const total = goods + shipTL;
+    const all = readOrders();
+    let no = "GES" + Date.now().toString(36).toUpperCase();
+    while (all["havale:" + no]) no += "X";
+    const rec = {
+      conversationId: no, method: "havale", status: "havale-bekliyor", createdAt: new Date().toISOString(),
+      totalTL: total, listTL: listTL, discountTL: listTL - goods, shipTL: shipTL,
+      items: lines.map((l) => ({ id: l.p.id, qty: l.qty, unitTL: pkgHavaleTL(l.p, cfg, l.qty) })),
+      buyer: { ad: ad, tel: tel, eposta: eposta, il: il, adres: adres },
+      kargo: kargoText(sh) || ("₺" + shipTL + " — havale tutarına dahil" + (sh.disc ? " (çoklu ürün indirimi −₺" + sh.disc + ")" : "")),
+      not: qaClean(b.not, 600), lang: qaClean(b.lang, 2)
+    };
+    writeOrder("havale:" + no, rec);
+    actBump("order_havale");
+    console.log("sipariş: havale siparişi kaydedildi " + no);
+    sendJson(res, 200, { ok: true, no: no, totalTL: total, goodsTL: goods, shipTL: shipTL, listTL: listTL });
+    // E-posta yanıttan SONRA: müşteri SMTP'yi beklemez, hata siparişi etkilemez.
+    try {
+      if (mailReady()) sendMail(SMTP.to || SMTP.user, "Havale siparişi ₺" + money(total) + " — " + no, havaleMailBody(rec), (e) => {
+        if (e) { console.warn("havale sipariş e-postası gönderilemedi:", e.message); writeOrder("havale:" + no, { mailErr: e.message }); }
+      });
+    } catch (e) { console.warn("havale sipariş e-postası kurulamadı:", e && e.message); }
+  });
+}
+function buyerMailLines(o) {
+  const b = (o && o.buyer) || {};
+  const L = ["Ad Soyad  : " + (b.ad || "-"), "Telefon   : " + (b.tel || "-")];
+  if (b.tel) L.push("WhatsApp  : https://wa.me/" + waDigits(b.tel));
+  if (b.eposta) L.push("E-posta   : " + b.eposta);
+  L.push("İl/İlçe   : " + (b.il || "-"), "Adres     : " + (b.adres || "-"));
+  return L;
+}
+function itemMailLines(o) {
+  return orderLines(o).map((l, i) => (i + 1) + ") " + l.name + " × " + l.qty + (l.unitTL != null ? " = ₺" + money(l.unitTL * l.qty) : "") +
+    (l.members ? "\n     · " + l.members.join("\n     · ") : ""));
+}
+function havaleMailBody(o) {
+  const L = ["YENİ SİPARİŞ — Havale/EFT (ödeme BEKLENİYOR)", "",
+    "Sipariş no    : " + o.conversationId, "Tarih         : " + trTime(o.createdAt),
+    "Ödenecek      : ₺" + money(o.totalTL),
+    "Liste toplamı : ₺" + money(o.listTL) + (o.discountTL ? "  (havale indirimi −₺" + money(o.discountTL) + ")" : ""),
+    "Kargo         : " + (o.kargo || "-"), "", "--- ÜRÜNLER (havale birim fiyatıyla) ---"]
+    .concat(itemMailLines(o), ["", "--- MÜŞTERİ ---"], buyerMailLines(o));
+  if (o.not) L.push("", "Not: " + o.not);
+  L.push("", "Müşteriye sipariş numarası ve hesap bilgisi sayfada gösterildi; açıklamaya numarayı yazması istendi.",
+    "Havale hesaba geçince admin panelindeki Siparişler listesinden \"Ödeme geldi\" olarak işaretleyin.");
+  return L.join("\n");
+}
+// Kart ödemesi tamamlanmadı: başarısız dönen ya da başlatıldıktan PAY_PENDING_MS
+// (30 dk) sonra hâlâ sonuçlanmamış sipariş işletmeye bildirilir ki müşteri aranabilsin.
+function cardTroubleMail(key, o, why) {
+  if (!mailReady() || !o) return;
+  const L = [why === "pending" ? "KART ÖDEMESİ TAMAMLANMADI — başlatıldı, " + Math.round(PAY_PENDING_MS / 60000) + " dakikadır sonuç yok" : "KART ÖDEMESİ BAŞARISIZ", "",
+    "Sipariş no : " + (o.conversationId || "-"), "Başlangıç  : " + trTime(o.createdAt),
+    "Tutar      : ₺" + money(o.totalTL)];
+  if (why !== "pending" && (o.errorMessage || o.errorCode)) L.push("Hata       : " + (o.errorMessage || "-") + (o.errorCode ? " (kod: " + o.errorCode + ")" : ""));
+  if (o.desc) L.push("Açıklama   : " + o.desc);
+  const it = itemMailLines(o);
+  if (it.length) L.push("", "--- ÜRÜNLER ---"); 
+  L.push.apply(L, it);
+  L.push("", "--- MÜŞTERİ ---"); L.push.apply(L, buyerMailLines(o));
+  L.push("", "Tahsilat YAPILMADI. Müşteriyi arayıp havale/EFT ya da yeniden kart denemesi önerebilirsiniz.");
+  try {
+    sendMail(SMTP.to || SMTP.user, (why === "pending" ? "Kart ödemesi yarım kaldı" : "Kart ödemesi başarısız") + " ₺" + money(o.totalTL) + " — " + (o.conversationId || ""),
+      L.join("\n"), (e) => { if (e) console.warn("kart ödeme uyarı e-postası gönderilemedi:", e.message); });
+  } catch (e) { console.warn("kart ödeme uyarı e-postası kurulamadı:", e && e.message); }
+}
+// Yarım kalan kart ödemeleri: süreç içi zamanlayıcı (cron YOK). Kayıt başına bir
+// kez bildirilir (pendingMailed); 24 saatten eski kayıtlara dönülmez.
+const PAY_PENDING_MS = +process.env.PAY_PENDING_MS || 30 * 60 * 1000;   // test kısaltır
+function pendingSweep() {
+  let all; try { all = readOrders(); } catch (e) { return; }
+  const now = Date.now();
+  Object.keys(all).forEach((k) => {
+    const o = all[k];
+    if (!o || o.status !== "pending" || o.pendingMailed || !o.createdAt) return;
+    const age = now - Date.parse(o.createdAt);
+    if (!(age >= PAY_PENDING_MS) || age > 24 * 60 * 60 * 1000) return;
+    writeOrder(k, { pendingMailed: new Date().toISOString() });
+    cardTroubleMail(k, o, "pending");
+  });
+}
+setInterval(pendingSweep, Math.max(1000, Math.min(5 * 60 * 1000, Math.round(PAY_PENDING_MS / 3)))).unref();
+
 function settleOrder(res, key, ok, fields, out) {
   // Dekont kimliği: ödeme anahtarı yerine RASTGELE bir anahtar üretilir.
   // Token/orderId adres çubuğuna ve tarayıcı geçmişine düşmesin diye.
@@ -1960,6 +2131,8 @@ function settleOrder(res, key, ok, fields, out) {
   // ve e-posta kodundaki bir istisna ödemeyi etkilemez.
   res.writeHead(302, { Location: ok ? "/odeme-sonuc.html?d=ok" + (rid ? "&r=" + rid : "") + (rk ? "#k=" + rk : "") : "/odeme-sonuc.html?d=hata" });
   res.end();
+  actBump(ok ? "pay_ok" : "pay_fail");
+  if (!ok) { try { cardTroubleMail(key, readOrders()[key], "fail"); } catch (e) { console.warn("kart ödeme uyarısı kurulamadı:", e && e.message); } }
   try {
     if (ok) {
       const who = (ord.buyer && ord.buyer.ad) || "müşteri";
@@ -2038,6 +2211,7 @@ function tamiStart(req, res, o) {
       tami: { orderId: o.key, amount: body.amount, currency: "TRY", installmentCount: tk.n, vadeFarki: tk.fark,
         maskedNumber: c.maskedNumber || "", cardBrand: c.cardBrand || "", cardOrganization: c.cardOrganization || "", cardType: c.cardType || "" }
     }));
+    actBump("pay_start");
     console.log("tami 3D başlatıldı:", o.key, tk.n > 1 ? tk.n + " taksit" : "tek çekim");
     sendJson(res, 200, { url: tami3dUrl(html) });
   }));
@@ -2158,13 +2332,8 @@ function handlePayRoutes(req, res, urlPath) {
       let cfg; try { cfg = SITE_CFG || (SITE_CFG = loadSiteConfig()); } catch (e) { return sendJson(res, 500, { error: "Sunucu yapılandırması okunamadı." }); }
       const items = Array.isArray(b.items) ? b.items : [];
       const buyer = b.buyer || {};
-      const lines = [];
-      items.forEach((it) => {
-        const p = (cfg.packages || []).find((x) => x.id === it.id);
-        const qty = Math.max(1, Math.min(99, parseInt(it.qty, 10) || 0));
-        // stock:0 = tükendi: eski bir sepetten gelse bile tahsil edilmez.
-        if (p && p.price != null && p.stock !== 0 && qty) lines.push({ p, qty, unit: pkgListTL(p, cfg, qty) });
-      });
+      // stock:0 = tükendi: eski bir sepetten gelse bile tahsil edilmez; adet stok adedini aşamaz.
+      const lines = basketLines(cfg, items);
       if (!lines.length) return sendJson(res, 400, { error: "Sepet boş veya ürünler tanınamadı." });
       // Kargo (24 Kas 2026): sabit ücret, config.js shipCalc (sepetle AYNI işlev) hesaplar
       // ve ürün tutarına eklenerek TAHSİL EDİLİR. "İşyerinden teslim"de kargo yoktur.
@@ -2172,10 +2341,7 @@ function handlePayRoutes(req, res, urlPath) {
       const goods = lines.reduce((a, l) => a + l.unit * l.qty, 0);
       const sh = cfg.shipCalc ? cfg.shipCalc(lines.map((l) => ({ id: l.p.id, qty: l.qty })), { pickup: pickup, listTL: goods }) : { total: 0, free: "dahil" };
       const shipTL = sh.total;
-      const kargo = sh.free === "pickup" ? "İşyerinden teslim (kargo yok)"
-        : sh.free === "esik" ? "Ücretsiz (sipariş tutarı eşiğin üzerinde)"
-        : sh.free === "dahil" ? "Ücretsiz (fiyata dahil)"
-        : "₺" + shipTL + " — siparişle tahsil edildi" + (sh.disc ? " (çoklu ürün indirimi −₺" + sh.disc + ")" : "");
+      const kargo = kargoText(sh) || "₺" + shipTL + " — siparişle tahsil edildi" + (sh.disc ? " (çoklu ürün indirimi −₺" + sh.disc + ")" : "");
       const nm = String(buyer.ad || "").trim().split(/\s+/);
       const surname = nm.length > 1 ? nm.pop() : "-";
       const name = nm.join(" ") || "-";
@@ -2245,6 +2411,7 @@ function handlePayRoutes(req, res, urlPath) {
           buyer: { ad: buyer.ad, tel: tel, eposta: email, tckn: inv.tckn, vkn: inv.vkn, vd: inv.vd, firma: inv.firma, il: il, adres: adres },
             kargo: kargo, shipTL: shipTL
         });
+        actBump("pay_start");
         sendJson(res, 200, { url: out.paymentPageUrl || out.payWithIyzicoPageUrl });
       });
     });
@@ -2499,6 +2666,7 @@ const server = http.createServer((req, res) => {
     }
     // Ödeme API (iyzico) — anahtar tanımlı değilse status {enabled:false} döner.
     // /api/order/receipt de aynı işleyicidedir (ödeme sonrası dekont).
+    if (urlPath === "/api/order/havale" && req.method === "POST") return havaleOrder(req, res);
     if (urlPath.startsWith("/api/pay/") || urlPath === "/api/order/receipt") {
       if (handlePayRoutes(req, res, urlPath)) return;
       res.writeHead(404); return res.end("Not found");
@@ -2572,6 +2740,35 @@ const server = http.createServer((req, res) => {
           if (it) { it.done = !it.done; writeLeads(arr); }
         }
         sendJson(res, 200, { mail: mailReady(), persistent: DATA_PERSISTENT, leads: arr.slice(-200).reverse().map((x) => Object.assign({ wa: waDigits(x.tel), src: LEAD_SOURCES[x.kaynak] || "Hesaplayıcı" }, x)) });
+      });
+    }
+    // Admin: sipariş listesi (kart + havale). İletişim bilgisi taleplerle aynı
+    // biçimde (ad, telefon, wa bağlantısı) gider; TCKN/VKN ve e-posta GİTMEZ.
+    // `paid`: havale siparişinde "ödeme geldi" işaretini açar/kapatır.
+    if (urlPath === "/api/orders" && req.method === "POST") {
+      return readBody(req, 4 * 1024, (raw) => {
+        let b; try { b = JSON.parse(raw); } catch (e) { return sendJson(res, 400, { error: "Geçersiz istek." }); }
+        if (!adminGate(req, res, b.pass)) return;
+        let all = readOrders();
+        if (b.paid) {
+          const hit = Object.keys(all).filter((k) => all[k] && all[k].method === "havale" && all[k].conversationId === String(b.paid))[0];
+          if (hit) {
+            const on = all[hit].status === "havale-bekliyor";
+            writeOrder(hit, on ? { status: "havale-odendi", resolvedAt: new Date().toISOString() } : { status: "havale-bekliyor", resolvedAt: null });
+            all = readOrders();
+          }
+        }
+        const list = Object.keys(all).map((k) => all[k]).filter((o) => o && o.createdAt)
+          .sort((x, y) => Date.parse(y.createdAt) - Date.parse(x.createdAt)).slice(0, 200)
+          .map((o) => ({
+            no: o.conversationId || "", at: o.createdAt, status: o.status || "",
+            method: o.method === "havale" ? "havale" : (o.source === "gesmarketim" ? "link" : "kart"),
+            totalTL: o.totalTL != null ? +o.totalTL : null, paidTL: o.paidPrice != null ? +o.paidPrice : null,
+            ad: (o.buyer && o.buyer.ad) || "", tel: (o.buyer && o.buyer.tel) || "", wa: waDigits(o.buyer && o.buyer.tel),
+            il: (o.buyer && o.buyer.il) || "",
+            items: orderLines(o).map((l) => l.name + " × " + l.qty).join(" · ") || o.desc || ""
+          }));
+        sendJson(res, 200, { mail: mailReady(), persistent: DATA_PERSISTENT, orders: list });
       });
     }
     // Ürün ilgisi / trafik olayı (anonim sayaç; main.js gönderir) ve admin okuması

@@ -288,6 +288,11 @@
     function pkgPct(p) {
       return (p && p.discountPct != null ? p.discountPct : CFG.cartDiscountPct) || 0;
     }
+    // İndirim rozeti: indirim YALNIZ havale/EFT ödemesinde uygulanır; rozet de öyle
+    // yazar (eski "sepette indirim" yazısı kartla ödeyeni yanıltıyordu). Oran config'ten gelir.
+    function havaleBadge(pct) {
+      return L("Havale/EFT'de %" + pct + " indirim", pct + "% off by bank transfer", pct + " % Rabatt bei Überweisung", "−" + pct + " % при банковском переводе");
+    }
     // Fiyat notu: kargo sabit ücretlidir ve ürüne eklenir; `freeShipping: true`
     // üründe kargo fiyata DAHİLDİR.
     // TEK KURAL — vitrin kartı, katalog kartı ve ürün sayfası bunu kullanır;
@@ -370,11 +375,14 @@
       // sepet listesi onu göstermiyor ama üst menü rozeti sayıyordu, 1 ürünlü
       // sepette "2" yazıyordu. Rozet, liste ve ödeme artık AYNI süzgeci okur.
       function sellable(id) { var p = pkgOf(id); return !!(p && p.price != null && p.stock !== 0); }   // stock:0 = tükendi, satılamaz
+      // Adet tavanı: 99, ürünün `stock` adedi sayıysa o ("Son 1 adet" üründen 2 tane
+      // sepete girmez). server.js basketLines AYNI tavanı uygular.
+      function maxQty(id) { var p = pkgOf(id); return (p && typeof p.stock === "number" && p.stock > 0) ? Math.min(99, p.stock) : 99; }
       function clean(c) {
         var out = {};
         if (c && typeof c === "object" && !Array.isArray(c)) Object.keys(c).forEach(function (id) {
           var q = Math.floor(+c[id]);
-          if (q > 0 && sellable(id)) out[id] = Math.min(99, q);
+          if (q > 0 && sellable(id)) out[id] = Math.min(maxQty(id), q);
         });
         return out;
       }
@@ -388,9 +396,10 @@
       // Açılışta kayıt bir kez temizlenir; geçersiz satır depoda birikmesin.
       (function () { var s = stored(), c = clean(s); if (JSON.stringify(s) !== JSON.stringify(c)) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} } })();
       return {
-        read: read, count: count, badge: badge, pkgOf: pkgOf,
-        add: function (id, qty) { if (!sellable(id)) return; var c = read(); c[id] = Math.max(1, Math.min(99, (c[id] || 0) + (qty || 1))); write(c); track(id); },
-        setQty: function (id, qty) { var c = read(), before = c[id] || 0; if (qty > 0 && sellable(id)) c[id] = Math.min(99, Math.floor(qty)); else delete c[id]; write(c); if (c[id] > before) track(id); },
+        read: read, count: count, badge: badge, pkgOf: pkgOf, max: maxQty,
+        clear: function () { write({}); },
+        add: function (id, qty) { if (!sellable(id)) return; var c = read(); c[id] = Math.max(1, Math.min(maxQty(id), (c[id] || 0) + (qty || 1))); write(c); track(id); },
+        setQty: function (id, qty) { var c = read(), before = c[id] || 0; if (qty > 0 && sellable(id)) c[id] = Math.min(maxQty(id), Math.floor(qty)); else delete c[id]; write(c); if (c[id] > before) track(id); },
         remove: function (id) { var c = read(); delete c[id]; write(c); }
       };
     })();
@@ -512,9 +521,9 @@
       document.addEventListener("gespa:lang", applyShip);
       if (!pct) document.querySelectorAll(".pd-havale").forEach(function (el) { el.hidden = true; });
       if (pct) {
-        set("[data-pkg-cart]", "🛒 " + L("Sepette %" + pct + " indirim", pct + "% off in cart", pct + " % Rabatt im Warenkorb", "−" + pct + " % в корзине"));
+        set("[data-pkg-cart]", "🛒 " + havaleBadge(pct));
         set("[data-pkg-havale]", "₺" + nf.format(unitCart));
-        set("[data-pkg-cta]", "🛒 " + L("Sepete ekle — %" + pct + " indirimle al", "Add to cart — get " + pct + "% off", "In den Warenkorb — " + pct + " % sparen", "В корзину — скидка " + pct + " %"));
+        set("[data-pkg-cta]", "🛒 " + L("Sepete ekle — havale/EFT'de %" + pct + " indirim", "Add to cart — " + pct + "% off by bank transfer", "In den Warenkorb — " + pct + " % Rabatt bei Überweisung", "В корзину — скидка " + pct + " % при переводе"));
       }
       // WhatsApp bilgi linkleri — ürün adı + kod + adet + sayfa adresi (CRO FAZ 2)
       var wa = (CFG.company && CFG.company.phone && CFG.company.phone.wa) || "";
@@ -1085,6 +1094,7 @@
       })();
       var nf = new Intl.NumberFormat("tr-TR");
       var side = $("#cartSide"), empty = $("#cartEmpty"), form = $("#cartForm");
+      var coBar = null, ordDoneState = false;   // telefon alt çubuğu / onay ekranı açık mı
       // Kalemlerin oranı farklı olabilir (ürüne özel discountPct). Tek bir
       // "%N" yazmak yanıltıcı olur; oran ancak indirime giren TÜM kalemlerde
       // aynıysa yazılır, farklıysa yalnızca tutar gösterilir.
@@ -1119,7 +1129,7 @@
       function submitLabel(method) {
         return method === "kart"
           ? L("💳 Güvenli ödemeye geç", "💳 Proceed to secure payment", "💳 Weiter zur sicheren Zahlung", "💳 Перейти к безопасной оплате")
-          : L("🛒 Siparişi WhatsApp ile tamamla", "🛒 Complete order via WhatsApp", "🛒 Bestellung per WhatsApp abschließen", "🛒 Завершить заказ в WhatsApp");
+          : L("🛒 Siparişi tamamla", "🛒 Complete order", "🛒 Bestellung abschließen", "🛒 Оформить заказ");
       }
       function totals() {
         var ls = lines(), listT = 0, cartT = 0;
@@ -1178,9 +1188,18 @@
             cmEl.textContent = "⚠️ " + L("Kartla tek işlemde en fazla " + lim + " ödenebilir. Bu sepet için Havale/EFT'yi seçin ya da bizimle iletişime geçin.",
               "Card payments are limited to " + lim + " per transaction. Please choose bank transfer for this cart or contact us.",
               "Kartenzahlungen sind auf " + lim + " pro Transaktion begrenzt. Bitte wählen Sie für diesen Warenkorb die Überweisung oder kontaktieren Sie uns.",
-              "Оплата картой ограничена суммой " + lim + " за одну операцию. Для этой корзины выберите банковский перевод или свяжитесь с нами.");
+              "Оплата картой ограничена суммой " + lim + " за одну операцию. Для этой корзины выберите банковский перевод или свяжитесь с нами.") + " ";
+            // Tek dokunuşla havaleye geç: eskiden mesaj yalnız "havaleyi seçin" diyordu.
+            var hb = doc.createElement("button");
+            hb.type = "button"; hb.className = "btn btn-sm ord-switch"; hb.setAttribute("data-pay-switch", "havale");
+            hb.textContent = "🏦 " + L("Havale/EFT ile öde", "Pay by bank transfer", "Per Überweisung zahlen", "Оплатить переводом");
+            cmEl.appendChild(hb);
           }
         }
+        // Telefonun alt çubuğu: ödenecek tutar (seçilen yönteme göre)
+        var barSum = $("[data-co-total]");
+        if (barSum) barSum.textContent = "₺" + nf.format((method === "havale" ? cartT : listT) + shipT);
+        if (coBar) coBar.hidden = !ls.length || ordDoneState;
         // Gönder düğmesi seçilen yönteme göre yazar: kartta WhatsApp'a değil
         // güvenli ödemeye gidilir (eskiden kartta da "WhatsApp ile" yazıyordu).
         var sb = form && form.querySelector('button[type="submit"]');
@@ -1218,6 +1237,8 @@
               '<div class="qbox"><button type="button" data-q="-1" aria-label="' + L("Adet azalt", "Decrease quantity", "Menge verringern", "Уменьшить количество") + '">−</button>' +
               '<input type="text" inputmode="numeric" value="' + l.qty + '" aria-label="' + L("Adet", "Quantity", "Menge", "Количество") + '" />' +
               '<button type="button" data-q="1" aria-label="' + L("Adet artır", "Increase quantity", "Menge erhöhen", "Увеличить количество") + '">+</button></div>' +
+              (typeof l.p.stock === "number" && l.qty >= cart.max(l.p.id)
+                ? '<p class="cart-item-max">' + L("Stokta " + cart.max(l.p.id) + " adet var", cart.max(l.p.id) + " in stock", cart.max(l.p.id) + " auf Lager", "В наличии " + cart.max(l.p.id) + " шт.") + "</p>" : "") +
             "</div>" +
             '<div class="cart-item-right"><b class="cart-item-sum">₺' + nf.format(l.sumList) + "</b>" +
             '<button type="button" class="cart-remove">🗑 ' + L("Kaldır", "Remove", "Entfernen", "Убрать") + "</button></div>" +
@@ -1237,7 +1258,12 @@
         var row = e.target.closest(".cart-item");
         if (!row || e.target.tagName !== "INPUT") return;
         var n = parseInt(e.target.value, 10);
-        if (n >= 1) { cart.setQty(row.getAttribute("data-id"), Math.min(99, n)); totals(); }
+        if (n >= 1) {
+          var qid = row.getAttribute("data-id");
+          cart.setQty(qid, Math.min(99, n));
+          if ((cart.read()[qid] || 0) !== n) { render(); return; }   // stok tavanına takıldı: satır gerçek adetle yeniden yazılır
+          totals();
+        }
       });
       if (form) {
         Array.prototype.forEach.call(form.querySelectorAll('input[name="odeme"]'), function (r) { r.addEventListener("change", function () { totals(); syncTckn(); }); });
@@ -1268,6 +1294,12 @@
           var isCard = form.odeme && form.odeme.value === "kart";
           if (tamiForm) tamiForm.active(isCard);
           if (tcknRow) { tcknRow.hidden = !isCard; var inp = tcknRow.querySelector("input"); if (inp) inp.required = isCard; }
+          // Kimlik numarası neden isteniyor? Fatura için. Kart numarası iyzico'da bu
+          // sayfada DEĞİL sağlayıcının sayfasında girilir; tami'de kart formu bu
+          // sayfadadır, o cümle yazılmaz.
+          var th = doc.getElementById("payTcknHelp");
+          if (th) th.textContent = L("Fatura düzenleyebilmemiz için zorunludur.", "Required so that we can issue your invoice.", "Erforderlich, damit wir Ihre Rechnung ausstellen können.", "Необходимо для оформления счёта.") +
+            (payProv === "tami" ? "" : " " + L("Kart bilgileriniz bu sayfada değil, ödeme kuruluşunun güvenli ödeme sayfasında girilir.", "Your card details are not entered here but on the payment provider's secure page.", "Ihre Kartendaten werden nicht hier, sondern auf der sicheren Seite des Zahlungsanbieters eingegeben.", "Данные карты вводятся не здесь, а на защищённой странице платёжного провайдера."));
           syncCorp();
           if (form.eposta) form.eposta.required = isCard;
           if (epostaHint) {
@@ -1306,71 +1338,277 @@
           var done = function () { ibanBtn.textContent = "✓ " + L("Kopyalandı", "Copied", "Kopiert", "Скопировано"); setTimeout(function () { ibanBtn.textContent = "📋 " + L("Kopyala", "Copy", "Kopieren", "Копировать"); }, 2000); };
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(raw).then(done, function () {});
         });
-        var ordSending = false;
-        // ÖNEMLİ: zorunlu alan boşsa tarayıcı "submit" olayını HİÇ tetiklemez;
-        // aşağıdaki kontrol çalışmaz bile. Geçersiz alan için "invalid" olayı
-        // gelir (kabarcıklanmaz → yakalama aşamasında dinlenir). Uyarı burada
-        // gösterilir; yoksa kullanıcı düğmeye basıp hiçbir şey olmadığını görür.
-        form.addEventListener("invalid", function (ev) {
-          var el = ev.target;
-          if (el && el.scrollIntoView) el.scrollIntoView({ block: "center", behavior: "smooth" });
-          var w = $("#ordWarn");
-          if (w) {
-            w.hidden = false;
-            w.textContent = L("Eksik veya hatalı alan var — işaretli alanı doldurup tekrar deneyin.",
-              "A required field is missing or invalid — fill the highlighted field and try again.",
-              "Ein Pflichtfeld fehlt oder ist ungültig — füllen Sie das markierte Feld aus und versuchen Sie es erneut.",
-              "Обязательное поле не заполнено или неверно — заполните выделенное поле и повторите.");
+        var ordSending = false, openedAt = Date.now();
+        // Yerleşik tarayıcı balonu yerine her alanın ALTINDA açıklama gösterilir
+        // (balon telefonda çoğu kez ekran dışında kalıyordu).
+        form.noValidate = true;
+        var v = function (n) { return (form[n] && typeof form[n].value === "string" && form[n].value.trim()) || ""; };
+        var act = function (id) { try { if (window.GESPA && GESPA.track) GESPA.track("act", id); } catch (e) {} };
+        var submitNow = function () {
+          if (form.requestSubmit) form.requestSubmit();
+          else form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+        };
+        var mk = function (tag, cls, txt) { var n = doc.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+        // ---- Yazılanlar sayfa yenilenince kaybolmasın (yalnız bu sekme: sessionStorage).
+        // Hiçbir yere gönderilmez; sipariş kaydedilince silinir. T.C. kimlik / vergi no,
+        // firma bilgisi ve kart alanları BİLEREK saklanmaz.
+        var MEM = "gespa-ord-form", MEMF = ["ad", "tel", "eposta", "il", "adres", "not"];
+        function memSave() {
+          try {
+            var o = {};
+            MEMF.forEach(function (n) { if (form[n]) o[n] = String(form[n].value).slice(0, 600); });
+            if (form.teslim) o.teslim = form.teslim.value;
+            sessionStorage.setItem(MEM, JSON.stringify(o));
+          } catch (e) {}
+        }
+        (function () {
+          try {
+            var o = JSON.parse(sessionStorage.getItem(MEM) || "null");
+            if (!o || typeof o !== "object") return;
+            MEMF.forEach(function (n) { if (form[n] && typeof o[n] === "string" && !form[n].value) form[n].value = o[n].slice(0, 600); });
+            if (o.teslim === "isyeri") { var r = form.querySelector('input[name="teslim"][value="isyeri"]'); if (r) r.checked = true; }
+          } catch (e) {}
+        })();
+        // ---- Alan altı hata metinleri ----
+        function errBox(el) {
+          var box = el.parentNode.querySelector('.ord-err[data-for="' + el.name + '"]');
+          if (!box) {
+            box = mk("small", "ord-err"); box.setAttribute("data-for", el.name); box.id = "ordErr-" + el.name;
+            box.setAttribute("role", "alert"); box.hidden = true;
+            el.parentNode.insertBefore(box, el.nextSibling);
+            el.setAttribute("aria-describedby", box.id);
           }
-        }, true);
+          return box;
+        }
+        function setErr(el, msg) {
+          var box = errBox(el);
+          box.hidden = !msg; box.textContent = msg || "";
+          if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+        }
+        function fieldMsg(n) {
+          var isCard = !!(form.odeme && form.odeme.value === "kart"), val = v(n), dg = val.replace(/\D/g, "");
+          var idNo = v("tckn").replace(/\D/g, "");
+          if (n === "ad") return val.length < 2 ? L("Adınızı ve soyadınızı yazın.", "Enter your full name.", "Bitte Vor- und Nachnamen eingeben.", "Укажите имя и фамилию.") : "";
+          if (n === "tel") return dg.length < 10 ? L("Telefon numarası en az 10 haneli olmalı (ör. 05xx xxx xx xx).", "The phone number must have at least 10 digits.", "Die Telefonnummer muss mindestens 10 Ziffern haben.", "Номер телефона должен содержать не менее 10 цифр.") : "";
+          if (n === "eposta") {
+            if (!val) return isCard ? L("Kart ödemesinde e-posta gerekli: dekontunuz bu adrese gönderilir.", "E-mail is required for card payments: your receipt is sent there.", "Für Kartenzahlung ist eine E-Mail nötig: Ihr Beleg wird dorthin gesendet.", "Для оплаты картой нужен e-mail: на него придёт квитанция.") : "";
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) ? "" : L("E-posta adresi geçersiz görünüyor (ör. ad@eposta.com).", "This e-mail address looks invalid.", "Diese E-Mail-Adresse scheint ungültig zu sein.", "Похоже, e-mail указан неверно.");
+          }
+          if (n === "il") return val.length < 2 ? L("İl ve ilçeyi yazın (ör. Antalya / Manavgat).", "Enter your province and district.", "Bitte Provinz und Bezirk eingeben.", "Укажите область и район.") : "";
+          if (n === "adres") return val.length < 5 ? L("Teslimat adresini yazın (mahalle, sokak, no).", "Enter the delivery address.", "Bitte die Lieferadresse eingeben.", "Укажите адрес доставки.") : "";
+          if (n === "tckn") {
+            if (!isCard) return "";
+            return (/^[\d\s]+$/.test(val) && (dg.length === 10 || dg.length === 11)) ? ""
+              : L("11 haneli T.C. kimlik numarası ya da 10 haneli vergi numarası yazın (yalnız rakam).", "Enter an 11-digit Turkish ID number or a 10-digit tax number (digits only).", "Bitte 11-stellige T.C.-Kimlik-Nr. oder 10-stellige Steuernummer eingeben (nur Ziffern).", "Введите 11-значный номер T.C. или 10-значный налоговый номер (только цифры).");
+          }
+          if (n === "firma") return (isCard && idNo.length === 10 && !val) ? L("Vergi numarasıyla ödemede firma unvanı gerekli.", "The company name is required with a tax number.", "Mit Steuernummer ist der Firmenname erforderlich.", "При оплате по налоговому номеру нужно название фирмы.") : "";
+          if (n === "vd") return (isCard && idNo.length === 10 && !val) ? L("Vergi numarasıyla ödemede vergi dairesi gerekli.", "The tax office is required with a tax number.", "Mit Steuernummer ist das Finanzamt erforderlich.", "При оплате по налоговому номеру нужна налоговая инспекция.") : "";
+          return "";
+        }
+        var CHECK = ["tckn", "firma", "vd", "ad", "tel", "eposta", "il", "adres"];   // sayfadaki sırayla
+        function validate() {
+          var first = null;
+          CHECK.forEach(function (n) {
+            var el = form[n]; if (!el) return;
+            var m = fieldMsg(n); setErr(el, m);
+            if (m && !first) first = el;
+          });
+          return first;
+        }
+        function showBad(el) {
+          if (!el) return;
+          if (el.scrollIntoView) el.scrollIntoView({ block: "center" });
+          try { el.focus({ preventScroll: true }); } catch (err) { try { el.focus(); } catch (e2) {} }
+        }
+        form.addEventListener("input", function (e) {
+          var el = e.target;
+          if (el && el.name && el.getAttribute("aria-invalid")) setErr(el, fieldMsg(el.name));
+          memSave();
+        });
+        form.addEventListener("change", memSave);
+        // Huninin istemci adımları (anonim sayaç)
+        Array.prototype.forEach.call(form.querySelectorAll('input[name="odeme"]'), function (r) {
+          r.addEventListener("change", function () { if (r.checked) act("pay_method_" + (r.value === "kart" ? "kart" : "havale")); CHECK.forEach(function (n) { if (form[n] && form[n].getAttribute("aria-invalid")) setErr(form[n], fieldMsg(n)); }); });
+        });
+        // Dolu sepetin açılışı sekme başına BİR kez sayılır (yenileme sayacı şişirmesin).
+        setTimeout(function () {
+          if (!lines().length) return;
+          try { if (sessionStorage.getItem("gespa-ev-v-checkout")) return; sessionStorage.setItem("gespa-ev-v-checkout", "1"); } catch (e) {}
+          act("checkout_open");
+        }, 1200);
+        // Kart limiti uyarısındaki "Havale/EFT ile öde" düğmesi
+        form.addEventListener("click", function (e) {
+          var sw = e.target.closest && e.target.closest("[data-pay-switch]");
+          if (!sw) return;
+          var r = form.querySelector('input[name="odeme"][value="havale"]');
+          if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); if (r.scrollIntoView) r.scrollIntoView({ block: "center" }); }
+        });
+        // ---- Telefonun alt çubuğu (yalnız sepet): iletişim çubuğunun yerine tutar + siparişi tamamla
+        coBar = mk("div", "co-bar"); coBar.hidden = true;
+        var coSum = mk("span", "co-bar-sum");
+        coSum.appendChild(mk("small", "", L("Ödenecek", "Total due", "Zu zahlen", "К оплате")));
+        var coAmt = mk("b", ""); coAmt.setAttribute("data-co-total", ""); coSum.appendChild(coAmt);
+        var coBtn = mk("button", "btn co-bar-btn", L("Siparişi tamamla", "Complete order", "Bestellung abschließen", "Оформить заказ")); coBtn.type = "button";
+        coBar.appendChild(coSum); coBar.appendChild(coBtn);
+        doc.body.appendChild(coBar);
+        coBtn.addEventListener("click", function () {
+          // Form henüz hiç doldurulmadıysa hata göstermeden forma götür.
+          if (!v("ad") && !v("tel") && form.ad) { showBad(form.ad); return; }
+          submitNow();
+        });
+        // ---- WhatsApp metni (isteğe bağlı ikinci kanal / sunucuya ulaşılamazsa yedek) ----
+        function waText(t, no) {
+          var msg = ["🛒 " + (no ? "SİPARİŞ " + no : "YENİ SİPARİŞ") + " — Sepet (" + t.ls.length + " ürün)"];
+          t.ls.forEach(function (l, i) {
+            msg.push((i + 1) + ") " + l.p.name + (l.p.sku ? " [" + l.p.sku + "]" : "") + " × " + l.qty + " = ₺" + nf.format(l.sumList));
+            // Hazır pakette ne sevk edileceği belli olsun diye içerik de yazılır.
+            partsOf(l.p).forEach(function (m) { msg.push("     · " + m.name); });
+          });
+          msg.push("Liste toplamı: ₺" + nf.format(t.listT));
+          var uniqPct = pctOfLines(t.ls);
+          msg.push("Ödeme: Havale/EFT" + (uniqPct != null ? " (havale/EFT'de %" + uniqPct + " indirim)" : " (indirimli)"));
+          msg.push("Ürün tutarı: ₺" + nf.format(t.cartT));
+          msg.push(t.pickup ? "Teslimat: İşyerinden teslim (kargo yok)"
+            : t.ship.free === "esik" ? "Kargo: Ücretsiz (₺" + nf.format(((CFG.commerce || {}).shipping || {}).freeOverTL) + " üzeri)"
+            : t.ship.free === "dahil" ? "Kargo: Ücretsiz (fiyata dahil)"
+            : "Kargo: ₺" + nf.format(t.shipT) + (t.ship.disc ? " (çoklu ürün indirimi −₺" + nf.format(t.ship.disc) + ")" : ""));
+          msg.push("Ödenecek: ₺" + nf.format(t.cartT + t.shipT));
+          if (CFG.company && CFG.company.bank) msg.push("Hesap: " + CFG.company.bank.accountHolder + " · " + CFG.company.bank.iban);
+          msg.push("— Teslimat —", "Ad: " + v("ad"), "Tel: " + v("tel"));
+          if (v("eposta")) msg.push("E-posta: " + v("eposta"));
+          msg.push("İl/İlçe: " + v("il"), "Adres: " + v("adres"));
+          if (v("not")) msg.push("Not: " + v("not"));
+          return msg.join("\n");
+        }
+        function copyBtn(text) {
+          var b = mk("button", "iban-copy", "📋 " + L("Kopyala", "Copy", "Kopieren", "Копировать")); b.type = "button";
+          b.addEventListener("click", function () {
+            var done = function () { b.textContent = "✓ " + L("Kopyalandı", "Copied", "Kopiert", "Скопировано"); setTimeout(function () { b.textContent = "📋 " + L("Kopyala", "Copy", "Kopieren", "Копировать"); }, 2000); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+          });
+          return b;
+        }
+        // ---- Onay ekranı: sipariş SUNUCUDA kaydedildikten sonra gösterilir ----
+        // d: { no, totalTL, items: ["Ad × adet"], pickup }. Kişisel veri içermez; sayfa
+        // yenilenirse numara ve hesap bilgisi kaybolmasın diye bu sekmede saklanır.
+        var LAST = "gespa-ord-last";
+        function showConfirm(d) {
+          ordDoneState = true;
+          var grid = $(".cart-grid"); if (grid) grid.hidden = true;
+          if (coBar) coBar.hidden = true;
+          var old = $("#ordConfirm"); if (old) old.parentNode.removeChild(old);
+          var bank = (CFG.company && CFG.company.bank) || {};
+          var amount = "₺" + nf.format(d.totalTL);
+          var box = mk("section", "ord-confirm"); box.id = "ordConfirm"; box.setAttribute("aria-live", "polite"); box.tabIndex = -1;
+          box.appendChild(mk("h2", "", "✅ " + L("Siparişiniz alındı", "Your order has been received", "Ihre Bestellung ist eingegangen", "Ваш заказ принят")));
+          box.appendChild(mk("p", "ord-confirm-lead", L("Siparişiniz kaydedildi. Aşağıdaki tutarı şirket hesabımıza havale/EFT ile gönderdiğinizde siparişiniz işleme alınır.",
+            "Your order is recorded. It is processed once you transfer the amount below to our company account.",
+            "Ihre Bestellung ist gespeichert. Sie wird bearbeitet, sobald Sie den folgenden Betrag auf unser Firmenkonto überweisen.",
+            "Заказ сохранён. Он будет обработан после перевода указанной суммы на счёт компании.")));
+          var rows = mk("div", "ord-confirm-rows");
+          var row = function (label, value, extra, cls) {
+            var r = mk("div", cls || ""); r.appendChild(mk("span", "", label));
+            var st = mk("strong", "", value); r.appendChild(st);
+            if (extra) st.appendChild(doc.createTextNode(" ")), st.appendChild(extra);
+            rows.appendChild(r); return st;
+          };
+          row(L("Sipariş numaranız", "Your order number", "Ihre Bestellnummer", "Номер заказа"), d.no, copyBtn(d.no), "ord-confirm-no").setAttribute("data-ord-no", d.no);
+          row(L("Havale/EFT ile ödenecek tutar", "Amount to transfer", "Zu überweisender Betrag", "Сумма перевода"), amount, null, "ord-confirm-sum");
+          if (bank.accountHolder) row(L("Hesap sahibi", "Account holder", "Kontoinhaber", "Владелец счёта"), bank.accountHolder);
+          if (bank.name) row(L("Banka", "Bank", "Bank", "Банк"), bank.name);
+          if (bank.iban) row("IBAN", bank.iban, copyBtn(String(bank.iban).replace(/\s+/g, "")), "ord-iban-row");
+          box.appendChild(rows);
+          box.appendChild(mk("p", "ord-confirm-desc", "✍️ " + L("Havale/EFT açıklamasına sipariş numaranızı yazın: ", "Write your order number in the transfer description: ", "Bitte geben Sie im Verwendungszweck Ihre Bestellnummer an: ", "В назначении платежа укажите номер заказа: ") + d.no));
+          var days = (CFG.commerce || {}).shipDays;
+          if (d.pickup) box.appendChild(mk("p", "pd-note", "🏢 " + L("Teslimat: Manavgat'taki işyerimizden teslim.", "Delivery: pick-up at our premises in Manavgat.", "Lieferung: Abholung in unserem Betrieb in Manavgat.", "Доставка: самовывоз из нашего офиса в Манавгате.")));
+          else if (days) box.appendChild(mk("p", "pd-note", "🚚 " + L("Ödemenin hesabımıza geçmesinden itibaren ürün " + days + " iş günü içinde kargoya verilir.", "The product is handed to the courier within " + days + " business days after the payment reaches our account.", "Die Ware wird innerhalb von " + days + " Werktagen nach Zahlungseingang dem Versand übergeben.", "Товар передаётся в доставку в течение " + days + " рабочих дней после поступления оплаты.")));
+          if (d.items && d.items.length) {
+            var ul = mk("ul", "ord-confirm-items");
+            d.items.forEach(function (x) { ul.appendChild(mk("li", "", x)); });
+            box.appendChild(ul);
+          }
+          var acts = mk("div", "ord-confirm-acts");
+          if (wa) {
+            var w = mk("a", "btn btn-wa", "💬 " + L("WhatsApp'tan da bildir (isteğe bağlı)", "Also notify us on WhatsApp (optional)", "Zusätzlich per WhatsApp melden (optional)", "Сообщить также в WhatsApp (необязательно)"));
+            w.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(d.waText || ("Merhaba, " + d.no + " numaralı siparişi verdim. Havale/EFT tutarı: " + amount + "."));
+            w.target = "_blank"; w.rel = "noopener"; acts.appendChild(w);
+          }
+          var more = mk("a", "btn btn-ghost", L("Alışverişe devam et", "Continue shopping", "Weiter einkaufen", "Продолжить покупки")); more.href = "urunler.html"; acts.appendChild(more);
+          box.appendChild(acts);
+          box.appendChild(mk("p", "pd-note", L("Sipariş numaranızı not alın; bu sekmeyi kapatınca sayfa yeniden gösterilmez.", "Note your order number; this page is not shown again once you close the tab.", "Notieren Sie Ihre Bestellnummer; nach dem Schließen des Tabs wird diese Seite nicht erneut angezeigt.", "Запишите номер заказа: после закрытия вкладки эта страница больше не откроется.")));
+          if (grid) grid.parentNode.insertBefore(box, grid); else form.parentNode.appendChild(box);
+          window.scrollTo(0, 0);
+          try { box.focus({ preventScroll: true }); } catch (e) {}
+        }
+        // Sunucuya ulaşılamadı: sipariş KAYDEDİLMEDİ — açıkça söylenir, sepet ve form
+        // yerinde kalır; WhatsApp yedek kanal olarak sunulur.
+        function showFallback(t, serverMsg) {
+          var done = $("#ordDone"); if (!done) return;
+          done.hidden = false; done.textContent = ""; done.className = "pd-note ord-fail"; done.setAttribute("role", "alert");
+          done.appendChild(mk("strong", "", "⚠️ " + L("Siparişiniz kaydedilemedi.", "Your order could not be recorded.", "Ihre Bestellung konnte nicht gespeichert werden.", "Не удалось сохранить заказ.")));
+          done.appendChild(doc.createTextNode(" " + (serverMsg ? serverMsg + " " : "") + L("Sepetiniz ve yazdıklarınız duruyor. Siparişi şimdi WhatsApp'tan gönderebilir ya da biraz sonra tekrar deneyebilirsiniz; WhatsApp mesajını göndermeden sipariş bize ulaşmış olmaz.",
+            "Your cart and details are still here. You can send the order via WhatsApp now or try again shortly; the order does not reach us until you send the WhatsApp message.",
+            "Warenkorb und Angaben bleiben erhalten. Sie können die Bestellung jetzt per WhatsApp senden oder es gleich erneut versuchen; ohne gesendete WhatsApp-Nachricht erreicht uns die Bestellung nicht.",
+            "Корзина и введённые данные сохранены. Отправьте заказ через WhatsApp или повторите попытку позже; пока сообщение WhatsApp не отправлено, заказ к нам не поступил.")));
+          var acts = mk("span", "ord-fail-acts");
+          if (wa) {
+            var w = mk("a", "btn btn-wa", "💬 " + L("Siparişi WhatsApp ile gönder", "Send the order via WhatsApp", "Bestellung per WhatsApp senden", "Отправить заказ через WhatsApp"));
+            w.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(waText(t, "")); w.target = "_blank"; w.rel = "noopener";
+            w.setAttribute("data-ord-fallback", "wa"); acts.appendChild(w);
+          }
+          var again = mk("button", "btn btn-ghost", "↻ " + L("Tekrar dene", "Try again", "Erneut versuchen", "Повторить")); again.type = "button";
+          again.addEventListener("click", submitNow); acts.appendChild(again);
+          done.appendChild(acts);
+          if (done.scrollIntoView) done.scrollIntoView({ block: "center" });
+        }
+        // Sayfa yenilendi ve sepet boş: bu sekmede verilmiş son siparişin onayı geri gelir.
+        (function () {
+          try {
+            var d = JSON.parse(sessionStorage.getItem(LAST) || "null");
+            if (d && d.no && d.totalTL >= 0 && !lines().length) showConfirm(d);
+          } catch (e) {}
+        })();
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           if (ordSending) return;                    // çift gönderimi engelle
           var t = totals();
           if (!t.ls.length) return;
+          act("submit_try");
           if (t.overCard) {
             var cm = $("#payCardMax");
-            if (cm && cm.scrollIntoView) cm.scrollIntoView({ block: "center", behavior: "smooth" });
+            if (cm && cm.scrollIntoView) cm.scrollIntoView({ block: "center" });
             return;
           }
-          var v = function (n) { return (form[n] && form[n].value.trim()) || ""; };
-          // Zorunlu alan eksikse eskiden sessizce return edilirdi: hiçbir uyarı
-          // çıkmaz, kullanıcı düğmeye defalarca basardı. Artık eksik alan
-          // ekrana kaydırılır, odaklanır ve sebebi yazılır.
-          if (!form.checkValidity() || !v("ad") || !v("tel") || !v("il") || !v("adres")) {
-            var bad = form.querySelector(":invalid") ||
-              ["ad", "tel", "il", "adres"].map(function (n) { return form[n]; })
-                .filter(function (el) { return el && !el.value.trim(); })[0];
-            if (bad) {
-              bad.scrollIntoView({ block: "center", behavior: "smooth" });
-              try { bad.focus({ preventScroll: true }); } catch (err) { bad.focus(); }
-            }
-            if (form.reportValidity) form.reportValidity();
-            var warn = $("#ordWarn");
-            if (warn) {
-              warn.hidden = false;
-              warn.textContent = L("Eksik alan var — işaretli alanı doldurup tekrar deneyin.",
-                "A required field is missing — fill the highlighted field and try again.",
-                "Ein Pflichtfeld fehlt — füllen Sie das markierte Feld aus und versuchen Sie es erneut.",
-                "Не заполнено обязательное поле — заполните выделенное поле и повторите.");
+          var warnEl = $("#ordWarn"), doneEl = $("#ordDone");
+          var btn = form.querySelector('button[type="submit"]');
+          // Eksik/hatalı alan: sebep ALANIN ALTINA yazılır, alan ekrana getirilir.
+          var bad = validate();
+          if (bad) {
+            act("form_error");
+            showBad(bad);
+            if (warnEl) {
+              warnEl.hidden = false;
+              warnEl.textContent = L("Eksik veya hatalı alan var — kırmızı açıklamalı alanı düzeltip tekrar deneyin.",
+                "A field is missing or invalid — fix the field marked in red and try again.",
+                "Ein Feld fehlt oder ist ungültig — korrigieren Sie das rot markierte Feld und versuchen Sie es erneut.",
+                "Поле не заполнено или неверно — исправьте поле, отмеченное красным, и повторите.");
             }
             return;
           }
-          var warnEl = $("#ordWarn");
           var kart = null;
           if (t.method === "kart" && tamiForm) {
             kart = tamiForm.read();
             if (kart.error) {
+              act("form_error");
               if (warnEl) { warnEl.hidden = false; warnEl.textContent = kart.error; }
               if (kart.el) { kart.el.scrollIntoView({ block: "center", behavior: "smooth" }); try { kart.el.focus({ preventScroll: true }); } catch (err) {} }
               return;
             }
           }
           if (warnEl) warnEl.hidden = true;
+          if (doneEl) { doneEl.hidden = true; doneEl.className = "pd-note"; }
           ordSending = true;
           if (t.method === "kart") {
-            var btn = form.querySelector('button[type="submit"]');
-            var doneEl = $("#ordDone");
             if (btn) { btn.disabled = true; btn.textContent = L("Ödeme sayfası açılıyor…", "Opening payment page…", "Zahlungsseite wird geöffnet…", "Открываем страницу оплаты…"); }
             fetch("/api/pay/checkout", {
               method: "POST", headers: { "Content-Type": "application/json" },
@@ -1397,47 +1635,49 @@
                 }
                 ordSending = false;
                 if (btn) { btn.disabled = false; btn.textContent = submitLabel("kart"); }
-                if (doneEl) { doneEl.hidden = false; doneEl.textContent = (out.j && out.j.error) || L("Ödeme başlatılamadı; lütfen tekrar deneyin.", "Payment could not be started; please try again.", "Zahlung konnte nicht gestartet werden; bitte erneut versuchen.", "Не удалось начать оплату; попробуйте ещё раз."); }
+                if (doneEl) { doneEl.hidden = false; doneEl.className = "pd-note ord-fail"; doneEl.textContent = (out.j && out.j.error) || L("Ödeme başlatılamadı; lütfen tekrar deneyin.", "Payment could not be started; please try again.", "Zahlung konnte nicht gestartet werden; bitte erneut versuchen.", "Не удалось начать оплату; попробуйте ещё раз."); }
               })
               .catch(function () {
                 ordSending = false;
                 if (btn) { btn.disabled = false; btn.textContent = submitLabel("kart"); }
-                if (doneEl) { doneEl.hidden = false; doneEl.textContent = L("Bağlantı hatası; lütfen tekrar deneyin.", "Connection error; please try again.", "Verbindungsfehler; bitte erneut versuchen.", "Ошибка соединения; попробуйте ещё раз."); }
+                if (doneEl) { doneEl.hidden = false; doneEl.className = "pd-note ord-fail"; doneEl.textContent = L("Bağlantı hatası; lütfen tekrar deneyin.", "Connection error; please try again.", "Verbindungsfehler; bitte erneut versuchen.", "Ошибка соединения; попробуйте ещё раз."); }
               });
             return;
           }
-          ordSending = false;   // WhatsApp yolu sayfayı değiştirmez, kilidi aç
-          var msg = ["🛒 YENİ SİPARİŞ — Sepet (" + t.ls.length + " ürün)"];
-          t.ls.forEach(function (l, i) {
-            msg.push((i + 1) + ") " + l.p.name + (l.p.sku ? " [" + l.p.sku + "]" : "") + " × " + l.qty + " = ₺" + nf.format(l.sumList));
-            // Hazır pakette ne sevk edileceği belli olsun diye içerik de yazılır.
-            partsOf(l.p).forEach(function (m) { msg.push("     · " + m.name); });
-          });
-          msg.push("Liste toplamı: ₺" + nf.format(t.listT));
-          // Buraya yalnız havale/EFT düşer: kart ödemesi yukarıda iyzico'ya
-          // yönlendirip erken döner.
-          var uniqPct = pctOfLines(t.ls);
-          msg.push("Ödeme: Havale/EFT" + (uniqPct != null ? " (sepette %" + uniqPct + " indirim)" : " (indirimli)"));
-          msg.push("Ürün tutarı: ₺" + nf.format(t.cartT));
-          msg.push(t.pickup ? "Teslimat: İşyerinden teslim (kargo yok)"
-            : t.ship.free === "esik" ? "Kargo: Ücretsiz (₺" + nf.format(((CFG.commerce || {}).shipping || {}).freeOverTL) + " üzeri)"
-            : t.ship.free === "dahil" ? "Kargo: Ücretsiz (fiyata dahil)"
-            : "Kargo: ₺" + nf.format(t.shipT) + (t.ship.disc ? " (çoklu ürün indirimi −₺" + nf.format(t.ship.disc) + ")" : ""));
-          msg.push("Ödenecek: ₺" + nf.format(t.cartT + t.shipT));
-          if (CFG.company && CFG.company.bank) msg.push("Hesap: " + CFG.company.bank.accountHolder + " · " + CFG.company.bank.iban);
-          msg.push("— Teslimat —", "Ad: " + v("ad"), "Tel: " + v("tel"));
-          if (v("eposta")) msg.push("E-posta: " + v("eposta"));
-          msg.push("İl/İlçe: " + v("il"), "Adres: " + v("adres"));
-          if (v("not")) msg.push("Not: " + v("not"));
-          if (wa) window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(msg.join("\n")), "_blank");
-          var done = $("#ordDone");
-          if (done) {
-            done.hidden = false;
-            done.textContent = L("Teşekkürler " + v("ad") + "! Siparişiniz WhatsApp üzerinden iletiliyor; onay ve ödeme bilgisi için aynı gün dönüş yapacağız.",
-              "Thank you " + v("ad") + "! Your order is being sent via WhatsApp.",
-              "Danke " + v("ad") + "! Ihre Bestellung wird per WhatsApp übermittelt.",
-              "Спасибо, " + v("ad") + "! Заказ отправляется через WhatsApp.");
-          }
+          // ---- Havale/EFT: sipariş ÖNCE sunucuya kaydedilir (/api/order/havale).
+          // Tutarı sunucu hesaplar; buradan yalnız kalemler ve teslimat bilgisi gider.
+          // Sepet ancak sunucu numarayı döndürünce boşaltılır.
+          if (btn) { btn.disabled = true; btn.textContent = L("Siparişiniz kaydediliyor…", "Saving your order…", "Bestellung wird gespeichert…", "Сохраняем заказ…"); }
+          var unlock = function () { ordSending = false; if (btn) { btn.disabled = false; btn.textContent = submitLabel("havale"); } };
+          fetch("/api/order/havale", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              items: t.ls.map(function (l) { return { id: l.p.id, qty: l.qty }; }),
+              teslim: t.pickup ? "isyeri" : "kargo",
+              buyer: { ad: v("ad"), tel: v("tel"), eposta: v("eposta"), il: v("il"), adres: v("adres") },
+              not: v("not"), lang: (doc.documentElement.lang || "tr").slice(0, 2),
+              website: v("website"), ms: Date.now() - openedAt
+            })
+          }).then(function (r) { return r.json().then(function (j) { return { st: r.status, j: j }; }); })
+            .then(function (out) {
+              var j = out.j || {};
+              if (out.st === 200 && j.ok && j.no) {
+                var d = { no: String(j.no), totalTL: +j.totalTL, pickup: t.pickup, at: Date.now(),
+                  items: t.ls.map(function (l) { return l.p.name + " × " + l.qty; }) };
+                try { sessionStorage.setItem(LAST, JSON.stringify(d)); sessionStorage.removeItem(MEM); } catch (e) {}
+                d.waText = waText(t, d.no);          // kişisel bilgi içerir: saklanmaz, yalnız bu ekranda
+                cart.clear();
+                ordSending = false;
+                showConfirm(d);
+                return;
+              }
+              unlock();
+              // Sunucu bir alanı reddetti: sebep o alanın altına yazılır.
+              if (out.st === 400 && j.field && form[j.field] && form[j.field].name) { act("form_error"); setErr(form[j.field], j.error || ""); showBad(form[j.field]); return; }
+              if (out.st === 400 && j.retry) { if (warnEl) { warnEl.hidden = false; warnEl.textContent = j.error || ""; } return; }
+              showFallback(t, out.st === 429 ? (j.error || "") : "");
+            })
+            .catch(function () { unlock(); showFallback(t, ""); });
         });
       }
       render();
@@ -1622,7 +1862,7 @@
           var havTL = netPrice ? listTL : Math.min(listTL, Math.round(listTL * (100 - cartPct) / 100 / 50) * 50);
           var showHav = cartPct && !netPrice;
           priceHtml = '<div class="pkg-price"><span class="pkg-price-lbl">' + priceLbl +
-            (showHav ? ' <em class="pkg-disc">🛒 ' + L("Sepette %" + cartPct + " indirim", cartPct + "% off in cart", cartPct + " % Rabatt im Warenkorb", "−" + cartPct + " % в корзине") + "</em>" : "") + "</span>" +
+            (showHav ? ' <em class="pkg-disc">🛒 ' + havaleBadge(cartPct) + "</em>" : "") + "</span>" +
             '<span class="pkg-price-row"><strong>₺' + nf.format(listTL) + "</strong>" +
             (usdOf(price) ? '<span class="pkg-alt">≈ $' + nf.format(usdOf(price)) + "</span>" : "") + "</span></div>" +
             (showHav ? '<p class="pkg-havale">💰 ' + L("Havale/EFT ile:", "By bank transfer:", "Per Überweisung:", "Банковским переводом:") +

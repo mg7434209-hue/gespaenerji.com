@@ -92,18 +92,18 @@ TXT_BUY = {
     "havale": "Havale/EFT ile:", "dec": "Adet azalt", "qty": "Adet", "inc": "Adet artır",
     "add": "🛒 Sepete ekle", "buy": "⚡ Hemen satın al", "wa": "💬 WhatsApp'tan sor",
     "ship": "Türkiye'nin her yerine kargo ile gönderilir.",
-    "eta": "Sipariş onayından sonra tahmini teslim:", "days": "iş günü.",
+    "eta": "Ödemeniz hesabımıza geçtikten sonra kargoya veriliş:", "days": "iş günü.",
     "ret": "Cayma hakkı (mesafeli satış):", "retd": "gün — anlaşmalı kargomuzla iade ücretsizdir.",
 }
 KARGO = [
     "Ürünler Türkiye'nin her iline anlaşmalı kargo ile gönderilir; teslimat için Antalya şartı yoktur.",
-    "Sipariş onayından sonra tahmini teslim süresi 2–5 iş günüdür; kargo takip numarası WhatsApp'tan iletilir.",
+    "Ödemenin hesabımıza geçmesinden itibaren ürün 2–5 iş günü içinde kargoya verilir; kargo takip numarası WhatsApp'tan iletilir.",
     # Gidiş kargosu (24 Kas 2026): Türkiye geneli sabit ücret, ürün fiyatına eklenir (config.commerce.shipping).
     t("Kargo ücreti ürün fiyatına eklenir ve sepette ayrıca gösterilir; birden fazla üründe kargoda indirim uygulanır. Fiyatlara KDV dahildir.",
       "The shipping fee is added to the product price and shown separately in the cart; a shipping discount applies when you order more than one product. Prices include VAT.",
       "Die Versandkosten werden zum Produktpreis addiert und im Warenkorb separat ausgewiesen; bei mehreren Produkten gibt es einen Versandrabatt. Preise inkl. MwSt.",
       "Стоимость доставки прибавляется к цене товара и отдельно показывается в корзине; при заказе нескольких товаров на доставку действует скидка. Цены включают НДС."),
-    "Mesafeli satış mevzuatı gereği teslim tarihinden itibaren 14 gün içinde cayma hakkınız vardır; sorunsuz teslim edilen üründe iade kargo ücreti alıcıya aittir.",
+    "Mesafeli satış mevzuatı gereği teslim tarihinden itibaren 14 gün içinde cayma hakkınız vardır; anlaşmalı kargo firmamızla yapılan iadede iade kargo bedeli bize, farklı bir kargo firması tercih edilirse alıcıya aittir.",
     "Hasarlı veya ayıplı üründe tüm masraflar bize aittir — kargoyu teslim alırken paketi görevli önünde kontrol edin.",
     "Antalya bölgesinde isteğe bağlı yerinde kurulum ve kullanım eğitimi sunulur.",
 ]
