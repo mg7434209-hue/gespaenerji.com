@@ -3,7 +3,7 @@ title: "Güneş Paneli, Akü ve MPPT Şarj Kontrol Satın Al | GESPA"
 description: "Lexron ve Arçelik güneş panelleri, LiFePO₄ akü, MPPT/PWM şarj kontrol cihazı, solar kablo ve hazır paketler. KDV dahil açık fiyat, Türkiye'ye kargo."
 canonical: https://www.gespaenerji.com/online-satis.html
 lang: tr
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -463,7 +463,7 @@ Sıkça Sorulan Sorular
 
 Paneller çift gönderilir: 460 W ve üzeri panellerde 1 adet ₺700, 2 adet ₺1.000; 460 W altı panellerde 1 adet ₺500, 2 adet ₺750. Sepette 2 veya daha fazla farklı ürün varsa toplam kargo ücretine %20 indirim uygulanır; ürün toplamı ₺50.000 ve üzeri siparişlerde kargo ücretsizdir. Siparişinizi Manavgat'taki işyerimizden teslim alırsanız kargo ücreti alınmaz. Havale/EFT indirimi kargo ücretine uygulanmaz.
 
-Sipariş onayından sonra tahmini teslim: **2–5** iş günü.
+Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 
 ### Hangi ödeme yöntemleriyle ödeyebilirim?
 

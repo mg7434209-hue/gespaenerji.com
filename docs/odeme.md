@@ -241,3 +241,17 @@ hangisinin müşteriye açık olduğunu ADMIN ANAHTARI seçer (müşteri seçmez
   cid=GM…"; cid = correlationId, tami destek isteği bununla bulur.
   9011 ("Şu anda işlemini gerçekleştiremiyoruz"): gesmarketim.com'dan
   denendiğinde alındı; tami'de kayıtlı site gespaenerji.com'dur.
+
+## Havale/EFT siparişi ve sipariş takibi (2 Ara 2026)
+
+- Sepette havale/EFT seçilip "Siparişi tamamla"ya basılınca sipariş önce sunucuya kaydedilir
+  (`POST /api/order/havale`): durum `havale-bekliyor`, sipariş numarası `GES…`. Müşteri onay
+  ekranında numarayı, ödenecek tutarı ve hesap bilgisini görür; açıklamaya numarayı yazması istenir.
+- İşletmeye "Havale siparişi ₺… — GES…" konulu e-posta gider (SMTP ayarlıysa). Admin panelindeki
+  **Siparişler** listesinde havale hesaba geçince "✓ Ödeme geldi" ile işaretlenir.
+- Kart ödemesi başarısız olursa ya da başlatıldıktan 30 dakika sonra sonuçlanmamışsa işletmeye
+  uyarı e-postası gider (müşteri aranabilsin diye ad/telefon içerir; log'a yazılmaz).
+- Kayıtlar `DATA_DIR/orders.json`'dadır; kalıcı disk (Railway Volume) yoksa dağıtımda silinir —
+  o durumda sipariş e-postaları tek kalıcı kayıttır.
+- Müşteriye havale siparişi için e-posta GÖNDERİLMEZ (yalnız sayfadaki onay ekranı).
+

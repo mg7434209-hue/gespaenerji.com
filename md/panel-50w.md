@@ -3,7 +3,7 @@ title: "50W Güneş Paneli Fiyatı | GESPA Enerji"
 description: "50W Güneş Paneli: küçük aydınlatma, kamera ve akü şarjı için. KDV dahil fiyat, Türkiye'nin her yerine kargo."
 canonical: https://www.gespaenerji.com/panel-50w.html
 lang: tr
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -27,14 +27,14 @@ KDV dahil fiyattır.
 
 💳 Kredi kartına 12 aya kadar taksit (vade farkı uygulanır) — ödeme sayfasında seçilir
 
-🚚 Kargo: **₺500** · 2 adet: **₺750** · Ürün + kargo: **₺2.250** · 2–5 iş günü
+🚚 Kargo: **₺500** · 2 adet: **₺750** · Ürün + kargo: **₺2.250** · 2–5 iş günü içinde kargoya verilir
 
 [🛒 Sepete ekle](https://www.gespaenerji.com/sepet.html)
 
 [⚡ Hemen satın al](https://www.gespaenerji.com/sepet.html)
 [💬 WhatsApp'tan sor](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%2250W%20G%C3%BCne%C5%9F%20Paneli%22%20(GES-PNL-50)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Fpanel-50w.html)
 
-- ⏱️ Sipariş onayından sonra tahmini teslim: **2–5** iş günü.
+- ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **2 yıl**
 - 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura
@@ -69,9 +69,9 @@ Bu ürünün üretici künyesi elimizde yok; güç, sınıf ve marka dışındak
 Voc, Isc ve monokristal nedir? [GES Sözlüğü →](https://www.gespaenerji.com/sozluk.html#voc-isc)
 
 - Ürünler Türkiye'nin her iline anlaşmalı kargo ile gönderilir; teslimat için Antalya şartı yoktur.
-- Sipariş onayından sonra tahmini teslim süresi 2–5 iş günüdür; kargo takip numarası WhatsApp'tan iletilir.
+- Ödemenin hesabımıza geçmesinden itibaren ürün 2–5 iş günü içinde kargoya verilir; kargo takip numarası WhatsApp'tan iletilir.
 - Kargo ücreti ürün fiyatına eklenir ve sepette ayrıca gösterilir; birden fazla üründe kargoda indirim uygulanır. Fiyatlara KDV dahildir.
-- Mesafeli satış mevzuatı gereği teslim tarihinden itibaren 14 gün içinde cayma hakkınız vardır; sorunsuz teslim edilen üründe iade kargo ücreti alıcıya aittir.
+- Mesafeli satış mevzuatı gereği teslim tarihinden itibaren 14 gün içinde cayma hakkınız vardır; anlaşmalı kargo firmamızla yapılan iadede iade kargo bedeli bize, farklı bir kargo firması tercih edilirse alıcıya aittir.
 - Hasarlı veya ayıplı üründe tüm masraflar bize aittir — kargoyu teslim alırken paketi görevli önünde kontrol edin.
 - Antalya bölgesinde isteğe bağlı yerinde kurulum ve kullanım eğitimi sunulur.
 

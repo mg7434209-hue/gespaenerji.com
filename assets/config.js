@@ -171,7 +171,7 @@ window.GESPA.config = {
   hero: { intervalMs: 4000 },
 
   // Sepet indirimi (%) — vitrinde LİSTE fiyatı gösterilir, indirim sipariş
-  // adımında uygulanır ("Sepette %N indirim" rozeti). 0 = kapalı.
+  // adımında YALNIZ havale/EFT ödemesinde uygulanır ("Havale/EFT'de %N indirim" rozeti). 0 = kapalı.
   // ORAN SABİT YAZILMAZ: sayfalardaki metinler orandan bağımsızdır, rakamı
   // yalnızca kart rozeti ve sipariş özeti config'ten okuyup yazar.
   cartDiscountPct: 3,

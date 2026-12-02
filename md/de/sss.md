@@ -3,7 +3,7 @@ title: "Häufige Fragen — Solarenergie, Bestellung und Montage"
 description: "Antworten zu Solaranlagen, Akkus, Solarumrüstung von E-Fahrzeugen, Bestellung, Versand, Zahlung und Montage an einem Ort. GESPA Energy, Manavgat / Antalya."
 canonical: https://www.gespaenerji.com/de/sss.html
 lang: de
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -255,7 +255,7 @@ Die Produkte werden per Vertragsspedition in alle Provinzen der Türkei geliefer
 
 Module werden paarweise versandt: ab 460 W 1 Stück ₺700, 2 Stück ₺1.000; unter 460 W 1 Stück ₺500, 2 Stück ₺750. Bei 2 oder mehr verschiedenen Produkten im Warenkorb gibt es 20 % Rabatt auf die gesamten Versandkosten; ab einem Warenwert von ₺50.000 ist der Versand kostenlos. Bei Abholung in unserem Geschäft in Manavgat fallen keine Versandkosten an. Der Überweisungsrabatt gilt nicht für die Versandkosten.
 
-Voraussichtliche Lieferung nach Bestellbestätigung: **2–5** Werktage.
+Versand nach Zahlungseingang: **2–5** Werktage.
 
 ### Welche Zahlungsarten gibt es?
 

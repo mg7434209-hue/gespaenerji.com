@@ -3,7 +3,7 @@ title: "Arçelik 540W Solar Panel | GESPA Energy"
 description: "Arçelik 540 W grade-A monocrystalline solar panel for rooftop and ground systems; pallet shipments available."
 canonical: https://www.gespaenerji.com/en/panel-arcelik-540w.html
 lang: en
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -27,14 +27,14 @@ Price includes VAT.
 
 💳 Up to 12 monthly instalments by card (interest applies) — chosen on the payment page
 
-🚚 Shipping: **₺700** · 2 pcs: **₺1.000** · Product + shipping: **₺10.700** · 2–5 working days
+🚚 Shipping: **₺700** · 2 pcs: **₺1.000** · Product + shipping: **₺10.700** · dispatched within 2–5 business days
 
 [🛒 Add to cart](https://www.gespaenerji.com/en/sepet.html)
 
 [⚡ Buy it now](https://www.gespaenerji.com/en/sepet.html)
 [💬 Ask on WhatsApp](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22Ar%C3%A7elik%20540%20W%20G%C3%BCne%C5%9F%20Paneli%22%20(GES-PNL-540)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Fpanel-arcelik-540w.html)
 
-- ⏱️ Estimated delivery after order confirmation: **2–5** business days.
+- ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
 - 🔒 Secure payment: iyzico / tami · invoice with every order
@@ -70,9 +70,9 @@ We do not have the manufacturer's datasheet for this product; for values other t
 What do Voc, Isc and monocrystalline mean? [Solar Glossary →](https://www.gespaenerji.com/en/sozluk.html#voc-isc)
 
 - Products are shipped by contracted courier to every province of Türkiye; delivery is not limited to Antalya.
-- Estimated delivery is 2–5 business days after order confirmation; the tracking number is sent via WhatsApp.
+- The product is handed to the courier within 2–5 business days after the payment reaches our account; the tracking number is sent via WhatsApp.
 - The shipping fee is added to the product price and shown separately in the cart; a shipping discount applies when you order more than one product. Prices include VAT.
-- Under distance-selling rules you may withdraw within 14 days of delivery; for a problem-free delivery the return shipping is paid by the buyer.
+- Under distance-selling rules you may withdraw within 14 days of delivery; return shipping is paid by us when sent with our contracted courier, and by the buyer if a different courier is chosen.
 - For damaged or defective goods all costs are ours — please inspect the parcel in front of the courier on delivery.
 - Optional on-site installation and training is offered in the Antalya region.
 

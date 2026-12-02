@@ -3,7 +3,7 @@ title: "Солнечное переоборудование — BOOST MPPT | GES
 description: "Солнечные панели для гольф-каров и служебных машин. MS Teknik BOOST MPPT 24–72 В: AGM, гель, свинцово-кислотные и литий, настройка по Bluetooth."
 canonical: https://www.gespaenerji.com/ru/elektrikli-arac-donusum.html
 lang: ru
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -29,14 +29,14 @@ publisher: "GESPA Enerji"
 
 💳 До 12 ежемесячных платежей картой (с процентами) — выбирается на странице оплаты
 
-🚚 Доставка бесплатно — включена в цену · 2–5 рабочих дней
+🚚 Доставка бесплатно — включена в цену · отправка в течение 2–5 рабочих дней
 
 [🛒 В корзину](https://www.gespaenerji.com/ru/sepet.html)
 
 [💬 Спросить в WhatsApp](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22MS%20Teknik%20BOOST%20MPPT%2024-72%20V%20%C5%9Earj%20Kontrol%20Cihaz%C4%B1%22%20(GES-EV-BOOST)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Felektrikli-arac-donusum.html)
 [❓ Подойдёт ли моей машине?](#sss)
 
-- ⏱️ Ориентировочная доставка после подтверждения заказа: **2–5** рабочих дня.
+- ⏱️ Отправка после поступления оплаты: **2–5** рабочих дня.
 - 🔄 Право на отказ (дистанционная продажа): **14** дней — возврат через нашу договорную службу доставки бесплатный.
 - 🛡️ Гарантия: **2 года**
 - 🔒 Безопасная оплата: iyzico / tami · счёт-фактура к каждому заказу

@@ -3,7 +3,7 @@ title: "Lexron 30A PWM-Laderegler 12/24V | GESPA Energy"
 description: "Lexron 30 A PWM-Solarladeregler für 12/24-V-Batteriesysteme. Werte vom Produktetikett; das vollständige Datenblatt auf Anfrage. Versand in die ganze Türkei."
 canonical: https://www.gespaenerji.com/de/lexron-pwm-30a.html
 lang: de
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -27,14 +27,14 @@ Preis inkl. MwSt.
 
 💳 Bis zu 12 Monatsraten per Karte (mit Zinsaufschlag) — auf der Zahlungsseite wählbar
 
-🚚 Versand: **₺250** · Produkt + Versand: **₺1.070** · 2–5 Werktage
+🚚 Versand: **₺250** · Produkt + Versand: **₺1.070** · Versand innerhalb von 2–5 Werktagen
 
 [🛒 In den Warenkorb](https://www.gespaenerji.com/de/sepet.html)
 
 [⚡ Jetzt kaufen](https://www.gespaenerji.com/de/sepet.html)
 [💬 Per WhatsApp fragen](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22Lexron%2030%20A%20PWM%20%C5%9Earj%20Kontrol%20Cihaz%C4%B1%2012%2F24%20V%22%20(GM-30APWMSARJKONT)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Flexron-pwm-30a.html)
 
-- ⏱️ Voraussichtliche Lieferung nach Bestellbestätigung: **2–5** Werktage.
+- ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
 - 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
@@ -74,9 +74,9 @@ Die Werte stammen aus dem Produktnamen und dem Etikett am Gerät. Für Werte wie
 Was sind PWM und MPPT? [Solar-Glossar →](https://www.gespaenerji.com/de/sozluk.html#mppt)
 
 - Die Produkte werden per Vertragsspedition in alle Provinzen der Türkei geliefert; die Lieferung ist nicht auf Antalya beschränkt.
-- Die Lieferzeit beträgt ca. 2–5 Werktage nach Bestellbestätigung; die Sendungsnummer kommt per WhatsApp.
+- Die Ware wird innerhalb von 2–5 Werktagen nach Zahlungseingang dem Versand übergeben; die Sendungsnummer kommt per WhatsApp.
 - Die Versandkosten werden zum Produktpreis addiert und im Warenkorb separat ausgewiesen; bei mehreren Produkten gibt es einen Versandrabatt. Preise inkl. MwSt.
-- Nach Fernabsatzrecht können Sie binnen 14 Tagen ab Lieferung widerrufen; bei einwandfreier Lieferung trägt der Käufer die Rücksendekosten.
+- Nach Fernabsatzrecht können Sie binnen 14 Tagen ab Lieferung widerrufen; die Rücksendekosten tragen wir bei Versand mit unserem Vertragskurier, bei einem anderen Kurier der Käufer.
 - Bei beschädigter oder mangelhafter Ware tragen wir alle Kosten — bitte prüfen Sie das Paket bei der Übergabe vor dem Zusteller.
 - In der Region Antalya bieten wir optional Vor-Ort-Montage und Einweisung an.
 

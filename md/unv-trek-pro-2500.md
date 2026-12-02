@@ -3,7 +3,7 @@ title: "UNV Trek Pro 2500 W Taşınabilir Güç İstasyonu | GESPA"
 description: "2500 W sürekli çıkış, 2496 Wh batarya, 4 × 230 V saf sinüs priz, 30 ms UPS. Kamp, karavan ve ev tipi yedek güç için taşınabilir güç istasyonu."
 canonical: https://www.gespaenerji.com/unv-trek-pro-2500.html
 lang: tr
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -27,7 +27,7 @@ KDV dahil fiyattır.
 
 💳 Kredi kartına 12 aya kadar taksit (vade farkı uygulanır) — ödeme sayfasında seçilir
 
-🚚 Kargo ücretsiz · 2–5 iş günü
+🚚 Kargo ücretsiz · 2–5 iş günü içinde kargoya verilir
 
 [🛒 Sepete ekle](https://www.gespaenerji.com/sepet.html)
 
@@ -35,7 +35,7 @@ KDV dahil fiyattır.
 [📦 Tüm ürünler](https://www.gespaenerji.com/online-satis.html)
 
 - 📦 Stok sınırlıdır — bu üründen elimizde 1 adet kalmıştır.
-- ⏱️ Sipariş onayından sonra tahmini teslim: **2–5** iş günü.
+- ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **2 yıl**
 - 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura
@@ -88,9 +88,9 @@ AC, DC ve USB grupları ayrı ayrı açılıp kapatılabilir; kullanılmayan gru
 Buradaki değerler üreticinin ürün künyesinden alınmıştır. Batarya kimyası, şarj süresi, ağırlık ve ölçü bilgileri künyede yer almadığı için yazılmamıştır — bu değerlere ihtiyacınız varsa sipariş öncesi WhatsApp'tan sorun, üreticiden teyit ederek bildirelim.
 
 - Ürünler Türkiye'nin her iline anlaşmalı kargo ile gönderilir; teslimat için Antalya şartı yoktur.
-- Sipariş onayından sonra tahmini teslim süresi 2–5 iş günüdür; kargo takip numarası WhatsApp'tan iletilir.
+- Ödemenin hesabımıza geçmesinden itibaren ürün 2–5 iş günü içinde kargoya verilir; kargo takip numarası WhatsApp'tan iletilir.
 - Kargo ücreti ürün fiyatına eklenir ve sepette ayrıca gösterilir; birden fazla üründe kargoda indirim uygulanır. Fiyatlara KDV dahildir.
-- Mesafeli satış mevzuatı gereği teslim tarihinden itibaren 14 gün içinde cayma hakkınız vardır; sorunsuz teslim edilen üründe iade kargo ücreti alıcıya aittir.
+- Mesafeli satış mevzuatı gereği teslim tarihinden itibaren 14 gün içinde cayma hakkınız vardır; anlaşmalı kargo firmamızla yapılan iadede iade kargo bedeli bize, farklı bir kargo firması tercih edilirse alıcıya aittir.
 - Hasarlı veya ayıplı üründe tüm masraflar bize aittir — kargoyu teslim alırken paketi görevli önünde kontrol edin.
 - Bu üründen elimizde 1 adet bulunmaktadır; stok tükendiğinde tedarik süresi sipariş öncesi bildirilir.
 

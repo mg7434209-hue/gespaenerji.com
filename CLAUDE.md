@@ -445,8 +445,9 @@ ve sepet simgesi ekran dışında kalır.
   Sepette oranları FARKLI kalemler varsa özet tek
   "%N" YAZMAZ, yalnız tutarı gösterir (main.js `pctOfLines`).
   UYARI: bu indirim yalnızca HAVALE/EFT'te geçerlidir — kart ödemesinde
-  liste fiyatı tahsil edilir (server.js `pkgListTL`). "Sepette %N indirim"
-  rozetinin yanında havale satırı hep dursun, yoksa kartla ödeyen yanılır.
+  liste fiyatı tahsil edilir (server.js `pkgListTL`). Rozet bu yüzden
+  "Havale/EFT'de %N indirim" yazar (main.js `havaleBadge`, oran config'ten);
+  "sepette indirim" diye yazma, kartla ödeyen yanılır (test denetler).
 - `brand: "…"` → ÜRÜNÜN markası (satıcının değil). Başka üreticinin markalı
   ürününde yazılır; boşsa JSON-LD'ye GESPA Enerji girer.
 - `price: null` + `priceOnRequest: true` → fiyatı HENÜZ BELİRLENMEMİŞ ürün:
@@ -843,6 +844,47 @@ Ayrıntı ve kurallar: @docs/satis-asistani.md
   sonra silinir. Maskeyi ya da onayı KALDIRMA; kvkk.html bunlara dayanır.
 - Projenin TEK npm bağımlılığı `@anthropic-ai/sdk`'dir (tembel yüklenir);
   başka bağımlılık ekleme.
+
+## Sepet ve sipariş akışı (2 Ara 2026 · `sepet.html` · main.js sepet bölümü · server.js `/api/order/havale`)
+- HAVALE/EFT SİPARİŞİ SUNUCUDA KAYDEDİLİR. Eskiden yalnız WhatsApp penceresi açılıyordu
+  (kayıt, numara, bildirim yoktu; WhatsApp açılmazsa sipariş kayboluyordu). Akış:
+  form → `POST /api/order/havale` → `orders.json`'da `havale:<no>` kaydı (durum
+  `havale-bekliyor`, `method: "havale"`) → işletmeye e-posta → sayfada onay ekranı
+  (sipariş no, ödenecek tutar, config'teki hesap bilgisi, "açıklamaya sipariş numarasını
+  yazın", isteğe bağlı WhatsApp düğmesi). Sepet YALNIZ sunucu numarayı döndürünce boşalır.
+  Sunucuya ulaşılamazsa "Siparişiniz kaydedilemedi" yazılır, sepet/form durur ve WhatsApp
+  yedek düğme olarak sunulur — "siparişiniz iletiliyor" diye YAZMA.
+- Tutarı SUNUCU hesaplar: `basketLines` (kartla ortak süzgeç; adet 99'u ve ürünün `stock`
+  adedini aşamaz, aynı ürün iki satırda gelirse birleşir) + `pkgHavaleTL` (main.js
+  `pkgUnit().cart` ve build.js `havaleTL` ile AYNI kural) + `cfg.shipCalc`. İstemciden
+  gelen hiçbir tutar okunmaz. Spam kuralları `/api/lead` ile aynı (gizli `website` alanı,
+  3 sn, IP başına 10 dk'da 3 / günde 10). Log'a yalnız sipariş numarası yazılır.
+- Hangi ödeme yönteminin ÖN SEÇİLİ olduğu işletme kararıdır (şu an havale) — değiştirme.
+- Form: `novalidate` + alan ALTINDA Türkçe hata (`fieldMsg`/`validate`; sıra `CHECK`),
+  autocomplete öznitelikleri, yazılanlar `sessionStorage` `gespa-ord-form`'da (kimlik no,
+  firma ve kart alanları ASLA saklanmaz; sipariş kaydedilince silinir). Onay ekranı aynı
+  sekmede `gespa-ord-last` ile yenilemeye dayanır. Yeni depolama anahtarı eklersen
+  `cerez-politikasi.html`'e de yaz (test denetler).
+- TCKN/VKN alanının altındaki açıklama (`#payTcknHelp`) sağlayıcıya göre yazılır: iyzico'da
+  "kart bilgisi bu sayfada girilmez" cümlesi eklenir, tami'de eklenmez (kart formu sayfadadır).
+- Telefonda sepette iletişim çubuğu ve asistan balonu YOKTUR (CSS `body:has(#cartForm)`);
+  yerinde `.co-bar` "Ödenecek ₺X · Siparişi tamamla" durur. Kart limiti uyarısında
+  `[data-pay-switch]` düğmesi havaleye geçirir. Gönder düğmesinin altındaki `.ord-ident`
+  şeridi footer'daki config alanlarını (unvan, MERSİS, vergi d./no) ve ödeme logosunu tekrarlar.
+- Sipariş hunisi (anonim günlük sayaç, `/api/ev` `act`): tarayıcıdan `checkout_open`
+  (sekme başına bir kez), `pay_method_havale|kart`, `submit_try`, `form_error`; YALNIZ
+  sunucudan (`actBump`) `order_havale`, `pay_start`, `pay_ok`, `pay_fail`. Admin: "Sipariş
+  hunisi" kutucukları ve "Siparişler" listesi (`/api/orders`; ad/telefon/WhatsApp gider,
+  TCKN/VKN ve e-posta GİTMEZ; havale siparişi "Ödeme geldi" → `havale-odendi`).
+- İşletmeye e-posta: havale siparişi (`havaleMailBody`), başarısız kart ödemesi ve
+  başlatıldıktan 30 dk sonra hâlâ `pending` duran kart siparişi (`cardTroubleMail`;
+  `pendingSweep` süreç içi zamanlayıcıdır — CRON YOK, `PAY_PENDING_MS` yalnız test içindir).
+- SATIŞ ŞARTI METİNLERİ: bağlayıcı kaynak `iade-teslimat.html` + mesafeli satış sözleşmesi.
+  2–5 iş günü KARGOYA VERİLİŞ süresidir ("tahmini teslim" değil; JSON-LD'de `handlingTime`),
+  iade kargosu anlaşmalı kargoyla bize, başka kargoyla alıcıya aittir. build.js
+  `policyText()` her TR sayfada eski çelişkili cümleleri bu anlamla değiştirir; ürün
+  sayfası üreten betiklerde de aynı cümleler yazılıdır. Politika değişirse ÖNCE iki
+  politika sayfasını, sonra `POLICY_TEXT` + betik metinleri + i18n.js karşılıklarını güncelle.
 
 ## Kargo ücreti — sabit, ürüne EKLENİR (24 Kas 2026, işletme kararı)
 "Alıcı ödemeli" KALKTI. Kargo Türkiye geneli sabittir, ürün tutarına eklenir,

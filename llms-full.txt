@@ -101,7 +101,8 @@ Markalar — panel: Arçelik, Lexron, Bakırlar · inverter: Tescom, Mexxsun, Le
 - Hero LED 600 W Solar Sokak Armatürü (Radar Sensörlü, Kumandalı) — HL-5157 · Geniş bahçe, sokak, site, otopark ve fabrika sahası · ₺2.650 (≈ $54) liste (KDV dahil) · havale/EFT ile ₺2.550 (%3 indirimli) · kargo ₺250 → ürün + kargo ₺2.900 · 5 adet ve üzeri alımda adet fiyatı ₺2.450
 Fiyat ve kur: katalog fiyatları USD bazlıdır; ₺ karşılığı TCMB döviz satış kuruyla günlük güncellenir (kur, işletmenin belirlediği asgari kurun altına inmez). Bu dosyadaki ₺ tutarlar 1 USD = 49,2 ₺ ile hesaplandı; güncel fiyat sitededir.
 Kargo & iade: Paketler TÜRKİYE'NİN HER İLİNE anlaşmalı kargo ile gönderilir (teslimat
-Antalya ile sınırlı değildir). Sipariş onayından sonra tahmini teslim 2–5 iş günü;
+Antalya ile sınırlı değildir). Ödemenin hesaba geçmesinden itibaren ürün 2–5 iş günü içinde kargoya verilir
+(kargo firmasının teslim süresi il/ilçeye göre değişir);
 kargo ücreti Türkiye geneli SABİTTİR, ürün fiyatına eklenir ve siparişle birlikte ödenir (teslimatta
 ayrıca ücret alınmaz); her ürünün kargo ücreti yukarıdaki satırında yazılıdır. Paneller çift gider:
 460 W ve üzeri panelde 1 adet ₺700, 2 adet ₺1.000; 460 W altı panelde 1 adet ₺500, 2 adet ₺750 (3 adet = çift + tek, 4 adet = iki çift).

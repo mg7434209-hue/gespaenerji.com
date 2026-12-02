@@ -3,7 +3,7 @@ title: "Lexron 1200 W Portable Power Station | GESPA"
 description: "Lexron 1200 W portable power station: 1152 Wh LiFePO₄, pure sine AC, USB, Type-C PD 100 W, 12 V DC. A 160 W solar panel can be connected."
 canonical: https://www.gespaenerji.com/en/lexron-guc-istasyonu-1200w.html
 lang: en
-dateModified: 2026-11-23
+dateModified: 2026-12-02
 publisher: "GESPA Enerji"
 ---
 
@@ -27,14 +27,14 @@ Price includes VAT.
 
 💳 Up to 12 monthly instalments by card (interest applies) — chosen on the payment page
 
-🚚 Shipping: **₺400** · Product + shipping: **₺26.400** · 2–5 working days
+🚚 Shipping: **₺400** · Product + shipping: **₺26.400** · dispatched within 2–5 business days
 
 [🛒 Add to cart](https://www.gespaenerji.com/en/sepet.html)
 
 [⚡ Buy it now](https://www.gespaenerji.com/en/sepet.html)
 [💬 Ask on WhatsApp](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22Lexron%201200%20W%20Ta%C5%9F%C4%B1nabilir%20G%C3%BC%C3%A7%20%C4%B0stasyonu%22%20(GES-GUC-1200)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Flexron-guc-istasyonu-1200w.html)
 
-- ⏱️ Estimated delivery after order confirmation: **2–5** business days.
+- ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
 - 🔒 Secure payment: iyzico / tami · invoice with every order
@@ -85,9 +85,9 @@ Values are taken from the business's product datasheet and promotional images. F
 What are LiFePO₄ and cycle life? [Solar Glossary →](https://www.gespaenerji.com/en/sozluk.html#lifepo4)
 
 - Products are shipped by contracted courier to every province of Türkiye; delivery is not limited to Antalya.
-- Estimated delivery is 2–5 business days after order confirmation; the tracking number is sent via WhatsApp.
+- The product is handed to the courier within 2–5 business days after the payment reaches our account; the tracking number is sent via WhatsApp.
 - The shipping fee is added to the product price and shown separately in the cart; a shipping discount applies when you order more than one product. Prices include VAT.
-- Under distance-selling rules you may withdraw within 14 days of delivery; for a problem-free delivery the return shipping is paid by the buyer.
+- Under distance-selling rules you may withdraw within 14 days of delivery; return shipping is paid by us when sent with our contracted courier, and by the buyer if a different courier is chosen.
 - For damaged or defective goods all costs are ours — please inspect the parcel in front of the courier on delivery.
 - Optional on-site installation and training is offered in the Antalya region.
 

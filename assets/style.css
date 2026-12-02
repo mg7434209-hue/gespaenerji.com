@@ -3075,3 +3075,44 @@ body:has(main[data-usta]){padding-bottom:0 !important}
 .usta-pp{margin-left:auto;font-weight:800;font-family:var(--font);color:var(--green)}
 /* Cihaz sayfalarında araç başlığı sayfa H1'ini yineler: görsel olarak gizli (ekran okuyucu ve botlar için duruyor), hesap daha yukarıdan başlar */
 main[data-usta-dev] #cihaz-gunes>h3,main[data-usta-dev] #cihaz-gunes>.usta-one{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- Sepet: sipariş formu (alan altı uyarı, kimlik şeridi, onay ekranı, telefon alt çubuğu) ---- */
+.ord-err{display:block;margin:5px 0 0;color:#c0392b;font-size:.84rem;font-weight:600;line-height:1.35}
+.ord-form [aria-invalid="true"]{border-color:#c0392b !important;box-shadow:0 0 0 2px rgba(192,57,43,.15)}
+.ord-help{display:block;margin:5px 0 0;color:var(--muted);font-size:.8rem;line-height:1.4}
+.ord-switch{margin:8px 0 0;display:inline-flex}
+.cart-item-max{margin:6px 0 0;font-size:.8rem;color:var(--muted)}
+.ord-ident{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-size:.78rem;color:var(--muted);line-height:1.45}
+.ord-ident p{margin:0 0 4px}
+.ord-ident strong{color:var(--ink)}
+/* Logo bandı açık renklidir (footer'ın lacivert zemini için hazırlanmış); aynı zemin verilir. */
+.ord-ident img{height:36px;width:auto;max-width:100%;display:block;margin:10px auto 0;padding:7px 12px;border-radius:8px;background:#1f2f78;box-sizing:border-box}
+.ord-fail{color:#c0392b;border:1px solid #c0392b;border-radius:10px;padding:12px 14px;background:rgba(192,57,43,.06)}
+.ord-fail-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ord-confirm{max-width:680px;margin:0 auto;background:var(--card);border:2px solid var(--green);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.ord-confirm:focus{outline:none}
+.ord-confirm h2{margin:0 0 8px;font-size:1.45rem}
+.ord-confirm-lead{margin:0 0 16px;color:var(--muted)}
+.ord-confirm-rows{display:grid;gap:8px;margin:0 0 14px}
+.ord-confirm-rows>div{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-alt)}
+.ord-confirm-rows span{color:var(--muted);font-size:.88rem}
+.ord-confirm-rows strong{font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+.ord-confirm-no strong,.ord-confirm-sum strong{font-size:1.25rem;color:var(--green)}
+.ord-confirm-desc{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:rgba(245,166,35,.14);font-weight:700}
+.ord-confirm-items{margin:0 0 14px;padding-left:20px;color:var(--muted);font-size:.92rem}
+.ord-confirm-acts{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.btn-wa{background:#25d366;color:#fff;border-color:#25d366}
+/* Sepette asistan balonu ve iletişim çubuğu yok: formu örtmesinler. */
+body:has(#cartForm) .gchat-fab,body:has(#cartForm) .gchat-nudge{display:none !important}
+.co-bar{display:none}
+@media(max-width:760px){
+  body:has(#cartForm) .mobile-cta{display:none !important}
+  .co-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:95;align-items:center;gap:10px;
+    background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:8px 12px}
+  .co-bar-sum{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .co-bar-sum small{color:var(--muted);font-size:.74rem}
+  .co-bar-sum b{font-size:1.12rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .co-bar-btn{flex:1;min-height:48px;padding:0 12px;justify-content:center;white-space:nowrap}
+  .ord-confirm{padding:18px 14px}
+}
+@media print{.co-bar{display:none !important}}

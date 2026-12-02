@@ -680,7 +680,7 @@ function hydrateProductTemplate(html, cfg, p) {
       ? '<span>Kargo ücretsiz</span>'
       : '<span>Kargo</span>: <b>₺' + nfTr(sf.one) + '</b>' + (sf.two != null ? ' · <span>2 adet</span>: <b>₺' + nfTr(sf.two) + '</b>' : '') +
         (tlNow != null ? ' · <span>Ürün + kargo</span>: <b>₺' + nfTr(tlNow + sf.one) + '</b>' : '')) +
-    ' · <span>' + esc(days) + ' iş günü</span></p><!-- /SHIPROW -->';
+    ' · <span>' + esc(days) + ' iş günü içinde kargoya verilir</span></p><!-- /SHIPROW -->';
   const rows = '<!-- PRICEROWS:STATIC --><div class="pd-rows">' +
     (com.taksitMax ? '<p class="pd-row pd-taksit" data-pay-taksit>💳 <span>' + esc("Kredi kartına " + com.taksitMax + " aya kadar taksit" + (com.taksitVadeFarki ? " (vade farkı uygulanır)" : "") + " — ödeme sayfasında seçilir") + "</span></p>"
                    : '<p class="pd-row pd-taksit" data-pay-taksit hidden>💳 <span>Kredi kartına taksit — ödeme sayfasında seçilir</span></p>') + kargo +
@@ -1202,8 +1202,29 @@ function specProps(html) {
   }
   return out;
 }
-// commerce.shipDays "2–5" → taşıma süresi (elleçleme süresi UYDURULMAZ)
-function transitTime(com) {
+// SATIŞ ŞARTI METİNLERİ — bağlayıcı kaynak iade-teslimat.html ve
+// mesafeli-satis-sozlesmesi.html'dir. Ürün sayfaları (elle yazılanlar ve
+// tools/*-sayfalar.py çıktıları) eskiden iki noktada onlarla çelişiyordu:
+//  1) "tahmini teslim 2–5 iş günü" — politika 2–5 iş gününü KARGOYA VERİLİŞ
+//     süresi olarak verir (teslim süresi kargo firmasına ve ile göre değişir);
+//  2) "sorunsuz teslim edilen üründe iade kargo ücreti alıcıya aittir" — politika
+//     anlaşmalı kargoyla iadede bedeli SATICIYA, başka kargoda alıcıya yükler.
+// Build her TR sayfada eski cümleyi politikadaki anlamıyla değiştirir; yeni bir
+// ürün sayfası eski metinle gelse de çelişki yayına çıkmaz. Yeni cümlelerin
+// EN/DE/RU karşılığı i18n.js'tedir (anahtar bu metinlerle BİREBİR aynı olmalı).
+const POLICY_TEXT = [
+  ["Sipariş onayından sonra tahmini teslim:", "Ödemeniz hesabımıza geçtikten sonra kargoya veriliş:"],
+  [/Sipariş onayından sonra tahmini teslim süresi (\d+\s*[–-]\s*\d+) iş günüdür;/g, "Ödemenin hesabımıza geçmesinden itibaren ürün $1 iş günü içinde kargoya verilir;"],
+  ["sorunsuz teslim edilen üründe iade kargo ücreti alıcıya aittir.", "anlaşmalı kargo firmamızla yapılan iadede iade kargo bedeli bize, farklı bir kargo firması tercih edilirse alıcıya aittir."]
+];
+function policyText(html) {
+  POLICY_TEXT.forEach(([a, b]) => { html = typeof a === "string" ? html.split(a).join(b) : html.replace(a, b); });
+  return html;
+}
+// commerce.shipDays "2–5" → KARGOYA VERİLİŞ (elleçleme) süresi: iade-teslimat.html ve
+// mesafeli satış sözleşmesi "ödemenin hesaba geçmesinden itibaren N iş günü içinde
+// kargoya verilir" der. Kargo firmasının taşıma süresi ile göre değişir, UYDURULMAZ.
+function handlingTime(com) {
   const m = /^(\d+)\s*[–-]\s*(\d+)$/.exec(String((com && com.shipDays) || "").trim());
   return m ? { "@type": "QuantitativeValue", minValue: +m[1], maxValue: +m[2], unitCode: "DAY" } : null;
 }
@@ -1399,8 +1420,8 @@ function packageProductLd(cfg, p, html) {
         shippingDestination: { "@type": "DefinedRegion", addressCountry: "TR" },
         // Kargo ücreti: Türkiye geneli sabit, 1 adet için (config.commerce.shipping).
         shippingRate: { "@type": "MonetaryAmount", value: shipFee(p, cfg).one, currency: "TRY" },
-        // Teslim süresi: commerce.shipDays "2–5" iş günü → yalnız taşıma süresi
-        ...(transitTime(com) ? { deliveryTime: { "@type": "ShippingDeliveryTime", transitTime: transitTime(com) } } : {})
+        // commerce.shipDays "2–5" iş günü → yalnız kargoya veriliş (elleçleme) süresi
+        ...(handlingTime(com) ? { deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: handlingTime(com) } } : {})
       }
     };
     ld.offers.priceValidUntil = priceValidUntil(cfg, p);
@@ -2535,7 +2556,8 @@ ${heaterLines}
 Markalar — panel: ${cfg.brands.panel.join(", ")} · inverter: ${cfg.brands.inverter.join(", ")} · MPPT/DC-DC: ${(cfg.brands.mppt || []).join(", ")} · akü: ${(cfg.brands.battery || []).join(", ")}${(cfg.brands.own || []).length ? " · kendi markamız: " + cfg.brands.own.join(", ") : ""}
 ${pkgLines}
 ${cfg.fx && cfg.fx.auto ? "Fiyat ve kur: katalog fiyatları USD bazlıdır; ₺ karşılığı TCMB döviz satış kuruyla günlük güncellenir (kur, işletmenin belirlediği asgari kurun altına inmez). Bu dosyadaki ₺ tutarlar 1 USD = " + String(cfg.usdTry).replace(".", ",") + " ₺ ile hesaplandı; güncel fiyat sitededir.\n" : ""}Kargo & iade: Paketler TÜRKİYE'NİN HER İLİNE anlaşmalı kargo ile gönderilir (teslimat
-Antalya ile sınırlı değildir). Sipariş onayından sonra tahmini teslim ${(cfg.commerce || {}).shipDays || "2–5"} iş günü;
+Antalya ile sınırlı değildir). Ödemenin hesaba geçmesinden itibaren ürün ${(cfg.commerce || {}).shipDays || "2–5"} iş günü içinde kargoya verilir
+(kargo firmasının teslim süresi il/ilçeye göre değişir);
 kargo ücreti Türkiye geneli SABİTTİR, ürün fiyatına eklenir ve siparişle birlikte ödenir (teslimatta
 ayrıca ücret alınmaz); her ürünün kargo ücreti yukarıdaki satırında yazılıdır. Paneller çift gider:
 ${(() => { const k = ((cfg.commerce || {}).shipping || {}).classes || {}; const b = k["panel-buyuk"] || {}, c = k["panel-kucuk"] || {};
@@ -2738,6 +2760,7 @@ function run() {
     if (!fs.existsSync(p)) continue;
     let html = fs.readFileSync(p, "utf8");
     const before = html;
+    html = policyText(html);
     html = hydrateHead(html, file);
     html = thumbify(html);
     html = hydrateHelp(html, file);
