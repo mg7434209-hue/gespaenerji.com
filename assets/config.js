@@ -122,9 +122,12 @@ window.GESPA.config = {
     // seedVisitsFromLive + railway.json healthcheck), taban artık elle
     // taşınmaz. Taşıma geçmişi: 25 Eyl 1000 → 1088 (sıfırlanmadan önce görülen
     // 1.080 + 8); 26 Eyl 1088 → 1269 (o gün iki güncellemede kaybolan en az
-    // 181 ziyaret: sabah rozeti 1.269 gösteriyordu).
-    base: 1269,
-    start: "2026-09-26",     // base'in geçerli olduğu tarih (YYYY-AA-GG)
+    // 181 ziyaret: sabah rozeti 1.269 gösteriyordu); 3 Ara 1269 → 9333
+    // (Volume bağlanırken eski sunucu önce durduğu için devir yapılamadı,
+    // sayaç 0'dan başladı; 1 Ara 20:53'te rozet 9.333 gösteriyordu, sonraki
+    // ziyaretler kayıp — toplam olduğundan az görünür, fazla değil).
+    base: 9333,
+    start: "2026-12-03",     // base'in geçerli olduğu tarih (YYYY-AA-GG)
     perDayEstimate: 30,      // API yokken günlük tahmini ziyaret artışı
     showOnline: true         // "şu an sitede" canlı sayısı (yalnız API varken)
   },
