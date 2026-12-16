@@ -3,7 +3,7 @@ title: "700 W Bifacial TOPCon Güneş Paneli Fiyatı | GESPA Enerji"
 description: "700 W Bifacial TOPCon Güneş Paneli: Voc 53,27 V, 2278 × 1133 mm. Kargo kasalı elektrikli araçlar, çatı ve arazi sistemleri için. Tüm Türkiye'ye kargo."
 canonical: https://www.gespaenerji.com/panel-700w.html
 lang: tr
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ KDV dahil fiyattır.
 - ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **30 yıl güç (30. yılda %87,4)**
-- 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura
+- 🔒 Güvenli ödeme: Garanti BBVA tami · her siparişe fatura
 - 🔌 Şarj kontrol cihazı ve kablo ürüne dahil değildir.
 
 🔆 700 W bifacial ☀️ Ön yüz 610 Wp ✂️ 144 yarım hücre

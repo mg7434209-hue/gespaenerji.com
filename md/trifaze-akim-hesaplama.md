@@ -3,7 +3,7 @@ title: "Trifaze Akım ve Güç Hesabı (Formül ve Araç) | GESPA"
 description: "Trifaze akım hesaplama: I = P/(√3·V·cosφ). Üç fazlı yükün akımını, gücünü ve hat gerilim düşümünü formül ve örnekle hesaplayan ücretsiz araç."
 canonical: https://www.gespaenerji.com/trifaze-akim-hesaplama.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

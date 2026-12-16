@@ -3,7 +3,7 @@ title: "Havensis 30A DC-DC-Ladegerät — Laden über die Lichtmaschine"
 description: "Havensis DCDC-1224 DC-DC-Ladegerät, das die Aufbaubatterie unterwegs über die Lichtmaschine lädt: 30 A, 12/24 V, 96,4 % Wirkungsgrad, Motor-aus-Erkennung…"
 canonical: https://www.gespaenerji.com/de/havensis-dcdc-30a.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Preis inkl. MwSt.
 - ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
-- 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
+- 🔒 Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung
 - 🔋 Batterien sind nicht im Lieferumfang enthalten.
 - 🏭 Hergestellt in der Türkei · Havensis
 

@@ -3,7 +3,7 @@ title: "Frequently Asked Questions — Solar Power, Orders and Installation"
 description: "Answers about solar power plants, batteries, EV solar conversion, ordering, shipping, payment and installation in one place. GESPA Energy, Manavgat / Antalya."
 canonical: https://www.gespaenerji.com/en/sss.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -259,7 +259,7 @@ Dispatch after your payment reaches our account: **2–5** business days.
 
 ### Which payment methods can I use?
 
-You can pay by credit card (secure payment via iyzico) or by bank transfer/EFT. For products with a bank-transfer discount, the discounted amount shown on the card applies; card payments are charged at the list price.
+You can pay by credit card (card and instalments secured by Garanti BBVA tami, 3D Secure) or by bank transfer/EFT. For products with a bank-transfer discount, the discounted amount shown on the card applies; card payments are charged at the list price.
 
 ### How do returns and the right of withdrawal work?
 

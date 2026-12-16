@@ -5,7 +5,21 @@ logolarının görünmesini şart koşuyor. Bu eksik olduğu için başvuru
 "Gerekli Kriterler Sağlanmadı" durumunda kalmış ve canlı işlemler
 `errorCode 10208 · INVALID_MERCHANT_OR_SP` ile reddedilmişti.
 
-## Yayındaki dosya
+## Yayındaki dosya (16 Ara 2026'dan beri)
+
+Kart ödemesi artık tami (Garanti BBVA); footer ve sepet bandı sağlayıcıdan
+bağımsızdır: `card-band.webp` = `kaynak/logo_band_white@2x.png`'nin x 256–912
+kırpımı (yalnız Mastercard · VISA · American Express · troy, 656×64, kayıpsız
+WebP; sayfada 287×28). build.js `CARD_BAND` her sayfaya eşitler.
+`iyzico-band.webp` repoda durur (iyzico yedek sağlayıcıdır; ona geri dönülürse
+logo şartı yeniden değerlendirilmeli).
+
+```python
+im = Image.open("kaynak/logo_band_white@2x.png").convert("RGBA")
+im.crop((256, 0, 912, 64)).save("card-band.webp", "WEBP", lossless=True, method=6)
+```
+
+## Önceki dosya
 
 | Dosya | İçerik |
 |---|---|

@@ -116,7 +116,7 @@
       <p style="color:var(--muted);margin:0 0 14px;font-size:.92rem">
         Katalogdaki bir ürüne bağlı olmadan, <strong>istediğiniz tutar için</strong> müşteriye özel kart ödeme
         bağlantısı üretir. Müşteri bağlantıyı açar, tutar hazır gelir; yalnızca fatura bilgilerini girip
-        iyzico ile öder. Havale/EFT indirimi kart ödemesinde <strong>uygulanmaz</strong>.
+        etkin kart sağlayıcısıyla öder (16 Ara 2026'dan beri Garanti BBVA tami; iyzico yalnız yedek). Havale/EFT indirimi kart ödemesinde <strong>uygulanmaz</strong>.
       </p>
       <div id="payOff" class="adm-note" hidden style="background:#fdf1e7;color:#8a4b10;border:1px solid #f2d3b5"></div>
       <div class="adm-row"><div class="lbl"><strong>Tutar (₺)</strong><small id="plRange">50 – 500.000 ₺ arası</small></div>
@@ -129,8 +129,8 @@
         <input type="number" id="plTks" min="2" max="12" step="1" placeholder="örn. 3" /></div>
       <label class="adm-check"><input type="checkbox" id="plTek" />
         <span><strong>Tek çekim</strong> — müşteriye taksit sunulmaz, kartından <strong>tam olarak bu tutar</strong> çekilir.
-        <br /><small style="color:var(--muted)">Taksitte iyzico vade farkını müşteriye yansıttığı için tahsil edilen
-        tutar gönderdiğinizden büyük çıkar (₺20.000 → ₺20.093,81). Yuvarlak tahsilat şartsa bunu işaretleyin;
+        <br /><small style="color:var(--muted)">Taksitte vade farkı müşteriye yansıdığı için (tami'de config.commerce.tamiTaksit, iyzico'da iyzico
+        oranları) tahsil edilen tutar gönderdiğinizden büyük çıkar (iyzico örneği: ₺20.000 → ₺20.093,81). Yuvarlak tahsilat şartsa bunu işaretleyin;
         taksit gerekiyorsa aşağıdaki araçla geri hesaplayın.</small></span></label>
       <div class="adm-note info" style="margin-top:16px">
         <strong>Bağlantı:</strong>
@@ -145,7 +145,7 @@
       <div id="plMsg" class="adm-note ok" hidden></div>
       <p style="color:var(--muted);margin:16px 0 0;font-size:.88rem">
         ⚠️ Tutarı müşteri de değiştirebilir (bağlantı ödemesinin doğası). <strong>Kargodan önce</strong>
-        ödenen tutarı iyzico panelinden doğrulayın.
+        ödenen tutarı tami portalından (portal.tami.com.tr; sunucu iyzico yedeğine düştüyse iyzico panelinden) doğrulayın.
       </p>
     </div>
 
@@ -155,7 +155,8 @@
         <h2 style="font-size:1.35rem;margin:0">💳 Taksit farkı ve yuvarlama</h2>
       </div>
       <p style="color:var(--muted);margin:0 0 14px;font-size:.92rem">
-        Taksitli ödemede iyzico <strong>vade farkını müşteriye yansıtıyor</strong>; bu yüzden
+        <strong>Bu araç yalnız iyzico (yedek sağlayıcı) içindir</strong>; tami'de vade farkı
+        config.commerce.tamiTaksit'ten hesaplanır. Taksitli ödemede iyzico <strong>vade farkını müşteriye yansıtıyor</strong>; bu yüzden
         ₺20.000 gönderdiğinizde kartından ₺20.093,81 çekiliyor. Aşağıya <strong>tahsil etmek
         istediğiniz yuvarlak tutarı</strong> yazın: hesabınızda tanımlı gerçek taksit oranlarını
         iyzico'dan okuyup, her taksit için <strong>bağlantıya yazılacak tutarı</strong> hesaplayalım.
@@ -901,7 +902,7 @@
       fetch("/api/pay/status").then(function (r) { return r.json(); }).then(function (st) {
         if (st && st.enabled) return;
         var w = $("#payOff");
-        w.textContent = "⚠️ Kart ödemesi şu anda KAPALI (iyzico anahtarları tanımlı değil). "
+        w.textContent = "⚠️ Kart ödemesi şu anda KAPALI (tami ve iyzico anahtarları tanımlı değil). "
           + "Üretilen bağlantı müşteriye \u201cçok yakında\u201d notu gösterir. Anahtarlar Railway "
           + "ortam değişkenlerine girilince bağlantı çalışır.";
         w.hidden = false;

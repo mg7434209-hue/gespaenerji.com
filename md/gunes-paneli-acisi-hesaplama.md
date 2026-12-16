@@ -3,7 +3,7 @@ title: "Güneş Paneli Açısı Kaç Derece Olmalı? Hesaplama | GESPA"
 description: "Güneş paneli açısı hesaplama: enleme göre yıl boyu, yaz ve kış eğimi (pratik kural), öğle güneş yüksekliği ve çatı eğimi derece–yüzde çevirici."
 canonical: https://www.gespaenerji.com/gunes-paneli-acisi-hesaplama.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

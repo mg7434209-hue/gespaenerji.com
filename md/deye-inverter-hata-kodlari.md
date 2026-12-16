@@ -3,7 +3,7 @@ title: "Deye İnverter Hata Kodları ve Çözümleri (SG05) | GESPA"
 description: "Deye hibrit inverter hata kodları: SUN-SG05LP1 (tek faz) ve SG05LP3 (üç faz) kılavuzlarındaki F kodları, üreticinin açıklaması ve çözüm adımları."
 canonical: https://www.gespaenerji.com/deye-inverter-hata-kodlari.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

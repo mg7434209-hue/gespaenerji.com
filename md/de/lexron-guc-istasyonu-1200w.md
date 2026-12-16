@@ -3,7 +3,7 @@ title: "Lexron 1200 W tragbare Powerstation | GESPA"
 description: "Lexron 1200 W tragbare Powerstation: 1152 Wh LiFePO₄, AC mit reinem Sinus, USB, Type-C PD 100 W, 12 V DC. 160-W-Solarmodul anschließbar."
 canonical: https://www.gespaenerji.com/de/lexron-guc-istasyonu-1200w.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Preis inkl. MwSt.
 - ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
-- 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
+- 🔒 Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung
 - 🏷️ Marke: Lexron
 - 🔆 Solarmodul nicht enthalten — das 160-W-Modul ist optional separat erhältlich
 

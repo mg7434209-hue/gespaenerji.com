@@ -3,7 +3,7 @@ title: "kW Amper Hesaplama: 1 kW Kaç Amper? | GESPA"
 description: "kW amper hesaplama: monofaze I = P/(V·cosφ), trifaze I = P/(√3·V·cosφ), DC I = P/V. 1 kW kaç amper eder, HP kaç amper çeker: formül ve ücretsiz araç."
 canonical: https://www.gespaenerji.com/kw-amper-hesaplama.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

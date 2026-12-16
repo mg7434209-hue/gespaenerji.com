@@ -256,8 +256,9 @@ window.GESPA.config = {
     leadReplyDays: "1–3",                    // teslim süresi (gün sayısı; birim metinde yazılı)
     returnDays: 14,                     // cayma hakkı süresi (mesafeli satış)
     // Kabul edilen ödeme yolları — LocalBusiness.paymentAccepted buradan basılır;
-    // sepetteki seçeneklerle AYNI tutulur (kart = iyzico, havale/EFT).
-    payment: ["Kredi kartı (iyzico)", "Havale/EFT"],
+    // sepetteki seçeneklerle AYNI tutulur. "Kredi kartı"na build etkin kart
+    // sağlayıcısının adını ekler (build.js payText) — sağlayıcı adı BURAYA yazılmaz.
+    payment: ["Kredi kartı", "Havale/EFT"],
     // Serbest tutarlı link ödemesi (odeme.html → /api/pay/custom) ve admin
     // taksit aracının tutar sınırları (₺). Sunucu bu değerlerle doğrular,
     // admin "Ödeme Bağlantısı Üret" kartı da buradan okur. UYARI: iyzico
@@ -273,13 +274,16 @@ window.GESPA.config = {
     // aracı da bunu üst sınır alır. iyzico limitinizi değiştirince SADECE
     // bunu güncelleyin. 0 = sınır yok.
     cardMaxTL: 350000,
-    // KART SAĞLAYICISI — admin anahtarı: "iyzico" ya da "tami" (Garanti BBVA).
-    // Aynı anda YALNIZ BİRİ müşteriye açılır (sepet + odeme.html). Railway'de
-    // CARD_PROVIDER ortam değişkeni verilirse bunu ezer (kod değiştirmeden
-    // geçiş). Seçilenin anahtarları yoksa öteki kullanılır. tami anahtarları
-    // yalnız Railway env: TAMI_MERCHANT_NUMBER · TAMI_TERMINAL_NUMBER ·
-    // TAMI_SECRET_KEY · TAMI_KID · TAMI_K · TAMI_BASE_URL.
-    cardProvider: "iyzico",
+    // KART SAĞLAYICISI — "tami" (Garanti BBVA) ya da "iyzico". 16 Ara 2026
+    // işletme kararı: kart ödemesi YALNIZ tami (oranları daha iyi); iyzico
+    // kurulu kalır, YEDEKTİR ve müşteriye görünmez. Aynı anda YALNIZ BİRİ açılır
+    // (sepet + odeme.html). Geri dönmek = burayı "iyzico" yapmak ya da Railway'de
+    // CARD_PROVIDER ortam değişkeni (bunu ezer; build metinleri de ona uyar).
+    // Seçilenin anahtarları yoksa sunucu ötekine düşer. Müşteriye görünen
+    // sağlayıcı metinleri build.js payText() tek yardımcısından gelir.
+    // tami anahtarları yalnız Railway env: TAMI_MERCHANT_NUMBER ·
+    // TAMI_TERMINAL_NUMBER · TAMI_SECRET_KEY · TAMI_KID · TAMI_K · TAMI_BASE_URL.
+    cardProvider: "tami",
     // tami taksit: seçenekler + tami paneli (İş Yerim) komisyonları AYNEN
     // (1 = tek çekim). Vade farkı MÜŞTERİYE yansır ve koddan türetilir:
     //   fark% = ((1 − kom[1]) / (1 − kom[n]) − 1) × 100, kuruşa yukarı

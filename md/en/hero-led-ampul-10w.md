@@ -3,7 +3,7 @@ title: "Hero LED 10W 12V DC LED Bulb (12–60V AC/DC) | GESPA Energy"
 description: "Hero LED 10 W LED bulb for 12–60 V AC/DC: 850 lm, 6500 K white light. Runs straight from the battery in caravans, boats and solar battery systems."
 canonical: https://www.gespaenerji.com/en/hero-led-ampul-10w.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🏷️ Brand: Hero LED
 
 💡 10 W · 850 lm ⚡ 12–60 V AC/DC ⚪ 6500 K white

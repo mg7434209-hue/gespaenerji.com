@@ -1,4 +1,4 @@
-# Ödeme (iyzico / tami), sipariş e-postaları ve dekont
+# Ödeme (tami; iyzico yedek), sipariş e-postaları ve dekont
 
 > CLAUDE.md "Ödeme" bölümünden `@` ile içe aktarılır.
 > Sunucu `server.js` · sepet `sepet.html` + main.js sepet IIFE'si ·
@@ -194,6 +194,33 @@ YOKTUR, adresi elle yazılır.
 ## tami (Garanti BBVA) — ikinci kart sağlayıcısı (8 Eki 2026)
 Sebep: tami hak edişi ertesi iş günü, iyzico 14 gün. İkisi de kurulu kalır;
 hangisinin müşteriye açık olduğunu ADMIN ANAHTARI seçer (müşteri seçmez).
+
+**16 Ara 2026 — işletme kararı: tami TEK BAŞINA.** tami oranları daha iyi;
+`config.commerce.cardProvider` varsayılanı "tami" (canlıda `CARD_PROVIDER=tami`
+zaten vardı). iyzico kurulu kalır, YEDEKTİR, müşteriye GÖRÜNMEZ. Geri dönmek =
+config değeri ya da `CARD_PROVIDER=iyzico`.
+- Müşteriye görünen sağlayıcı metni TEK yardımcıdan: build.js `payText()` /
+  `PAY_TEXT` (iki sağlayıcının metni) → `data-pay="<anahtar>"` öğelerinin içi,
+  ürün sayfası güven satırı, LocalBusiness `paymentAccepted` ("Kredi kartı" +
+  ad), llms-full.txt. Build bunu `CARD_PROVIDER` env'ine de uyarak seçer
+  (server.js `cardProviderWanted()` ile aynı). Çalışma anında sepet kart
+  seçeneği ve odeme.html düğme/açıklaması `/api/pay/status` `provider`ına göre
+  düzeltilir (sunucu yedeğe düştüyse). İddia sınırı: "Garanti BBVA tami
+  güvencesiyle kart ve taksit (3D Secure)" — komisyon, hak ediş, sertifika YOK.
+- DEKONT: `receiptData()` `prov` ("tami" | "iyzico") taşır, belirtecin içinde de.
+  `odeme-sonuc.html` buna göre yazar: tami → "Garanti BBVA tami güvencesiyle",
+  "Ödeme no (tami ref)", "Ödeme Garanti BBVA tami altyapısı üzerinden
+  alınmıştır"; iyzico → eski metin; `prov`'suz eski belirteç → sağlayıcı adı
+  YOK. iyzico kayıtları artık `provider:"iyzico"` taşır; provider'sız eski kart
+  kaydı iyzico sayılır.
+- LOGO BANDI: footer `.pay-logos` ve sepet `.ord-ident` → `card-band.webp`
+  (yalnız Mastercard · Visa · American Express · troy; `iyzico-band.webp`'nin
+  kırpılmışı, özgün dosya durur). Build eşitler (`hydratePay`). tami/Garanti
+  logosu ÜRETİLMEDİ. UYARI: iyzico başvurusu "iyzico ile Öde" logosunu şart
+  koşmuştu (assets/img/payment/README.md); iyzico'ya geri dönülürse logo şartı
+  yeniden değerlendirilmeli.
+- Mesafeli satış sözleşmesi §4 (b) bendi de `data-pay="contract"` ile sağlayıcıya
+  göre basılır.
 
 - ANAHTAR: `config.commerce.cardProvider` ("iyzico" | "tami") — Railway'de
   `CARD_PROVIDER` env'i verilirse onu ezer (kod değiştirmeden geçiş).

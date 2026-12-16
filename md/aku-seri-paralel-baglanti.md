@@ -3,7 +3,7 @@ title: "Akü Seri Paralel Bağlantı Şeması (24 V / 48 V) | GESPA"
 description: "Akü seri paralel bağlantı şeması: seri bağlamada volt, paralelde Ah toplanır. 12 V akülerle 24 V ve 48 V banka nasıl kurulur, kWh nasıl hesaplanır."
 canonical: https://www.gespaenerji.com/aku-seri-paralel-baglanti.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

@@ -3,7 +3,7 @@ title: "Buzdolabı Kaç Panel ile Çalışır? Güneş Paneli Hesabı | GESPA"
 description: "Buzdolabı güneş paneli ile çalışır mı: 120 W, günde 8 saat için gereken panel, akü, inverter ve şarj kontrol akımı. Kendi değerlerinizle hesaplayın."
 canonical: https://www.gespaenerji.com/buzdolabi-kac-panel-ile-calisir.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

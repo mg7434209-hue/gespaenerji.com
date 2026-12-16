@@ -7918,6 +7918,55 @@
     "Lexron 80 A HV (15~230 V) MPPT Şarj Kontrol Cihazı 12/24/36/48 V — ürün fotoğrafı": "Lexron 80 A HV (15~230 V) MPPT Şarj Kontrol Cihazı 12/24/36/48 V — фото товара",
   });
   // /LEXRONPAGE:DICT
+  // PAYPROV:DICT — kart sağlayıcısı metinleri (16 Ara 2026). TR anahtarlar build.js
+  // PAY_TEXT ile BİREBİR aynıdır (iki sağlayıcı da: config/env ile geri dönülebilir).
+  // İddia sınırı: "Garanti BBVA tami güvencesiyle kart ve taksit (3D Secure)".
+  Object.assign(DICT.en, {
+    "🔒 Güvenli ödeme: Garanti BBVA tami": "🔒 Secure payment: Garanti BBVA tami",
+    "🔒 Güvenli ödeme: iyzico": "🔒 Secure payment: iyzico",
+    "🔒 Garanti BBVA tami ile güvenli ödeme": "🔒 Secure payment via Garanti BBVA tami",
+    "Güvenli ödeme: Garanti BBVA tami · her siparişe fatura": "Secure payment: Garanti BBVA tami · invoice with every order",
+    "Güvenli ödeme: iyzico · her siparişe fatura": "Secure payment: iyzico · invoice with every order",
+    "Garanti BBVA tami güvencesiyle kart ve taksit (3D Secure); liste fiyatı uygulanır.": "Card and instalments secured by Garanti BBVA tami (3D Secure); list price applies.",
+    "Fatura düzenleyebilmemiz için zorunludur.": "Required so that we can issue your invoice.",
+    "Havale/EFT ödemelerinde sepet indirimi uygulanır; oran ürün kartında ve sipariş özetinde yazılıdır.": "A cart discount applies to bank-transfer payments; the rate is shown on the product card and in the order summary.",
+    "Kredi kartı ile ödeme Garanti BBVA tami güvencesiyle, 3D Secure onayıyla yapılır; kart ödemelerinde liste fiyatı geçerlidir.": "Credit card payments are secured by Garanti BBVA tami with 3D Secure approval; list prices apply to card payments.",
+    "Kredi kartı ile ödeme iyzico güvenli ödeme altyapısıyla yapılır; kart ödemelerinde liste fiyatı geçerlidir.": "Credit card payments are processed via the iyzico secure payment platform; list prices apply to card payments.",
+    "Cayma hâlinde anlaşmalı kargo firmamızla yapılan iadelerde iade kargo bedeli tarafımıza, farklı bir kargo firması tercih edilirse alıcıya aittir; hasarlı veya ayıplı ürünlerde tüm masraflar tarafımıza aittir. Fiyatlara KDV dahildir. Kargo ücreti ürün fiyatına eklenir ve sepette ayrıca gösterilir; birden fazla üründe kargoda indirim uygulanır. Ürünler Türkiye'nin her iline anlaşmalı kargo ile gönderilir.": "If you withdraw, return shipping is on us when the item is sent back with our contracted courier, and on the buyer if another courier is chosen; for damaged or defective products all costs are ours. Prices include VAT. The shipping fee is added to the product price and shown separately in the cart; a shipping discount applies when you order more than one product. Products are shipped by contracted courier to every province of Türkiye.",
+    "Kredi kartıyla (Garanti BBVA tami güvencesiyle kart ve taksit, 3D Secure) ya da havale/EFT ile ödeyebilirsiniz. Havale/EFT indirimi olan ürünlerde kartta yazan indirimli tutar geçerlidir; kart ödemesinde liste fiyatı tahsil edilir.": "You can pay by credit card (card and instalments secured by Garanti BBVA tami, 3D Secure) or by bank transfer/EFT. For products with a bank-transfer discount, the discounted amount shown on the card applies; card payments are charged at the list price.",
+    "Mastercard · Visa · American Express · troy ile güvenli ödeme": "Secure payment with Mastercard · Visa · American Express · troy"
+  });
+  Object.assign(DICT.de, {
+    "🔒 Güvenli ödeme: Garanti BBVA tami": "🔒 Sichere Zahlung: Garanti BBVA tami",
+    "🔒 Güvenli ödeme: iyzico": "🔒 Sichere Zahlung: iyzico",
+    "🔒 Garanti BBVA tami ile güvenli ödeme": "🔒 Sichere Zahlung über Garanti BBVA tami",
+    "Güvenli ödeme: Garanti BBVA tami · her siparişe fatura": "Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung",
+    "Güvenli ödeme: iyzico · her siparişe fatura": "Sichere Zahlung: iyzico · Rechnung zu jeder Bestellung",
+    "Garanti BBVA tami güvencesiyle kart ve taksit (3D Secure); liste fiyatı uygulanır.": "Karte und Raten über Garanti BBVA tami (3D Secure); es gilt der Listenpreis.",
+    "Fatura düzenleyebilmemiz için zorunludur.": "Erforderlich, damit wir Ihre Rechnung ausstellen können.",
+    "Havale/EFT ödemelerinde sepet indirimi uygulanır; oran ürün kartında ve sipariş özetinde yazılıdır.": "Bei Überweisung gilt ein Warenkorb-Rabatt; der Satz steht auf der Produktkarte und in der Bestellübersicht.",
+    "Kredi kartı ile ödeme Garanti BBVA tami güvencesiyle, 3D Secure onayıyla yapılır; kart ödemelerinde liste fiyatı geçerlidir.": "Kartenzahlungen laufen über Garanti BBVA tami mit 3D-Secure-Bestätigung; bei Kartenzahlung gilt der Listenpreis.",
+    "Kredi kartı ile ödeme iyzico güvenli ödeme altyapısıyla yapılır; kart ödemelerinde liste fiyatı geçerlidir.": "Kartenzahlungen laufen über die sichere iyzico-Zahlungsplattform; bei Kartenzahlung gilt der Listenpreis.",
+    "Cayma hâlinde anlaşmalı kargo firmamızla yapılan iadelerde iade kargo bedeli tarafımıza, farklı bir kargo firması tercih edilirse alıcıya aittir; hasarlı veya ayıplı ürünlerde tüm masraflar tarafımıza aittir. Fiyatlara KDV dahildir. Kargo ücreti ürün fiyatına eklenir ve sepette ayrıca gösterilir; birden fazla üründe kargoda indirim uygulanır. Ürünler Türkiye'nin her iline anlaşmalı kargo ile gönderilir.": "Bei Widerruf tragen wir die Rücksendekosten, wenn die Ware mit unserem Vertragskurier zurückgeschickt wird; bei einem anderen Kurier trägt sie der Käufer; bei beschädigter oder mangelhafter Ware tragen wir alle Kosten. Preise inkl. MwSt. Die Versandkosten werden zum Produktpreis addiert und im Warenkorb separat ausgewiesen; bei mehreren Produkten gibt es einen Versandrabatt. Die Produkte werden in alle Provinzen der Türkei geliefert.",
+    "Kredi kartıyla (Garanti BBVA tami güvencesiyle kart ve taksit, 3D Secure) ya da havale/EFT ile ödeyebilirsiniz. Havale/EFT indirimi olan ürünlerde kartta yazan indirimli tutar geçerlidir; kart ödemesinde liste fiyatı tahsil edilir.": "Sie können per Kreditkarte (Karte und Raten über Garanti BBVA tami, 3D Secure) oder per Überweisung/EFT bezahlen. Bei Produkten mit Überweisungsrabatt gilt der auf der Karte angegebene reduzierte Betrag; bei Kartenzahlung wird der Listenpreis berechnet.",
+    "Mastercard · Visa · American Express · troy ile güvenli ödeme": "Sichere Zahlung mit Mastercard · Visa · American Express · troy"
+  });
+  Object.assign(DICT.ru, {
+    "🔒 Güvenli ödeme: Garanti BBVA tami": "🔒 Безопасная оплата: Garanti BBVA tami",
+    "🔒 Güvenli ödeme: iyzico": "🔒 Безопасная оплата: iyzico",
+    "🔒 Garanti BBVA tami ile güvenli ödeme": "🔒 Безопасная оплата через Garanti BBVA tami",
+    "Güvenli ödeme: Garanti BBVA tami · her siparişe fatura": "Безопасная оплата: Garanti BBVA tami · счёт-фактура к каждому заказу",
+    "Güvenli ödeme: iyzico · her siparişe fatura": "Безопасная оплата: iyzico · счёт-фактура к каждому заказу",
+    "Garanti BBVA tami güvencesiyle kart ve taksit (3D Secure); liste fiyatı uygulanır.": "Карта и рассрочка через Garanti BBVA tami (3D Secure); действует цена по прайсу.",
+    "Fatura düzenleyebilmemiz için zorunludur.": "Необходимо для оформления счёта.",
+    "Havale/EFT ödemelerinde sepet indirimi uygulanır; oran ürün kartında ve sipariş özetinde yazılıdır.": "При оплате переводом действует скидка в корзине; ставка указана в карточке товара и в сводке заказа.",
+    "Kredi kartı ile ödeme Garanti BBVA tami güvencesiyle, 3D Secure onayıyla yapılır; kart ödemelerinde liste fiyatı geçerlidir.": "Оплата картой проходит через Garanti BBVA tami с подтверждением 3D Secure; при оплате картой действует цена по прайсу.",
+    "Kredi kartı ile ödeme iyzico güvenli ödeme altyapısıyla yapılır; kart ödemelerinde liste fiyatı geçerlidir.": "Оплата картой проходит через защищённую платформу iyzico; при оплате картой действует цена по прайсу.",
+    "Cayma hâlinde anlaşmalı kargo firmamızla yapılan iadelerde iade kargo bedeli tarafımıza, farklı bir kargo firması tercih edilirse alıcıya aittir; hasarlı veya ayıplı ürünlerde tüm masraflar tarafımıza aittir. Fiyatlara KDV dahildir. Kargo ücreti ürün fiyatına eklenir ve sepette ayrıca gösterilir; birden fazla üründe kargoda indirim uygulanır. Ürünler Türkiye'nin her iline anlaşmalı kargo ile gönderilir.": "При отказе обратную пересылку оплачиваем мы, если товар отправлен нашей договорной службой доставки; при выборе другой службы — покупатель; при повреждённом или бракованном товаре все расходы несём мы. Цены с НДС. Стоимость доставки прибавляется к цене товара и отдельно показывается в корзине; при заказе нескольких товаров на доставку действует скидка. Товары доставляются во все провинции Турции.",
+    "Kredi kartıyla (Garanti BBVA tami güvencesiyle kart ve taksit, 3D Secure) ya da havale/EFT ile ödeyebilirsiniz. Havale/EFT indirimi olan ürünlerde kartta yazan indirimli tutar geçerlidir; kart ödemesinde liste fiyatı tahsil edilir.": "Оплатить можно банковской картой (карта и рассрочка через Garanti BBVA tami, 3D Secure) или банковским переводом/EFT. Для товаров со скидкой за перевод действует сниженная сумма, указанная в карточке; при оплате картой списывается цена по прайсу.",
+    "Mastercard · Visa · American Express · troy ile güvenli ödeme": "Безопасная оплата картами Mastercard · Visa · American Express · troy"
+  });
+  // /PAYPROV:DICT
   var SKIP = "[data-c-text],[data-count],.r-value,#yil,.brand,.footer-brand,.logo,.lang-switch,[data-i18n-html]";
   function skipped(el) { return el.closest && el.closest(SKIP); }
   function leaves() {

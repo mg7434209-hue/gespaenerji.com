@@ -3,7 +3,7 @@ title: "TitanX 51.2V 102Ah LiFePO4 Battery (5.22 kWh) | GESPA Energy"
 description: "TitanX 51.2 V 102 Ah (5.22 kWh) LiFePO₄ storage battery: built-in BMS, 6000+ cycles, CAN/RS485, up to 16 in parallel."
 canonical: https://www.gespaenerji.com/en/aku-titanx-51v-102ah.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🏷️ Brand: TitanX
 - 🛡️ 2-year warranty
 

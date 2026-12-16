@@ -3,7 +3,7 @@ title: "Systemkonfigurator — Solaranlage auslegen | GESPA"
 description: "Wählen Sie Ihre Geräte und sehen Sie sofort benötigte PV-Leistung, Batteriekapazität und Wechselrichtergröße."
 canonical: https://www.gespaenerji.com/de/sistem-kur.html
 lang: de
-dateModified: 2026-11-23
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

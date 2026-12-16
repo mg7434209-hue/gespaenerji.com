@@ -3,7 +3,7 @@ title: "Lexron 1200 W Portable Power Station | GESPA"
 description: "Lexron 1200 W portable power station: 1152 Wh LiFePO₄, pure sine AC, USB, Type-C PD 100 W, 12 V DC. A 160 W solar panel can be connected."
 canonical: https://www.gespaenerji.com/en/lexron-guc-istasyonu-1200w.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🏷️ Brand: Lexron
 - 🔆 Solar panel not included — the 160 W panel is sold separately as an option
 

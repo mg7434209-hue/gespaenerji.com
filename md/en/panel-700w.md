@@ -3,7 +3,7 @@ title: "700W Bifacial TOPCon Solar Panel | GESPA Energy"
 description: "700 W bifacial N-type TOPCon panel: 610 Wp front side + 15% rear-side gain, 144 half-cut cells, Voc 53.27 V, 23.62% efficiency, 2278 × 1133 × 30 mm."
 canonical: https://www.gespaenerji.com/en/panel-700w.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **30-year power (87.4% in year 30)**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🔌 Charge controller and cables are not included.
 
 🔆 700 W bifacial ☀️ Front side 610 Wp ✂️ 144 half-cut cells

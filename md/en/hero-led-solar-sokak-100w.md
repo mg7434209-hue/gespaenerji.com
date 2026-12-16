@@ -3,7 +3,7 @@ title: "Hero LED 100W Solar Street Light with Sensor | GESPA Energy"
 description: "Hero LED 100 W solar street light (HL-5151): solar panel, motion sensor, remote control, IP65, 30,000 h. No power line needed."
 canonical: https://www.gespaenerji.com/en/hero-led-solar-sokak-100w.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🏷️ Brand: Hero LED
 
 ☀️ Solar panel included 🚶 Motion sensor 💧 IP65

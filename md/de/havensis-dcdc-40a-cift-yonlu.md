@@ -3,7 +3,7 @@ title: "Havensis bidirektionales 40A DC-DC-Ladegerät — Boost-Modus"
 description: "Havensis DCDC-1224B bidirektionales DC-DC-Ladegerät: 40 A in die Aufbaubatterie, 10 A im Boost-Modus in die Starterbatterie."
 canonical: https://www.gespaenerji.com/de/havensis-dcdc-40a-cift-yonlu.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Preis inkl. MwSt.
 - ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
-- 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
+- 🔒 Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung
 - 🔋 Batterien sind nicht im Lieferumfang enthalten.
 - 🏭 Hergestellt in der Türkei · Havensis
 

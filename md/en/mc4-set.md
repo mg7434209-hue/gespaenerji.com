@@ -3,7 +3,7 @@ title: "MC4 Connector Set | GESPA Energy"
 description: "Male + female MC4 connector set for joining the panel cable to the solar cable."
 canonical: https://www.gespaenerji.com/en/mc4-set.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 
 🔗 1 set ⚡ Male + female ☀️ Panel connection
 

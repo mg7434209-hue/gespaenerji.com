@@ -3,7 +3,7 @@ title: "İnvertör Aküden Kaç Amper Çeker? Hesaplama | GESPA"
 description: "İnvertör aküden kaç amper çeker: I = yük ÷ (akü gerilimi × verim). 1000 W inverter 12 V aküden kaç amper çeker, akü kablosu nasıl hesaplanır: ücretsiz araç."
 canonical: https://www.gespaenerji.com/invertor-akuden-kac-amper-ceker.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

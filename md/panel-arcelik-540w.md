@@ -3,7 +3,7 @@ title: "Arçelik 540 W Güneş Paneli Fiyatı | GESPA Enerji"
 description: "Arçelik 540 W Güneş Paneli: çatı ve arazi kurulumları, yerli marka tercih edenler için. KDV dahil fiyat, Türkiye'nin her yerine kargo."
 canonical: https://www.gespaenerji.com/panel-arcelik-540w.html
 lang: tr
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ KDV dahil fiyattır.
 - ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **2 yıl**
-- 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura
+- 🔒 Güvenli ödeme: Garanti BBVA tami · her siparişe fatura
 - 🔌 Şarj kontrol cihazı ve kablo ürüne dahil değildir.
 
 🔆 540 W 🏷️ A sınıf 🇹🇷 Arçelik

@@ -3,7 +3,7 @@ title: "Off-Grid İnverter Lityum Akü Ayarı: Kılavuza Göre | GESPA"
 description: "Off-grid inverterde lityum akü ayarı: üç kullanım kılavuzunun akü tipi seçenekleri, BMS haberleşmesi varken ve yokken yapılacaklar, sayfa numarasıyla."
 canonical: https://www.gespaenerji.com/off-grid-inverter-lityum-aku-ayarlari.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

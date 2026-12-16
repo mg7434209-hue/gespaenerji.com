@@ -3,7 +3,7 @@ title: "Akü Kaç Saat Dayanır? Hesaplama Aracı | GESPA"
 description: "Akü kaç saat dayanır hesaplama: saat = V × Ah × DoD × verim ÷ yük. 100 Ah akü kaç saat gider, C oranı nedir: formül, örnek ve ücretsiz araç."
 canonical: https://www.gespaenerji.com/aku-kac-saat-dayanir.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

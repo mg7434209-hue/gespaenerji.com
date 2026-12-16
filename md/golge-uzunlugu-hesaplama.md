@@ -3,7 +3,7 @@ title: "Gölge Uzunluğu Hesaplama: Panel Gölgesi Kaç Metre? | GESPA"
 description: "Gölge uzunluğu hesaplama: gölge = yükseklik ÷ tan(güneş yüksekliği). Baca, parapet ya da panel sırasının kış öğlesinde düşürdüğü gölgeyi enleme göre hesaplayın."
 canonical: https://www.gespaenerji.com/golge-uzunlugu-hesaplama.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

@@ -3,7 +3,7 @@ title: "Bulaşık Makinesi Güneş Paneli ile Çalışır mı? | GESPA"
 description: "Bulaşık Makinesi güneş paneli ile çalışır mı: 900 W, günde 1 saat için gereken panel, akü, inverter ve şarj kontrol akımı. Kendi değerlerinizle hesaplayın."
 canonical: https://www.gespaenerji.com/bulasik-makinesi-gunes-paneli.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

@@ -3,7 +3,7 @@ title: "Опт: панели, инверторы, АКБ — B2B | GESPA Energy"
 description: "Опт со склада: панели Arçelik 540 Вт (500 шт.), АКБ LiFePO₄ 51,2 В 100 Ач (50 шт.), инверторы. Счёт для юрлиц, доставка по всей Турции, цены по объёму."
 canonical: https://www.gespaenerji.com/ru/toptan.html
 lang: ru
-dateModified: 2026-11-23
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -31,7 +31,7 @@ publisher: "GESPA Enerji"
 
 - 🚚 Доставка по всей Турции
 - 💰 Скидка при переводе
-- 🔒 Безопасная оплата через iyzico
+- 🔒 Безопасная оплата через Garanti BBVA tami
 
 📦 На складе
 

@@ -3,7 +3,7 @@ title: "Mini Electric Car Solar Set — 240 W | GESPA Energy"
 description: "Complete solar set for enclosed mini electric cars: 240 W panel, BOOST MPPT 24–72 V charge controller, solar cable and MC4. No guessing which part fits."
 canonical: https://www.gespaenerji.com/en/paket-motor-mini.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🔧 Optional on-site installation and training in the Antalya region.
 
 🔆 240 W panel 🔌 BOOST MPPT 24–72 V 🧰 Cable + MC4 included 🚗 Fits a small roof

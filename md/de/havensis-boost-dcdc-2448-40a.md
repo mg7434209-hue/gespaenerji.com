@@ -3,7 +3,7 @@ title: "Havensis BOOST DC-DC 40A Ladegerät, 36/48V Akku | GESPA Energy"
 description: "Havensis BOOST DCDC-2448 40 A: DC-DC-Ladegerät, das eine 36- und 48-V-Batteriebank aus einer 12/24-V-Fahrzeugbatterie lädt."
 canonical: https://www.gespaenerji.com/de/havensis-boost-dcdc-2448-40a.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Preis inkl. MwSt.
 - ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
-- 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
+- 🔒 Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung
 - 🔋 Batterien sind nicht im Lieferumfang enthalten.
 - 🏭 Hergestellt in der Türkei · Havensis
 

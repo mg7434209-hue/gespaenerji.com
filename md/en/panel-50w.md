@@ -3,7 +3,7 @@ title: "50W Solar Panel for 12V Systems | GESPA Energy"
 description: "50 W monocrystalline solar panel for 12 V systems: garden lights, cameras and battery charging."
 canonical: https://www.gespaenerji.com/en/panel-50w.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🔌 Charge controller and cables are not included.
 
 🔆 50 W monocrystalline 🔋 12 V system 📦 Single panel

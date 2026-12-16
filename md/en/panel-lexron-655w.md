@@ -3,7 +3,7 @@ title: "Lexron 655W N-type TOPCon Solar Panel | GESPA Energy"
 description: "Lexron 655 W N-type TOPCon panel: 24.25% efficiency, Voc 50.34 V, 2382 × 1134 × 35 mm, 31 kg, IP68, 30-year power warranty."
 canonical: https://www.gespaenerji.com/en/panel-lexron-655w.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **12-year product · 30-year power**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🔌 Charge controller and cables are not included.
 
 🔆 655 W N-type TOPCon 📈 24.25% efficiency 🛡️ 30-year power warranty

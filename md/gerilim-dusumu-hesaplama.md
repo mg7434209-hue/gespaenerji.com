@@ -3,7 +3,7 @@ title: "Gerilim Düşümü Hesabı: Monofaze ve Trifaze | GESPA"
 description: "Gerilim düşümü hesaplama: monofaze 2·I·L·ρ·cosφ/S, trifaze √3·I·L·ρ·cosφ/S. Akım, mesafe ve kesitten volt ve yüzde düşümü veren ücretsiz araç."
 canonical: https://www.gespaenerji.com/gerilim-dusumu-hesaplama.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

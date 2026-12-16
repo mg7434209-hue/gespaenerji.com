@@ -3,7 +3,7 @@ title: "Mesafeli Satış Sözleşmesi | GESPA Enerji"
 description: "GESPA Enerji mesafeli satış sözleşmesi: taraflar, ürün ve bedel, ödeme, teslimat, 14 gün cayma hakkı, garanti ve uyuşmazlık çözümü."
 canonical: https://www.gespaenerji.com/mesafeli-satis-sozlesmesi.html
 lang: tr
-dateModified: 2026-11-23
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -71,7 +71,7 @@ Aksi belirtilmedikçe fiyatlara **KDV dâhildir**. **Kargo ücreti** Türkiye ge
 
 ## 4. Ödeme Şekli
 
-Sipariş, internet sitesindeki sepet üzerinden oluşturulur. Ödeme; (a) Satıcının kurumsal banka hesabına havale/EFT ile veya (b) iyzico ödeme altyapısı üzerinden kredi kartı/banka kartı ile yapılır. Kart bilgileri Satıcı tarafından görülmez ve saklanmaz; ödeme, BDDK lisanslı iyzico'nun güvenli ödeme sayfasında gerçekleşir. Havale/EFT ile ödemelerde internet sitesinde belirtilen indirim oranı uygulanır; kart ödemelerinde liste fiyatı geçerlidir.
+Sipariş, internet sitesindeki sepet üzerinden oluşturulur. Ödeme; (a) Satıcının kurumsal banka hesabına havale/EFT ile veya (b) Garanti BBVA tami ödeme altyapısı üzerinden kredi kartı/banka kartı ile yapılır. Kart bilgileri Satıcı tarafından saklanmaz; kart ödemesi bankanın 3D Secure onayıyla gerçekleşir. Havale/EFT ile ödemelerde internet sitesinde belirtilen indirim oranı uygulanır; kart ödemelerinde liste fiyatı geçerlidir.
 
 Ödemenin Satıcı hesabına geçmesi ile birlikte sipariş kesinleşir ve teslimat süresi işlemeye başlar. Ödeme yalnızca aşağıdaki şirket hesabına yapılır. **Satıcı, şahıs adına açılmış hesaplara ödeme talep etmez.**
 

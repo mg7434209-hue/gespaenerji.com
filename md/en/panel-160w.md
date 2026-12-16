@@ -3,7 +3,7 @@ title: "160W Solar Panel Price | GESPA Energy"
 description: "160 W solar panel: Voc 19.00 V, 1065 × 705 × 30 mm. Can be connected to the Lexron 1200 W power station; also for 12 V systems and caravans."
 canonical: https://www.gespaenerji.com/en/panel-160w.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🔌 Charge controller and cables are not included.
 
 🔆 160 W ⚡ 19 V Voc 📏 1065 × 705 mm

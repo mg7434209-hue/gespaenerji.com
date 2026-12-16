@@ -57,7 +57,7 @@
         <div id="payOk" hidden>
           <p style="font-size:3rem" aria-hidden="true">✅</p>
           <h1>Ödemeniz alındı</h1>
-          <p class="lead">Siparişiniz için teşekkürler! Ödemeniz iyzico güvencesiyle başarıyla tamamlandı.
+          <p class="lead">Siparişiniz için teşekkürler! Ödemeniz<span id="rcLeadProv"></span> başarıyla tamamlandı.
           Sipariş onayı ve kargo bilgisi için aynı gün içinde sizinle iletişime geçeceğiz.</p>
 
           <!-- Ödeme dekontu — /api/order/receipt'ten doldurulur. Sunucu yoksa
@@ -76,7 +76,7 @@
             <dl class="receipt-rows" id="rcRows"></dl>
             <ul class="receipt-items" id="rcItems" hidden></ul>
             <p class="receipt-total"><span>Tahsil edilen tutar</span><strong id="rcTotal">—</strong></p>
-            <p class="receipt-note">Ödeme iyzico altyapısı üzerinden alınmıştır. Bu belge ödemenin
+            <p class="receipt-note"><span id="rcNoteProv"></span>Bu belge ödemenin
             alındığını gösterir, <strong>fatura yerine geçmez</strong>; faturanız yasal süresi içinde
             düzenlenerek tarafınıza iletilir.</p>
           </div>
@@ -157,7 +157,17 @@
             }
             rows.push(["Ödeme tarihi", when]);
           }
-          if (d.paymentId) rows.push(["Ödeme no (iyzico)", d.paymentId]);
+          // Sağlayıcı metni belirteçteki/kayıttaki `prov`a göre (server.js
+          // receiptData). prov'suz ESKİ belirteç ya da önbellek → sağlayıcı adı
+          // YAZILMAZ (nötr). tami ödemesine "iyzico" yazılıyordu (16 Ara 2026).
+          var PROV = {
+            tami: { lead: " Garanti BBVA tami güvencesiyle", row: "Ödeme no (tami ref)", note: "Ödeme Garanti BBVA tami altyapısı üzerinden alınmıştır. " },
+            iyzico: { lead: " iyzico güvencesiyle", row: "Ödeme no (iyzico)", note: "Ödeme iyzico altyapısı üzerinden alınmıştır. " }
+          };
+          var pv = PROV[d.prov] || { lead: "", row: "Ödeme no", note: "" };
+          document.getElementById("rcLeadProv").textContent = pv.lead;
+          document.getElementById("rcNoteProv").textContent = pv.note;
+          if (d.paymentId) rows.push([pv.row, d.paymentId]);
           // Şirket ödemesinde firma unvanı önce yazılır (kimlik/vergi no DÖNMEZ).
           if (d.buyer && (d.buyer.ad || d.buyer.firma)) rows.push(["Ödeyen", [d.buyer.firma, d.buyer.ad, d.buyer.il].filter(Boolean).join(" · ")]);
           if (d.desc) rows.push(["Açıklama", d.desc]);
@@ -169,7 +179,7 @@
           var vade = d.sentTL && (+d.amount - +d.sentTL) >= 0.01;
           if (nT >= 2 && nT <= 12) rows.push(["Taksit", nT + " taksit · " + nT + " × " + money(Math.floor(Math.round((+d.amount || 0) * 100) / nT) / 100)]);
           else rows.push(["Taksit", (!nT && vade) ? "Taksitli" : "Tek çekim"]);
-          // Taksitte iyzico vade farkını müşteriye yansıtır; gönderilen ile
+          // Taksitte vade farkı müşteriye yansır (iyzico ve tami); gönderilen ile
           // tahsil edilen tutar farklıysa ikisini de göster — dekont şaşırtmasın.
           if (d.sentTL && Math.abs(d.amount - d.sentTL) >= 0.01) {
             rows.push(["Sipariş tutarı", money(d.sentTL)]);
@@ -217,7 +227,7 @@
         </div><a href="iletisim.html">İletişim</a></div>
       <div class="footer-col footer-news"><h4>Bülten</h4><p>Güneş enerjisi haberleri ve teşvikler.</p><form id="newsForm" class="news-form"><input type="email" placeholder="E-posta adresiniz" aria-label="E-posta" required /><button class="btn btn-sm" type="submit">Abone ol</button></form><p class="news-note" id="newsNote"></p></div>
     </div>
-    <div class="container footer-bottom"><div class="pay-logos"><img src="assets/img/payment/iyzico-band.webp" alt="iyzico ile Öde · Mastercard · Visa · American Express · troy ile güvenli ödeme" width="399" height="28" loading="lazy" /></div><p>© <span id="yil">2026</span> <span data-c-text="legalName">Gespa Enerji Sanayi Ticaret Limited Şirketi</span>. Tüm hakları saklıdır.</p><p class="footer-legal-id">MERSİS <span data-c-text="registry.mersis">0394125966900001</span> · Vergi D./No <span data-c-text="registry.taxOffice">Manavgat Vergi Dairesi</span> / <span data-c-text="registry.taxNo">3941259669</span> · Ticaret Sicil No <span data-c-text="registry.tradeRegistryNo">14369</span></p><p><a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a> · <a href="/iade-teslimat.html">İade ve Teslimat</a> · <a href="/gizlilik.html">Gizlilik</a> · <a href="/kvkk.html">KVKK</a> · <a href="/cerez-politikasi.html">Çerez Politikası</a></p></div>
+    <div class="container footer-bottom"><div class="pay-logos"><img src="assets/img/payment/card-band.webp" alt="Mastercard · Visa · American Express · troy ile güvenli ödeme" width="287" height="28" loading="lazy" /></div><p>© <span id="yil">2026</span> <span data-c-text="legalName">Gespa Enerji Sanayi Ticaret Limited Şirketi</span>. Tüm hakları saklıdır.</p><p class="footer-legal-id">MERSİS <span data-c-text="registry.mersis">0394125966900001</span> · Vergi D./No <span data-c-text="registry.taxOffice">Manavgat Vergi Dairesi</span> / <span data-c-text="registry.taxNo">3941259669</span> · Ticaret Sicil No <span data-c-text="registry.tradeRegistryNo">14369</span></p><p><a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a> · <a href="/iade-teslimat.html">İade ve Teslimat</a> · <a href="/gizlilik.html">Gizlilik</a> · <a href="/kvkk.html">KVKK</a> · <a href="/cerez-politikasi.html">Çerez Politikası</a></p></div>
   </footer>
 
   <a class="fab fab-wa" data-c-wa href="https://wa.me/905437434209" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>

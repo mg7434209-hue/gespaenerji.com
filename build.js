@@ -691,7 +691,7 @@ function hydrateProductTemplate(html, cfg, p) {
   html = html.replace(/\s*<li>🚚 <span data-pkg-ship>[^<]*<\/span><\/li>/, "");
   const trust = "<!-- TRUST:STATIC -->" +
     ((p.warranty || com.warrantyDefault) ? "<li>🛡️ <span>Garanti: <b>" + esc(p.warranty || com.warrantyDefault) + "</b></span></li>" : "") +
-    "<li>🔒 <span>Güvenli ödeme: iyzico / tami · her siparişe fatura</span></li><!-- /TRUST:STATIC -->";
+    "<li>🔒 <span>" + esc(payText(cfg).trust) + "</span></li><!-- /TRUST:STATIC -->";
   if (/<!-- TRUST:STATIC -->/.test(html)) html = html.replace(/<!-- TRUST:STATIC -->[\s\S]*?<!-- \/TRUST:STATIC -->/, trust);
   else html = html.replace(/(<li>🔄 <span>[\s\S]*?<\/span><\/li>)/, "$1" + trust);
   // 4) Uygun / uygun değil
@@ -1117,9 +1117,11 @@ function localBusinessLd(c, cfg) {
   }
   d.knowsLanguage = ["tr", "en", "de", "ru"];
   if (c.address && c.address.district) d.foundingLocation = { "@type": "Place", name: c.address.district + ", " + c.address.city };
-  // Ödeme yolları — sepetteki seçeneklerle AYNI kaynak (config.commerce.payment)
+  // Ödeme yolları — sepetteki seçeneklerle AYNI kaynak (config.commerce.payment);
+  // "Kredi kartı"na etkin kart sağlayıcısının adı eklenir (payText — tek yardımcı).
   const com = (cfg && cfg.commerce) || {};
-  if (com.payment && com.payment.length) d.paymentAccepted = com.payment.join(", ");
+  if (com.payment && com.payment.length) d.paymentAccepted = com.payment
+    .map(x => x === "Kredi kartı" ? x + " (" + payText(cfg).name + ")" : x).join(", ");
   d.currenciesAccepted = "TRY";
   return d;
 }
@@ -1220,6 +1222,67 @@ const POLICY_TEXT = [
 function policyText(html) {
   POLICY_TEXT.forEach(([a, b]) => { html = typeof a === "string" ? html.split(a).join(b) : html.replace(a, b); });
   return html;
+}
+
+// KART SAĞLAYICISI METİNLERİ — TEK YARDIMCI (16 Ara 2026, işletme kararı: kart
+// ödemesi yalnız tami / Garanti BBVA; iyzico kurulu YEDEKTİR, müşteriye görünmez).
+// Müşteriye görünen her sağlayıcı adı buradan gelir: build `data-pay="<anahtar>"`
+// taşıyan öğenin İÇİNİ etkin sağlayıcının metniyle yeniden yazar (hydratePay),
+// ürün sayfası güven satırı (hydrateProductTemplate), LocalBusiness
+// paymentAccepted ve llms-full.txt de bunu okur. Seçim server.js
+// cardProviderWanted() ile AYNI: CARD_PROVIDER env > config.commerce.cardProvider.
+// Çalışma anında (sepet, odeme.html) metni /api/pay/status `provider` düzeltir
+// (seçilenin anahtarı yoksa sunucu ötekine düşer — statik metin bunu bilemez).
+// İddia sınırı: yalnız "Garanti BBVA tami güvencesiyle kart ve taksit (3D Secure)";
+// komisyon, hak ediş süresi, güvenlik sertifikası YAZILMAZ. Yeni anahtarın
+// EN/DE/RU karşılığı i18n.js "PAYPROV:DICT" bloğundadır (iki sağlayıcı için).
+function cardProviderOf(cfg) {
+  const env = String(process.env.CARD_PROVIDER || "").trim().toLowerCase();
+  if (env === "tami" || env === "iyzico") return env;
+  return ((cfg && cfg.commerce) || {}).cardProvider === "iyzico" ? "iyzico" : "tami";
+}
+const PAY_TEXT = {
+  tami: {
+    name: "Garanti BBVA tami",
+    trustShort: "🔒 Güvenli ödeme: Garanti BBVA tami",
+    trustLi: "🔒 Garanti BBVA tami ile güvenli ödeme",
+    trust: "Güvenli ödeme: Garanti BBVA tami · her siparişe fatura",
+    cardOpt: "Garanti BBVA tami güvencesiyle kart ve taksit (3D Secure); liste fiyatı uygulanır.",
+    tcknHelp: "Fatura düzenleyebilmemiz için zorunludur.",
+    cardTerms: "Kredi kartı ile ödeme Garanti BBVA tami güvencesiyle, 3D Secure onayıyla yapılır; kart ödemelerinde liste fiyatı geçerlidir.",
+    faqPay: "Kredi kartıyla (Garanti BBVA tami güvencesiyle kart ve taksit, 3D Secure) ya da havale/EFT ile ödeyebilirsiniz. Havale/EFT indirimi olan ürünlerde kartta yazan indirimli tutar geçerlidir; kart ödemesinde liste fiyatı tahsil edilir.",
+    contract: "(b) Garanti BBVA tami ödeme altyapısı üzerinden kredi kartı/banka kartı ile yapılır. Kart bilgileri Satıcı tarafından saklanmaz; kart ödemesi bankanın 3D Secure onayıyla gerçekleşir.",
+    payLead: "Ödemeniz <strong>Garanti BBVA tami</strong> altyapısıyla, bankanızın 3D Secure onayıyla alınır; kart bilgileriniz saklanmaz.",
+    payBtn: "🔒 Güvenli öde (3D Secure)",
+    llms: "Kart ödemesi: Garanti BBVA tami güvencesiyle kart ve taksit (3D Secure)."
+  },
+  iyzico: {
+    name: "iyzico",
+    trustShort: "🔒 Güvenli ödeme: iyzico",
+    trustLi: "🔒 iyzico ile güvenli ödeme",
+    trust: "Güvenli ödeme: iyzico · her siparişe fatura",
+    cardOpt: "iyzico güvencesiyle kart ve taksit; liste fiyatı uygulanır.",
+    tcknHelp: "Fatura düzenleyebilmemiz için zorunludur. Kart bilgileriniz bu sayfada değil, ödeme kuruluşunun güvenli ödeme sayfasında girilir.",
+    cardTerms: "Kredi kartı ile ödeme iyzico güvenli ödeme altyapısıyla yapılır; kart ödemelerinde liste fiyatı geçerlidir.",
+    faqPay: "Kredi kartıyla (iyzico güvenli ödeme) ya da havale/EFT ile ödeyebilirsiniz. Havale/EFT indirimi olan ürünlerde kartta yazan indirimli tutar geçerlidir; kart ödemesinde liste fiyatı tahsil edilir.",
+    contract: "(b) iyzico ödeme altyapısı üzerinden kredi kartı/banka kartı ile yapılır. Kart bilgileri Satıcı tarafından görülmez ve saklanmaz; ödeme, BDDK lisanslı iyzico'nun güvenli ödeme sayfasında gerçekleşir.",
+    payLead: "Ödemeniz <strong>iyzico</strong> güvenli ödeme sayfasında gerçekleşir; kart bilgileriniz bize ulaşmaz.",
+    payBtn: "🔒 iyzico ile güvenli öde",
+    llms: "Kart ödemesi: iyzico güvencesiyle kart ve taksit."
+  }
+};
+function payText(cfg) { return PAY_TEXT[cardProviderOf(cfg)]; }
+const PAY_ONLY_PAGES = ["odeme.html", "odeme-sonuc.html"];
+// Ödeme logosu bandı: SAĞLAYICIDAN BAĞIMSIZ kart şeması bandı (Mastercard · Visa ·
+// American Express · troy; iyzico-band.webp'nin kırpılmış hâli, özgün dosya durur).
+// Footer `.pay-logos` ve sepet `.ord-ident` bandı her build'de buna eşitlenir.
+const CARD_BAND = '<img src="assets/img/payment/card-band.webp" alt="Mastercard · Visa · American Express · troy ile güvenli ödeme" width="287" height="28" loading="lazy" />';
+const CARD_BAND_RE = /<img src="assets\/img\/payment\/(?:iyzico|card)-band\.webp"[^>]*\/>/g;
+function hydratePay(html, cfg) {
+  const t = payText(cfg);
+  html = html.replace(/(<(\w+)\b[^>]*\bdata-pay="(\w+)"[^>]*>)([\s\S]*?)(<\/\2>)/g,
+    (m, open, tag, key, inner, close) => (t[key] != null ? open + t[key] + close : m));
+  return html.replace(CARD_BAND_RE, CARD_BAND);
 }
 // commerce.shipDays "2–5" → KARGOYA VERİLİŞ (elleçleme) süresi: iade-teslimat.html ve
 // mesafeli satış sözleşmesi "ödemenin hesaba geçmesinden itibaren N iş günü içinde
@@ -2571,7 +2634,7 @@ Taksit: kredi kartına ${(cfg.commerce || {}).taksitMax || 12} aya kadar taksit,
 Garanti: mağaza ürünlerinde ${(cfg.commerce || {}).warrantyDefault || "2 yıl"}; ürün sayfasında farklı yazıyorsa o geçerlidir (ör. paneller 12 yıl ürün / 30 yıl güç).
 Mağaza kullanım senaryoları (${c.web}/online-satis.html?senaryo=<id>): ${(cfg.shopScenarios || []).filter(s => !s.href).map(s => s.label + " [" + s.id + "]").join(" · ")}.
 Antalya bölgesinde isteğe bağlı yerinde kurulum ve kullanım eğitimi verilir.
-Ödeme: havale/EFT'te indirim uygulanır (oran ürüne göre değişir; her ürünün indirimli tutarı yukarıdaki listede yazılıdır). Kart ödemesinde indirim UYGULANMAZ, liste fiyatı geçerlidir.
+Ödeme: havale/EFT'te indirim uygulanır (oran ürüne göre değişir; her ürünün indirimli tutarı yukarıdaki listede yazılıdır). Kart ödemesinde indirim UYGULANMAZ, liste fiyatı geçerlidir. ${payText(cfg).llms}
 
 ## Elektrikli Motor (Triportör) Güneş Paketleri (${c.web}/elektrikli-arac-donusum.html#paketler)
 Müşteri aracına hangi panelin uyduğunu bilmiyorsa araç tipini seçer, paket hazır çıkar.
@@ -2768,6 +2831,7 @@ function run() {
     html = hydrateContact(html, cfg.company);
     html = hydrateSisterSites(html, cfg.company);
     html = hydrateExtras(html, file, cfg);
+    html = hydratePay(html, cfg);
     html = injectStaticLd(html, file, cfg);
     // Sayfa BU build'de değiştiyse (config'ten gelen fiyat, stok, hizmet metni…)
     // bugün değişmiştir. Karşılaştırma build öncesi hâle göre, tarih alanları hariç.
@@ -2778,6 +2842,14 @@ function run() {
     }
     if (html !== before) fs.writeFileSync(p, html);
     writeMarkdownFile(html, "tr", file, cfg);
+  }
+  // Build listesinde olmayan (noindex, tek dil) ödeme sayfaları: yalnız kart
+  // sağlayıcısı metni + ödeme logosu bandı eşitlenir.
+  for (const file of PAY_ONLY_PAGES) {
+    const p = path.join(ROOT, file);
+    if (!fs.existsSync(p)) continue;
+    const before = fs.readFileSync(p, "utf8"), html = hydratePay(before, cfg);
+    if (html !== before) fs.writeFileSync(p, html);
   }
   checkParts(cfg);
   writeLlmsFull(cfg);

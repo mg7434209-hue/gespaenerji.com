@@ -3,7 +3,7 @@ title: "160W Solarmodul Preis | GESPA Energy"
 description: "160-W-Solarmodul: Voc 19,00 V, 1065 × 705 × 30 mm. An die Lexron-1200-W-Powerstation anschließbar; auch für 12-V-Systeme und Wohnmobile."
 canonical: https://www.gespaenerji.com/de/panel-160w.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Preis inkl. MwSt.
 - ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
-- 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
+- 🔒 Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung
 - 🔌 Laderegler und Kabel sind nicht im Lieferumfang enthalten.
 
 🔆 160 W ⚡ 19 V Voc 📏 1065 × 705 mm

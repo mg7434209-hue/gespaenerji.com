@@ -3,7 +3,7 @@ title: "Havensis BOOST DC-DC 40A Şarj Cihazı, 36/48V Akü | GESPA"
 description: "Havensis BOOST DCDC-2448 40 A: 12/24 V araç aküsünden 36 ve 48 V akü grubunu şarj eden DC-DC cihaz. 40 A giriş, 20 A şarj, %95 verim. Karavan ve tekneler için."
 canonical: https://www.gespaenerji.com/havensis-boost-dcdc-2448-40a.html
 lang: tr
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ KDV dahil fiyattır.
 - ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **2 yıl**
-- 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura
+- 🔒 Güvenli ödeme: Garanti BBVA tami · her siparişe fatura
 - 🔋 Akü ürüne dahil değildir.
 - 🏭 Yerli üretim · Havensis
 

@@ -3,7 +3,7 @@ title: "kVA kW Çevirme: 1 kVA Kaç kW Eder? | GESPA"
 description: "kVA kW çevirme: kW = kVA × cosφ, kVA = kW ÷ cosφ. 1 kVA kaç kW eder, jeneratör ve inverter etiketindeki kVA nasıl okunur: formül ve ücretsiz çevirici."
 canonical: https://www.gespaenerji.com/kva-kw-cevirme.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

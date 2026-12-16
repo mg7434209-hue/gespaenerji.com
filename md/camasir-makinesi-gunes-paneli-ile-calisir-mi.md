@@ -3,7 +3,7 @@ title: "Çamaşır Makinesi Güneş Paneli ile Çalışır mı? | GESPA"
 description: "Çamaşır Makinesi güneş paneli ile çalışır mı: 500 W, günde 1 saat için gereken panel, akü, inverter ve şarj kontrol akımı. Kendi değerlerinizle hesaplayın."
 canonical: https://www.gespaenerji.com/camasir-makinesi-gunes-paneli-ile-calisir-mi.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

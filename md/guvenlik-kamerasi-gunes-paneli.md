@@ -3,7 +3,7 @@ title: "Güvenlik Kamerası için Güneş Paneli: Kaç Watt? | GESPA"
 description: "Güvenlik Kamerası güneş paneli ile çalışır mı: 12 W, günde 24 saat için gereken panel, akü, inverter ve şarj kontrol akımı. Kendi değerlerinizle hesaplayın."
 canonical: https://www.gespaenerji.com/guvenlik-kamerasi-gunes-paneli.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

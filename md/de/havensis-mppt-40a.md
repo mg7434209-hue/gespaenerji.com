@@ -3,7 +3,7 @@ title: "Havensis 40A MPPT-Laderegler 12/24V — 1500W Module | GESPA Energy"
 description: "Havensis Solar-40AMPS MPPT-Laderegler für Solaranlagen mit 12/24-V-Batterie: 40 A Ladestrom, 20-A-Lastausgang, 100 V Moduleingang, bis 1500 W Module…"
 canonical: https://www.gespaenerji.com/de/havensis-mppt-40a.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Preis inkl. MwSt.
 - ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
-- 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
+- 🔒 Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung
 - ☀️ Module und Batterie sind nicht im Lieferumfang enthalten.
 - 🏭 Hergestellt in der Türkei · Havensis
 

@@ -3,7 +3,7 @@ title: "MPPT Şarj Kontrol Cihazı Kaç Amper Olmalı? | GESPA"
 description: "MPPT şarj kontrol cihazı kaç amper olmalı: akım = panel gücü ÷ akü gerilimi. Panel giriş gerilimi sınırı için kaç panel seri bağlanır hesabıyla birlikte."
 canonical: https://www.gespaenerji.com/mppt-kac-amper-olmali.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
