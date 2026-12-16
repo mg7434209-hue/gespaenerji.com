@@ -3,7 +3,7 @@ title: "Akıllı İnverter Hata Kodları: 3,6–7,2 kW ve 1–5 kVA | GESPA"
 description: "Akıllı inverter hata kodları: 3,6 / 6,5 / 7,2 kW (Sürüm 1.5) ve 1–5 kVA kullanım kılavuzlarındaki arıza ve uyarı kodları, iki ayrı tablo halinde."
 canonical: https://www.gespaenerji.com/akilli-inverter-hata-kodlari.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

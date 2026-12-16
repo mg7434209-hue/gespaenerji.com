@@ -3,7 +3,7 @@ title: "Solar-Umrüstung für E-Fahrzeuge — BOOST MPPT | GESPA"
 description: "Solar-Umrüstung für Golfcarts und Servicefahrzeuge. MS Teknik BOOST MPPT 24–72 V: AGM, Gel, Blei-Säure und Lithium, Einstellung per Bluetooth."
 canonical: https://www.gespaenerji.com/de/elektrikli-arac-donusum.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -39,7 +39,7 @@ Preis inkl. MwSt. und Versand.
 - ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
-- 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
+- 🔒 Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung
 - 🔧 Optionale Vor-Ort-Montage in der Region Antalya: Modulmontage, Verkabelung und Geräteeinstellung übernimmt unser Team.
 
 ⚙️ 24 – 72 V Akku 🔋 AGM · Gel · Blei · Lithium 📶 Einstellung per Bluetooth ⚡ 15 A Dauerausgang 🛡️ IP22 · 2 Jahre Garantie

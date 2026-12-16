@@ -3,7 +3,7 @@ title: "Dalgıç Pompa için Kaç Panel Gerekir? Hesaplama | GESPA"
 description: "Dalgıç Pompa güneş paneli ile çalışır mı: 1.500 W, günde 6 saat için gereken panel, akü, inverter ve şarj kontrol akımı. Kendi değerlerinizle hesaplayın."
 canonical: https://www.gespaenerji.com/dalgic-pompa-icin-kac-panel.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

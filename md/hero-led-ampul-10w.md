@@ -3,7 +3,7 @@ title: "Hero LED 10 W 12 V DC LED Ampul (12–60 V AC/DC) | GESPA Enerji"
 description: "12–60 V AC/DC geniş gerilim aralığında çalışan 10 W LED ampul: 850 lümen, 6500 K beyaz ışık."
 canonical: https://www.gespaenerji.com/hero-led-ampul-10w.html
 lang: tr
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ KDV dahil fiyattır.
 - ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **2 yıl**
-- 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura
+- 🔒 Güvenli ödeme: Garanti BBVA tami · her siparişe fatura
 - 🏷️ Marka: Hero LED
 
 💡 10 W · 850 lm ⚡ 12–60 V AC/DC ⚪ 6500 K beyaz

@@ -3,7 +3,7 @@ title: "Hero LED 100W Solar-Straßenleuchte mit Sensor | GESPA Energy"
 description: "Hero LED 100 W Solar-Straßenleuchte (HL-5151): Solarmodul, Bewegungssensor, Fernbedienung, IP65, 30.000 h. Keine Stromleitung nötig."
 canonical: https://www.gespaenerji.com/de/hero-led-solar-sokak-100w.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Preis inkl. MwSt.
 - ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
-- 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
+- 🔒 Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung
 - 🏷️ Marke: Hero LED
 
 ☀️ Mit Solarmodul 🚶 Bewegungssensor 💧 IP65

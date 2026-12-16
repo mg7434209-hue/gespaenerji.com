@@ -3,7 +3,7 @@ title: "GESPA Energy — Solar Products & Turnkey PV Plants | Antalya"
 description: "Solar panels, batteries, charge controllers and ready kits shipped across Türkiye; rooftop, ground and agricultural PV plants built turnkey in…"
 canonical: https://www.gespaenerji.com/en/
 lang: en
-dateModified: 2026-11-23
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -22,7 +22,7 @@ Panels, batteries, charge controllers and ready-made kits shipped anywhere in T�
 - **15 MW**Installed Capacity
 - **21 years**Industry Experience
 
-🏢 In Manavgat since 2005 ✅ 500+ completed projects ⚡ 15 MW installed 📞 Survey requests answered in 1–3 days 🔒 Secure payment: iyzico · tami
+🏢 In Manavgat since 2005 ✅ 500+ completed projects ⚡ 15 MW installed 📞 Survey requests answered in 1–3 days 🔒 Secure payment: Garanti BBVA tami
 
 ## What are you looking for?
 

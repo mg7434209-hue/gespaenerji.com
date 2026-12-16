@@ -3,7 +3,7 @@ title: "460 W Half-Cut Monokristal Güneş Paneli Fiyatı | GESPA"
 description: "460 W Half-Cut Monokristal Güneş Paneli: Voc 51,9 V, 2095 × 1039 mm, 25 kg. KDV dahil fiyat, Türkiye'nin her yerine kargo."
 canonical: https://www.gespaenerji.com/panel-460w.html
 lang: tr
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ KDV dahil fiyattır.
 - ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **2 yıl**
-- 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura
+- 🔒 Güvenli ödeme: Garanti BBVA tami · her siparişe fatura
 - 🔌 Şarj kontrol cihazı ve kablo ürüne dahil değildir.
 
 🔆 460 W · %23,42 verim ✂️ 144 yarım hücre ⚖️ 25 kg

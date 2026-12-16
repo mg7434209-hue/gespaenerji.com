@@ -3,7 +3,7 @@ title: "Cihaz Elektrik Tüketimi Hesaplama: Kaç kWh, Kaç TL? | GESPA"
 description: "Cihaz elektrik tüketimi hesaplama: kWh = W × saat × gün ÷ 1000. Cihaz kaç kWh harcar, kaç TL yakar; cihaz listesinden panel, akü ve inverter gücü."
 canonical: https://www.gespaenerji.com/cihaz-elektrik-tuketimi-hesaplama.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

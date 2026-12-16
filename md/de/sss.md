@@ -3,7 +3,7 @@ title: "Häufige Fragen — Solarenergie, Bestellung und Montage"
 description: "Antworten zu Solaranlagen, Akkus, Solarumrüstung von E-Fahrzeugen, Bestellung, Versand, Zahlung und Montage an einem Ort. GESPA Energy, Manavgat / Antalya."
 canonical: https://www.gespaenerji.com/de/sss.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -259,7 +259,7 @@ Versand nach Zahlungseingang: **2–5** Werktage.
 
 ### Welche Zahlungsarten gibt es?
 
-Sie können per Kreditkarte (sichere Zahlung über iyzico) oder per Überweisung/EFT bezahlen. Bei Produkten mit Überweisungsrabatt gilt der auf der Karte angegebene reduzierte Betrag; bei Kartenzahlung wird der Listenpreis berechnet.
+Sie können per Kreditkarte (Karte und Raten über Garanti BBVA tami, 3D Secure) oder per Überweisung/EFT bezahlen. Bei Produkten mit Überweisungsrabatt gilt der auf der Karte angegebene reduzierte Betrag; bei Kartenzahlung wird der Listenpreis berechnet.
 
 ### Wie funktionieren Rückgabe und Widerruf?
 

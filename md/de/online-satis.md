@@ -3,7 +3,7 @@ title: "Solarmodule, Akkus & MPPT-Laderegler kaufen | GESPA"
 description: "Lexron- und Arçelik-Solarmodule, LiFePO₄-Akkus, MPPT/PWM-Laderegler, Solarkabel und Fertigsets. Preise inkl. MwSt., Versand in die ganze Türkei."
 canonical: https://www.gespaenerji.com/de/online-satis.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -19,7 +19,7 @@ Shop
 
 - 🚚 Versand in die ganze Türkei
 - 💰 Rabatt per Überweisung
-- 🔒 Sichere Zahlung über iyzico
+- 🔒 Sichere Zahlung über Garanti BBVA tami
 
 ### [240-W-Solarmodul-Paket](https://www.gespaenerji.com/de/paket-285w.html)
 
@@ -467,7 +467,7 @@ Versand nach Zahlungseingang: **2–5** Werktage.
 
 ### Welche Zahlungsarten gibt es?
 
-Sie können per Kreditkarte (sichere Zahlung über iyzico) oder per Überweisung/EFT bezahlen. Bei Produkten mit Überweisungsrabatt gilt der auf der Karte angegebene reduzierte Betrag; bei Kartenzahlung wird der Listenpreis berechnet.
+Sie können per Kreditkarte (Karte und Raten über Garanti BBVA tami, 3D Secure) oder per Überweisung/EFT bezahlen. Bei Produkten mit Überweisungsrabatt gilt der auf der Karte angegebene reduzierte Betrag; bei Kartenzahlung wird der Listenpreis berechnet.
 
 ### Wie funktionieren Rückgabe und Widerruf?
 

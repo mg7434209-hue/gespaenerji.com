@@ -3,7 +3,7 @@ title: "Arçelik 540W Solar Panel | GESPA Energy"
 description: "Arçelik 540 W grade-A monocrystalline solar panel for rooftop and ground systems; pallet shipments available."
 canonical: https://www.gespaenerji.com/en/panel-arcelik-540w.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🔌 Charge controller and cables are not included.
 
 🔆 540 W 🏷️ Grade A 🇹🇷 Arçelik

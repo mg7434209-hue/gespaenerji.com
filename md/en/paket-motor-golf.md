@@ -3,7 +3,7 @@ title: "Golf-Cart-Type EV Solar Set — 460 W | GESPA Energy"
 description: "Complete solar set for roofed golf-cart-type electric passenger vehicles: 460 W half-cut monocrystalline panel, BOOST MPPT 24–72 V charge controller, solar…"
 canonical: https://www.gespaenerji.com/en/paket-motor-golf.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Price includes VAT.
 - ⏱️ Dispatch after your payment reaches our account: **2–5** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🛡️ Warranty: **2 years**
-- 🔒 Secure payment: iyzico / tami · invoice with every order
+- 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🔧 Optional on-site installation and training in the Antalya region.
 
 🔆 460 W half-cut panel 🔌 BOOST MPPT 24–72 V 🧰 Cable + MC4 included 🚙 Fits a golf-cart roof

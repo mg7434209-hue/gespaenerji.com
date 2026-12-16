@@ -3,7 +3,7 @@ title: "Çatı Eğimi Hesaplama: Derece – Yüzde Çevirme | GESPA"
 description: "Çatı eğimi hesaplama: yüzde eğim = tan(derece) × 100. Çatı eğimi yüzde kaç derece eder, 100 cm yatayda kaç cm yükselir: ücretsiz çevirici ve şema."
 canonical: https://www.gespaenerji.com/cati-egimi-hesaplama.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

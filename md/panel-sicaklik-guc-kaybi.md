@@ -3,7 +3,7 @@ title: "Güneş Paneli Sıcakta Ne Kadar Güç Kaybeder? | GESPA"
 description: "Güneş paneli sıcaklık güç kaybı hesaplama: P = Pmax × (1 + γ/100 × (hücre sıcaklığı − 25)). Sıcaklık katsayısı ve NOCT ile panel gücünü hesaplayın."
 canonical: https://www.gespaenerji.com/panel-sicaklik-guc-kaybi.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

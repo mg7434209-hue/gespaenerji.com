@@ -3,7 +3,7 @@ title: "Solar Kablo Kesiti Hesaplama (DC) | GESPA Enerji"
 description: "Solar kablo kesiti hesaplama: panel–şarj kontrol ve akü–inverter hatlarında DC gerilim düşümü, ısıya giden güç ve hedefi karşılayan en küçük kesit."
 canonical: https://www.gespaenerji.com/solar-kablo-kesiti-hesaplama.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

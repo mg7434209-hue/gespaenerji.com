@@ -3,7 +3,7 @@ title: "Sıkça Sorulan Sorular — Güneş Enerjisi, Sipariş ve Kurulum"
 description: "Güneş enerjisi santrali, akü, elektrikli araç güneş dönüşümü, sipariş, kargo, ödeme ve kurulum hakkında sık sorulan soruların cevapları tek sayfada."
 canonical: https://www.gespaenerji.com/sss.html
 lang: tr
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -301,7 +301,7 @@ Paneller çift gönderilir: 460 W ve üzeri panellerde 1 adet ₺700, 2 adet ₺
 
 ### Hangi ödeme yöntemleriyle ödeyebilirim?
 
-Kredi kartıyla (iyzico güvenli ödeme) ya da havale/EFT ile ödeyebilirsiniz. Havale/EFT indirimi olan ürünlerde kartta yazan indirimli tutar geçerlidir; kart ödemesinde liste fiyatı tahsil edilir.
+Kredi kartıyla (Garanti BBVA tami güvencesiyle kart ve taksit, 3D Secure) ya da havale/EFT ile ödeyebilirsiniz. Havale/EFT indirimi olan ürünlerde kartta yazan indirimli tutar geçerlidir; kart ödemesinde liste fiyatı tahsil edilir.
 
 ### İade ve cayma hakkı nasıl işler?
 

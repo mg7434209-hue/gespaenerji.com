@@ -3,7 +3,7 @@ title: "Elektrik ve Solar Hesaplama Araçları | Elektrikçi Çantası"
 description: "Ücretsiz hesaplama araçları: kablo kesiti, gerilim düşümü, kW amper, trifaze akım, panel açısı, akü kaç saat dayanır, MPPT kaç amper, AWG mm² çevirme."
 canonical: https://www.gespaenerji.com/elektrikci-cantasi.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

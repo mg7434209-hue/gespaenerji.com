@@ -3,7 +3,7 @@ title: "100 Ah Akü Kaç kWh Eder? Ah kWh Çevirme | GESPA"
 description: "Ah kWh çevirme: kWh = Ah × V ÷ 1000. 100 Ah akü 12 V, 24 V ve 48 V sistemde kaç kWh eder, Wh amper saate nasıl çevrilir: formül ve ücretsiz çevirici."
 canonical: https://www.gespaenerji.com/ah-kwh-cevirme.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

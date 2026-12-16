@@ -3,7 +3,7 @@ title: "Kombi için Güneş Paneli ve İnverter Hesabı | GESPA"
 description: "Kombi için güneş paneli ve inverter hesabı: kombinizin etiketindeki elektrik gücünü ve günlük çalışma süresini yazın; panel, akü ve inverter gücünü görün."
 canonical: https://www.gespaenerji.com/kombi-icin-gunes-paneli-inverter.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

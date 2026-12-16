@@ -3,7 +3,7 @@ title: "Güneş Paneli Seri mi Paralel mi Bağlanır? Şema | GESPA"
 description: "Güneş paneli seri paralel bağlantı şeması: seri bağlamada gerilim, paralelde akım toplanır. Kaç panel seri bağlanır hesabı ve dizi sigortası kontrolü."
 canonical: https://www.gespaenerji.com/gunes-paneli-seri-paralel-baglanti.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

@@ -3,7 +3,7 @@ title: "UNV Trek Pro 2500 W tragbare Powerstation | GESPA"
 description: "2500 W Dauerleistung, 2496 Wh Akku, 4 × 230 V reine Sinuswelle, USV in 30 ms. Tragbare Powerstation für Camping, Wohnmobil und Notstrom."
 canonical: https://www.gespaenerji.com/de/unv-trek-pro-2500.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -38,7 +38,7 @@ Preis inkl. MwSt.
 - ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
-- 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
+- 🔒 Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung
 
 ⚡ 2500 W Dauerleistung 🔋 2496 Wh Akku 🔌 4 × 230 V reine Sinuswelle ⏱️ 30 ms USV
 

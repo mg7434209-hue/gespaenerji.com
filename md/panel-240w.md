@@ -3,7 +3,7 @@ title: "240 W Güneş Paneli (48 Hücre) Fiyatı | GESPA Enerji"
 description: "240 W Güneş Paneli (48 Hücre): Voc 36,12 V, 1320 × 776 mm, 8 kg. Mini elektrikli otomobiller ve küçük off-grid sistemler için. KDV dahil, tüm Türkiye'ye kargo."
 canonical: https://www.gespaenerji.com/panel-240w.html
 lang: tr
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ KDV dahil fiyattır.
 - ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **2 yıl**
-- 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura
+- 🔒 Güvenli ödeme: Garanti BBVA tami · her siparişe fatura
 - 🔌 Şarj kontrol cihazı ve kablo ürüne dahil değildir.
 
 🔆 240 W 🔢 48 hücre ⚖️ 8 kg

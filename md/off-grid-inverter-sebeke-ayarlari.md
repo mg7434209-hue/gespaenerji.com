@@ -3,7 +3,7 @@ title: "Off-Grid İnverter Şebeke Ayarları: Öncelik ve Dönüş | GESPA"
 description: "Off-grid inverter şebeke bağlıyken: çıkış ve şarj önceliği, şebekeye ve aküye dönüş noktaları, AC giriş aralığı ve program tabloları; üç kılavuza göre."
 canonical: https://www.gespaenerji.com/off-grid-inverter-sebeke-ayarlari.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

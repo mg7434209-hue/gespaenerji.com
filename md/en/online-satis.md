@@ -3,7 +3,7 @@ title: "Buy Solar Panels, Batteries & MPPT Controllers | GESPA"
 description: "Lexron and Arçelik solar panels, LiFePO₄ batteries, MPPT/PWM charge controllers, solar cable and ready kits. VAT-inclusive prices, shipping across Türkiye."
 canonical: https://www.gespaenerji.com/en/online-satis.html
 lang: en
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -19,7 +19,7 @@ Store
 
 - 🚚 Shipping across Türkiye
 - 💰 Discount by bank transfer
-- 🔒 Secure payment via iyzico
+- 🔒 Secure payment via Garanti BBVA tami
 
 ### [240W Solar Panel Package](https://www.gespaenerji.com/en/paket-285w.html)
 
@@ -467,7 +467,7 @@ Dispatch after your payment reaches our account: **2–5** business days.
 
 ### Which payment methods can I use?
 
-You can pay by credit card (secure payment via iyzico) or by bank transfer/EFT. For products with a bank-transfer discount, the discounted amount shown on the card applies; card payments are charged at the list price.
+You can pay by credit card (card and instalments secured by Garanti BBVA tami, 3D Secure) or by bank transfer/EFT. For products with a bank-transfer discount, the discounted amount shown on the card applies; card payments are charged at the list price.
 
 ### How do returns and the right of withdrawal work?
 

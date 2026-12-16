@@ -3,7 +3,7 @@ title: "Televizyon Güneş Paneli ile Çalışır mı? Kaç Panel | GESPA"
 description: "Televizyon güneş paneli ile çalışır mı: 90 W, günde 5 saat için gereken panel, akü, inverter ve şarj kontrol akımı. Kendi değerlerinizle hesaplayın."
 canonical: https://www.gespaenerji.com/televizyon-gunes-paneli-ile-calisir-mi.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

@@ -3,7 +3,7 @@ title: "AWG mm² Çevirme: AWG Kablo Kesiti Tablosu | GESPA"
 description: "AWG mm² çevirme aracı ve hesaplanmış tablo: AWG numarasından çap ve kesit (mm²), mm² değerinden en yakın AWG. Formül: d = 0,127 × 92^((36−n)/39)."
 canonical: https://www.gespaenerji.com/awg-mm2-cevirme.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

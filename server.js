@@ -471,7 +471,7 @@ try { SITE_CFG = loadSiteConfig(); } catch (e) { console.warn("config yükleneme
 // ---- Kart sağlayıcısı: iyzico ya da tami (Garanti BBVA) — ADMIN ANAHTARI ----
 // Aynı anda YALNIZ BİRİ müşteriye açılır. Seçim: CARD_PROVIDER ortam değişkeni
 // (Railway'den kod değiştirmeden hızlı geçiş) > config.commerce.cardProvider >
-// "iyzico". Seçilenin anahtarları yoksa öteki (tanımlıysa) kullanılır; kart
+// "tami" (16 Ara 2026 işletme kararı; iyzico yedek). build.js cardProviderOf() AYNI kural. Seçilenin anahtarları yoksa öteki (tanımlıysa) kullanılır; kart
 // ödemesi kapanmasın. tami istemcisi tami.js (gesmarketim1 ile aynı dosya).
 const tami = require("./tami");
 const iyzReady = () => !!(IYZ.apiKey && IYZ.secret);
@@ -479,7 +479,7 @@ function cardProviderWanted() {
   const env = String(process.env.CARD_PROVIDER || "").trim().toLowerCase();
   if (env === "tami" || env === "iyzico") return env;
   const c = ((SITE_CFG || {}).commerce || {}).cardProvider;
-  return c === "tami" ? "tami" : "iyzico";
+  return c === "iyzico" ? "iyzico" : "tami";
 }
 function cardProvider() {
   const want = cardProviderWanted();
@@ -1821,6 +1821,9 @@ function receiptOpen(tok) {
 // taşır. Sipariş kaydı eksikse (ör. dağıtımda silinmiş bekleyen kayıt) iyzico
 // yanıtındaki tutar, ödeme no ve sepet no kullanılır.
 // KVKK: T.C. kimlik/vergi no, açık adres, telefon ve e-posta BURADA YOKTUR.
+// prov: ödemeyi alan kart sağlayıcısı ("tami" | "iyzico") — dekont sayfası metni
+// buna göre yazar. tami kaydı provider:"tami" taşır; provider'sız kart kaydı
+// iyzico'dur (tami'den önceki kayıtlar). prov'suz ESKİ belirteç → nötr metin.
 // Taksit sayısı: iyzico'nun ödeme sonucundaki `installment` (müşterinin
 // SEÇTİĞİ), yoksa link ödemesinde zorunlu tutulan sayı (`taksit`). 1 = tek
 // çekim; bilinmiyorsa (eski kayıt) alan hiç yazılmaz.
@@ -1839,6 +1842,7 @@ function installmentLine(o) {
 function receiptData(ord, out) {
   const o = ord || {}, x = out || {}, b = o.buyer || {};
   return {
+    prov: o.provider === "tami" ? "tami" : "iyzico",
     taksit: installmentOf(o, x),
     no: o.conversationId || x.basketId || "",
     date: o.resolvedAt || o.createdAt || new Date().toISOString(),
@@ -2404,7 +2408,7 @@ function handlePayRoutes(req, res, urlPath) {
           return iyzFail(res, "sepet", err, out);
         }
         writeOrder(out.token, {
-          conversationId: convId, status: "pending", createdAt: new Date().toISOString(),
+          conversationId: convId, provider: "iyzico", status: "pending", createdAt: new Date().toISOString(),
           totalTL: total, items: lines.map((l) => ({ id: l.p.id, qty: l.qty, unitTL: l.unit })),
           // tckn / vkn + vd + firma FATURA için saklanır (e-arşiv/e-fatura alanları).
           // KVKK: yalnız sunucuda tutulur, log'a ASLA yazılmaz.
@@ -2497,7 +2501,7 @@ function handlePayRoutes(req, res, urlPath) {
           return iyzFail(res, "link ödeme", err, out);
         }
         writeOrder(out.token, {
-          conversationId: convId, source: "gesmarketim", status: "pending",
+          conversationId: convId, source: "gesmarketim", provider: "iyzico", status: "pending",
           createdAt: new Date().toISOString(), totalTL: amount, desc: desc, ref: ref || undefined,
           tek: tekCekim || undefined, taksit: (!tekCekim && taksitN >= 2 && taksitN <= 12) ? taksitN : undefined,
           // Kimlik bu yolda İSTEĞE BAĞLIDIR (yukarıda). Gelirse fatura için

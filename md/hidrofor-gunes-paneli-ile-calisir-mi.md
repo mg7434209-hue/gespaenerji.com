@@ -3,7 +3,7 @@ title: "Hidrofor Güneş Paneli ile Çalışır mı? Kaç Panel | GESPA"
 description: "Hidrofor güneş paneli ile çalışır mı: 750 W, günde 1 saat için gereken panel, akü, inverter ve şarj kontrol akımı. Kendi değerlerinizle hesaplayın."
 canonical: https://www.gespaenerji.com/hidrofor-gunes-paneli-ile-calisir-mi.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

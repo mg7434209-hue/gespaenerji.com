@@ -3,7 +3,7 @@ title: "Güneş Paneli, Akü ve Anahtar Teslim GES — Manavgat | GESPA"
 description: "Güneş paneli, akü, MPPT şarj kontrol ve hazır paketler Türkiye'ye kargo. Manavgat ve Antalya'da çatı, arazi ve tarımsal sulama GES anahtar teslim."
 canonical: https://www.gespaenerji.com/
 lang: tr
-dateModified: 2026-11-23
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -22,7 +22,7 @@ Panel, akü, şarj cihazı ve hazır paketler Türkiye'nin her yerine kargo. Ça
 - **15 MW**Bölgede Kurulu Güç
 - **21 yıl**Sektör Deneyimi
 
-🏢 2005'ten beri Manavgat'ta ✅ 500+ tamamlanan proje ⚡ 15 MW kurulu güç 📞 Keşif talebine 1–3 günde dönüş 🔒 Güvenli ödeme: iyzico · tami
+🏢 2005'ten beri Manavgat'ta ✅ 500+ tamamlanan proje ⚡ 15 MW kurulu güç 📞 Keşif talebine 1–3 günde dönüş 🔒 Güvenli ödeme: Garanti BBVA tami
 
 ## Ne arıyorsunuz?
 

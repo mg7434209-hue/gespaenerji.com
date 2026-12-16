@@ -3,7 +3,7 @@ title: "Güneş Paneli, Akü ve MPPT Şarj Kontrol Satın Al | GESPA"
 description: "Lexron ve Arçelik güneş panelleri, LiFePO₄ akü, MPPT/PWM şarj kontrol cihazı, solar kablo ve hazır paketler. KDV dahil açık fiyat, Türkiye'ye kargo."
 canonical: https://www.gespaenerji.com/online-satis.html
 lang: tr
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -19,7 +19,7 @@ Mağaza
 
 - 🚚 Türkiye'nin her yerine kargo
 - 💰 Havale/EFT'te indirim
-- 🔒 iyzico ile güvenli ödeme
+- 🔒 Garanti BBVA tami ile güvenli ödeme
 
 ### [240W Güneş Paneli Paketi](https://www.gespaenerji.com/paket-285w.html)
 
@@ -467,7 +467,7 @@ Paneller çift gönderilir: 460 W ve üzeri panellerde 1 adet ₺700, 2 adet ₺
 
 ### Hangi ödeme yöntemleriyle ödeyebilirim?
 
-Kredi kartıyla (iyzico güvenli ödeme) ya da havale/EFT ile ödeyebilirsiniz. Havale/EFT indirimi olan ürünlerde kartta yazan indirimli tutar geçerlidir; kart ödemesinde liste fiyatı tahsil edilir.
+Kredi kartıyla (Garanti BBVA tami güvencesiyle kart ve taksit, 3D Secure) ya da havale/EFT ile ödeyebilirsiniz. Havale/EFT indirimi olan ürünlerde kartta yazan indirimli tutar geçerlidir; kart ödemesinde liste fiyatı tahsil edilir.
 
 ### İade ve cayma hakkı nasıl işler?
 

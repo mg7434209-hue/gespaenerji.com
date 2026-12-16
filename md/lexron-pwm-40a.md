@@ -3,7 +3,7 @@ title: "Lexron 40 A PWM Şarj Kontrol Cihazı 12/24 V | GESPA Enerji"
 description: "Lexron 40 A PWM Şarj Kontrol Cihazı 12/24 V: 12/24 V akülü güneş sistemleri için PWM şarj kontrol cihazı, 40 A şarj akımı. Türkiye'nin her yerine kargo."
 canonical: https://www.gespaenerji.com/lexron-pwm-40a.html
 lang: tr
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ KDV dahil fiyattır.
 - ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **2 yıl**
-- 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura
+- 🔒 Güvenli ödeme: Garanti BBVA tami · her siparişe fatura
 - ☀️ Panel ve akü ürüne dahil değildir.
 - 🏷️ Marka: Lexron
 

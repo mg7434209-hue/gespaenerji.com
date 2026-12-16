@@ -1319,13 +1319,20 @@
               var host = document.createElement("div");
               tcknRow.parentNode.insertBefore(host, tcknRow.nextSibling);
               tamiForm = window.GESPA.tamiCard(host, { total: function () { return lastListT; }, cfg: st.taksit });
-              var onTxt = cardOpt.querySelector(".pay-card-on");
-              if (onTxt) onTxt.textContent = L("Garanti BBVA tami güvencesiyle kart ve taksit (3D Secure); liste fiyatı uygulanır.",
-                "Card and instalments secured by Garanti BBVA tami (3D Secure); list price applies.",
-                "Karte und Raten über Garanti BBVA tami (3D Secure); es gilt der Listenpreis.",
-                "Карта и рассрочка через Garanti BBVA tami (3D Secure); действует прайс-цена.");
               syncTckn(); totals();
             }
+            // Kart seçeneği metni: statik hâli build'de etkin sağlayıcıyla basılır
+            // (build.js payText); sunucu yedeğe düştüyse burada düzeltilir.
+            var onTxt = cardOpt.querySelector(".pay-card-on");
+            if (onTxt) onTxt.textContent = payProv === "tami"
+              ? L("Garanti BBVA tami güvencesiyle kart ve taksit (3D Secure); liste fiyatı uygulanır.",
+                "Card and instalments secured by Garanti BBVA tami (3D Secure); list price applies.",
+                "Karte und Raten über Garanti BBVA tami (3D Secure); es gilt der Listenpreis.",
+                "Карта и рассрочка через Garanti BBVA tami (3D Secure); действует прайс-цена.")
+              : L("iyzico güvencesiyle kart ve taksit; liste fiyatı uygulanır.",
+                "Card & instalments secured by iyzico; list price applies.",
+                "Karte & Raten über iyzico; es gilt der Listenpreis.",
+                "Карта и рассрочка через iyzico; действует цена по прайсу.");
             var radio = cardOpt.querySelector("input"); if (radio) radio.disabled = false;
             var soon = cardOpt.querySelector(".pay-card-soon"), on = cardOpt.querySelector(".pay-card-on");
             if (soon) soon.hidden = true;

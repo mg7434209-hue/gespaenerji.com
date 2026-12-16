@@ -3,7 +3,7 @@ title: "Solarmodule, Wechselrichter, Akkus — B2B | GESPA"
 description: "B2B-Großhandel: Solarmodule, Wechselrichter und LiFePO₄-Batterien. Firmenrechnung, Lieferung in die ganze Türkei, Staffelpreise nach Menge."
 canonical: https://www.gespaenerji.com/de/toptan.html
 lang: de
-dateModified: 2026-11-23
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -31,7 +31,7 @@ Shop
 
 - 🚚 Versand in die ganze Türkei
 - 💰 Rabatt per Überweisung
-- 🔒 Sichere Zahlung über iyzico
+- 🔒 Sichere Zahlung über Garanti BBVA tami
 
 📦 Ab Lager
 

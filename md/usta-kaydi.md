@@ -3,7 +3,7 @@ title: "Usta ve Toplu Alım Kaydı: Elektrikçi ve Montajcılar | GESPA"
 description: "Elektrikçi, güneş enerjisi montajcısı ve satıcılar için usta kaydı: toplu alım fiyat listesi ve stok bilgisi için telefon bırakın, sizi arayalım."
 canonical: https://www.gespaenerji.com/usta-kaydi.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

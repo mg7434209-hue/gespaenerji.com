@@ -3,7 +3,7 @@ title: "europlus 72-V-30-Ah-LiFePO₄-Akku — 72V Lithium | GESPA Energy"
 description: "LiFePO₄-Traktionsakku für Elektro-Dreiräder und 72-V-Fahrzeuge: 24S, ~2.300 Wh, max. Ladespannung 87,6 V, integriertes Balancer-BMS, 2.000 Zyklen."
 canonical: https://www.gespaenerji.com/de/aku-lifepo4-72v-30ah.html
 lang: de
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ Preis inkl. MwSt.
 - ⏱️ Versand nach Zahlungseingang: **2–5** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🛡️ Garantie: **2 Jahre**
-- 🔒 Sichere Zahlung: iyzico / tami · Rechnung zu jeder Bestellung
+- 🔒 Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung
 - 🔌 Das Ladegerät ist nicht im Lieferumfang enthalten.
 
 ⚡ 72 V · 30 Ah · ~2.300 Wh 🔁 2.000 Zyklen Lebensdauer 🛡️ Integriertes Balancer-BMS 🪶 Leichter als ein Gel-Akku

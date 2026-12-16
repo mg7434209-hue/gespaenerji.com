@@ -3,7 +3,7 @@ title: "Güneş Paneli Formülleri: Solar Usta Cep Kartı (PDF) | GESPA"
 description: "Güneş paneli ve solar hesaplama formülleri iki sayfada: kablo, akım, dizi, akü formülleri, bağlantı şemaları, kontrol listesi. Yazdırın ya da PDF kaydedin."
 canonical: https://www.gespaenerji.com/usta-cep-karti.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

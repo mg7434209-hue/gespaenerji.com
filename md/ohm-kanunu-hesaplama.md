@@ -3,7 +3,7 @@ title: "Ohm Kanunu Hesaplama: Volt, Amper, Ohm, Watt | GESPA"
 description: "Ohm kanunu hesaplama aracı: V = I × R ve P = V × I. Volt, amper, ohm ve watt değerlerinden herhangi ikisini yazın, diğer ikisi formülle hesaplansın."
 canonical: https://www.gespaenerji.com/ohm-kanunu-hesaplama.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

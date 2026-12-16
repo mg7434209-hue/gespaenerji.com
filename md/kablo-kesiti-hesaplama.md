@@ -3,7 +3,7 @@ title: "Kablo Kesiti Hesaplama: Güç ve Mesafeye Göre | GESPA"
 description: "Kablo kesiti hesaplama aracı: akım ve mesafeye göre gerilim düşümü, DC ve AC (monofaze, trifaze) hatlar için formül, örnek hesap ve sigorta–kablo kontrolü."
 canonical: https://www.gespaenerji.com/kablo-kesiti-hesaplama.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

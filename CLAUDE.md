@@ -1223,9 +1223,16 @@ Tüm kurallar: @docs/odeme.md
   bedeli de iade edilmek zorunda). KALICI ÇÖZÜM (yapılmadı): kargo ücretinin
   siparişte peşin alınması (ürüne `freeShipping` ya da kargo sınıfı).
 - İKİ KART SAĞLAYICISI, ADMIN ANAHTARI: `config.commerce.cardProvider`
-  ("iyzico" | "tami"; Railway `CARD_PROVIDER` env'i ezer). Aynı anda YALNIZ
+  ("tami" | "iyzico"; Railway `CARD_PROVIDER` env'i ezer). Aynı anda YALNIZ
   BİRİ açıktır (sepet + odeme.html); seçilenin anahtarı yoksa öteki
-  kullanılır. tami = Garanti BBVA, `tami.js` (gesmarketim1 ile AYNI dosya),
+  kullanılır. 16 Ara 2026 İŞLETME KARARI: varsayılan "tami" (oranları daha
+  iyi, kart ödemesi tek başına tami); iyzico kurulu YEDEKTİR, müşteriye
+  GÖRÜNMEZ. Müşteriye görünen sağlayıcı adı TEK yardımcıdan gelir: build.js
+  `payText()` (`data-pay="<anahtar>"` öğeleri, ürün güven satırı,
+  paymentAccepted, llms-full.txt); çalışma anında /api/pay/status `provider`,
+  dekontta belirteçteki `prov`. Footer/sepet logo bandı sağlayıcıdan bağımsız
+  `card-band.webp`'dir (build eşitler). Sayfaya "iyzico" yazma (test denetler;
+  admin.html hariç). tami = Garanti BBVA, `tami.js` (gesmarketim1 ile AYNI dosya),
   env: TAMI_MERCHANT_NUMBER · TAMI_TERMINAL_NUMBER · TAMI_SECRET_KEY ·
   TAMI_KID · TAMI_K · TAMI_BASE_URL. tami'de kart BU sitede alınır (main.js
   `GESPA.tamiCard`), 3D sayfası tek kullanımlık `/api/pay/tami/3d/<t>`

@@ -3,7 +3,7 @@ title: "Toptan Güneş Paneli, İnverter, Akü | GESPA Enerji"
 description: "Bayi, EPC ve kurulumculara toptan güneş paneli, inverter ve LiFePO₄ akü. Kurumsal fatura, Türkiye geneli nakliye, adede göre toptan fiyat teklifi."
 canonical: https://www.gespaenerji.com/toptan.html
 lang: tr
-dateModified: 2026-11-23
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -31,7 +31,7 @@ Mağaza
 
 - 🚚 Türkiye'nin her yerine kargo
 - 💰 Havale/EFT'te indirim
-- 🔒 iyzico ile güvenli ödeme
+- 🔒 Garanti BBVA tami ile güvenli ödeme
 
 📦 Hazır Stok
 

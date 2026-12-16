@@ -3,7 +3,7 @@ title: "Derin Dondurucu Güneş Paneli ile Çalışır mı? Hesabı | GESPA"
 description: "Derin Dondurucu güneş paneli ile çalışır mı: 150 W, günde 8 saat için gereken panel, akü, inverter ve şarj kontrol akımı. Kendi değerlerinizle hesaplayın."
 canonical: https://www.gespaenerji.com/derin-dondurucu-gunes-paneli.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

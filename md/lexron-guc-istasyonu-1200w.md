@@ -3,7 +3,7 @@ title: "Lexron 1200 W Taşınabilir Güç İstasyonu Fiyatı | GESPA"
 description: "Lexron 1200 W taşınabilir güç istasyonu: 1152 Wh LiFePO₄, saf sinüs AC, USB, Type-C PD 100 W, 12 V DC. 160 W panel bağlanabilir. Türkiye'ye kargo."
 canonical: https://www.gespaenerji.com/lexron-guc-istasyonu-1200w.html
 lang: tr
-dateModified: 2026-12-02
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
@@ -37,7 +37,7 @@ KDV dahil fiyattır.
 - ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **2–5** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🛡️ Garanti: **2 yıl**
-- 🔒 Güvenli ödeme: iyzico / tami · her siparişe fatura
+- 🔒 Güvenli ödeme: Garanti BBVA tami · her siparişe fatura
 - 🏷️ Marka: Lexron
 - 🔆 Güneş paneli dahil değildir — 160 W panel isteğe bağlı ayrıca satılır
 

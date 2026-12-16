@@ -603,6 +603,78 @@ const RECEIPT_TEST_SECRET='test-dekont-anahtari';
  assert.ok(/<g:id>panel-700w<\/g:id>[\s\S]*?<g:price>700\.00 TRY<\/g:price>/.test(fs.readFileSync(path.join(root,'urunler.xml'),'utf8')),'feed carries the shipping fee');
  const cartPage=fs.readFileSync(path.join(root,'sepet.html'),'utf8');assert.ok(/name="teslim" value="isyeri"/.test(cartPage)&&!/kargoOnay/.test(cartPage),'cart offers pick-up; pay-on-delivery checkbox is gone');
  for(const f of ['sepet.html','iade-teslimat.html','sss.html','llms-full.txt'])assert.ok(!/alıcı ödemeli|teslim alırken kargo firmasına öde/.test(fs.readFileSync(path.join(root,f),'utf8')),f+': old pay-on-delivery wording remains');}
+// Card provider (16 Dec 2026, business decision): tami (Garanti BBVA) is the only customer-facing card
+// provider; iyzico stays installed as an invisible fallback. Customer-visible provider text comes from ONE
+// build helper (build.js PAY_TEXT/payText → data-pay elements), the receipt from the token's `prov`.
+{const vm=require('node:vm');
+ const sbc={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),sbc);const com=sbc.window.GESPA.config.commerce;
+ assert.equal(com.cardProvider,'tami','config default card provider is tami');
+ assert.ok(!/iyzico/i.test(JSON.stringify(com.payment)),'config.commerce.payment names no provider (build adds the active one)');
+ const buildSrc=fs.readFileSync(path.join(root,'build.js'),'utf8');
+ const PT=vm.runInNewContext('('+buildSrc.match(/const PAY_TEXT = (\{[\s\S]*?\n\});/)[1]+')');
+ assert.deepEqual(Object.keys(PT.tami).sort(),Object.keys(PT.iyzico).sort(),'PAY_TEXT: both providers define the same keys');
+ assert.ok(!/iyzico/i.test(JSON.stringify(PT.tami)),'tami texts never name iyzico');
+ for(const k in PT.tami)assert.ok(!/komisyon|hak ediş|sertifika|PCI/i.test(PT.tami[k]),'tami text makes no commission/settlement/certification claim: '+k);
+ assert.ok(PT.tami.cardOpt.includes('Garanti BBVA tami güvencesiyle kart ve taksit (3D Secure)'),'cart wording');
+ // Customer-facing static TR pages carry no "iyzico" (visible text, attributes, JSON-LD). Allowlist:
+ // admin.html (operator panel, names both providers), scripts (runtime fallback texts in odeme.html /
+ // odeme-sonuc.html), HTML comments; docs/ and code comments are not pages.
+ const visible=h=>h.replace(/<script\b(?![^>]*ld\+json)[\s\S]*?<\/script>/g,'').replace(/<!--[\s\S]*?-->/g,'');
+ const allTr=fs.readdirSync(root).filter(f=>f.endsWith('.html')&&f!=='admin.html');
+ const pagesUsingKeys=new Set();
+ for(const dir of ['','en','de','ru'])for(const f of (dir?fs.readdirSync(path.join(root,dir)).filter(x=>x.endsWith('.html')):allTr)){
+  const h=fs.readFileSync(path.join(root,dir,f),'utf8');
+  assert.ok(!/iyzico/i.test(visible(h)),(dir?dir+'/':'')+f+': no customer-visible "iyzico" while cardProvider is tami');
+  for(const m of h.matchAll(/data-pay="(\w+)"/g)){assert.ok(PT.tami[m[1]]!=null,f+': data-pay key '+m[1]+' exists in PAY_TEXT');pagesUsingKeys.add(m[1]);}
+  // Footer band + cart strip: provider-neutral card-scheme band with correct size and alt.
+  for(const m of h.matchAll(/<img src="(?:\/)?assets\/img\/payment\/([a-z]+)-band\.webp"([^>]*)>/g)){
+   assert.equal(m[1],'card','band is the provider-neutral card band: '+f);
+   if(!dir)assert.ok(m[2].includes('alt="Mastercard · Visa · American Express · troy ile güvenli ödeme" width="287" height="28"'),f+': band alt + dimensions');}
+  if(!dir&&/class="pay-logos"/.test(h))assert.ok(/class="pay-logos"><img src="assets\/img\/payment\/card-band\.webp"/.test(h),f+': footer uses card band');
+ }
+ assert.ok(['trustShort','trustLi','cardOpt','tcknHelp','cardTerms','faqPay','contract','payLead','payBtn'].every(k=>pagesUsingKeys.has(k)),'every provider text has a page slot');
+ assert.ok(/class="ord-ident">[\s\S]*?card-band\.webp/.test(fs.readFileSync(path.join(root,'sepet.html'),'utf8')),'sepet .ord-ident strip uses the card band');
+ // Band image: crop of the official band (Mastercard · Visa · Amex · troy only); the original stays.
+ {const b=fs.readFileSync(path.join(root,'assets/img/payment/card-band.webp'));
+  assert.ok(b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP'&&b.toString('ascii',12,16)==='VP8L','card band: lossless WebP');
+  const bits=b.readUInt32LE(21),w=(bits&0x3fff)+1,hgt=((bits>>14)&0x3fff)+1;
+  assert.deepEqual([w,hgt],[656,64],'card band pixel size');assert.equal(Math.round(w*28/hgt),287,'width attribute matches the 28 px display height');
+  assert.ok(fs.existsSync(path.join(root,'assets/img/payment/iyzico-band.webp')),'original iyzico band is kept');}
+ // Product trust line, LocalBusiness and llms-full follow the helper.
+ const p285=fs.readFileSync(path.join(root,'paket-285w.html'),'utf8');
+ assert.ok(p285.includes('<li>🔒 <span>'+PT.tami.trust+'</span></li><!-- /TRUST:STATIC -->'),'product trust line from payText');
+ assert.ok(p285.includes('"paymentAccepted":"Kredi kartı (Garanti BBVA tami), Havale/EFT"'),'LocalBusiness paymentAccepted names the active provider');
+ const llf=fs.readFileSync(path.join(root,'llms-full.txt'),'utf8');assert.ok(llf.includes(PT.tami.llms)&&!/iyzico/i.test(llf),'llms-full.txt: active provider only');
+ const ms=fs.readFileSync(path.join(root,'mesafeli-satis-sozlesmesi.html'),'utf8');assert.ok(ms.includes('<span data-pay="contract">'+PT.tami.contract+'</span>'),'contract §4 names tami');
+ // EN/DE/RU: every translatable provider text (both providers, so a switch back stays translated) is in DICT.
+ const noop=()=>{};const sb={document:{readyState:'loading',addEventListener:noop,dispatchEvent:noop,querySelectorAll:()=>[],querySelector:()=>null,head:{appendChild:noop,querySelectorAll:()=>[]},documentElement:{setAttribute:noop},createElement:()=>({setAttribute:noop})},localStorage:{getItem:()=>null,setItem:noop},location:{pathname:'/',origin},CustomEvent:function(){}};sb.window=sb;
+ vm.runInNewContext(fs.readFileSync(path.join(root,'assets/i18n.js'),'utf8'),sb);const D=sb.GESPA.i18nData.DICT;
+ for(const lang of ['en','de','ru'])for(const prov of ['tami','iyzico'])for(const k of ['trustShort','trustLi','trust','cardOpt','tcknHelp','cardTerms','faqPay'])
+  assert.ok(D[lang][PT[prov][k]],lang+': DICT has '+prov+'.'+k);
+ assert.ok(D.en['Mastercard · Visa · American Express · troy ile güvenli ödeme'],'band alt translated');
+ // Receipt page: provider wording per `prov`; a token without `prov` gets neutral wording.
+ const rs=fs.readFileSync(path.join(root,'odeme-sonuc.html'),'utf8');
+ const PROV=vm.runInNewContext('('+rs.match(/var PROV = (\{[\s\S]*?\n\s*\});/)[1]+')');
+ assert.deepEqual(JSON.parse(JSON.stringify(PROV.tami)),{lead:' Garanti BBVA tami güvencesiyle',row:'Ödeme no (tami ref)',note:'Ödeme Garanti BBVA tami altyapısı üzerinden alınmıştır. '},'receipt wording: tami');
+ assert.equal(PROV.iyzico.row,'Ödeme no (iyzico)','receipt wording: iyzico unchanged');
+ assert.ok(rs.includes('var pv = PROV[d.prov] || { lead: "", row: "Ödeme no", note: "" };'),'receipt wording: neutral without prov');
+ assert.ok(!/iyzico/i.test(visible(rs)),'receipt static text names no provider');
+ // Server: receiptData carries prov (and still no PII); e-mails name the right provider.
+ const srv=fs.readFileSync(path.join(root,'server.js'),'utf8');
+ const fn=n=>{const i=srv.indexOf('function '+n+'(');assert.ok(i>=0,n);return srv.slice(i,srv.indexOf('\n}\n',i)+2);};
+ const ctx={money:x=>String(x),trTime:x=>String(x),siteBase:()=>'https://x',SITE_CFG:{company:{}},loadSiteConfig:()=>({}),orderLines:()=>[],Buffer,crypto:require('node:crypto'),zlib:require('node:zlib'),IYZ:{secret:'s'},tami:{cfg:{}}};
+ vm.runInNewContext(['installmentOf','installmentLine','receiptUrl','receiptData','receiptKey','receiptSeal','receiptOpen','orderMailBody','customerMailBody'].map(fn).join('\n')+';this.F={receiptData,receiptSeal,receiptOpen,orderMailBody,customerMailBody};',ctx);
+ const buyer={ad:'Ali Veli',tel:'05330000000',eposta:'a@b.c',tckn:'12345678901',adres:'Gizli Sok. 1',il:'Antalya'};
+ const tOrd={provider:'tami',conversationId:'GMK1',totalTL:50,paidPrice:50,paymentId:'REF9',buyer,tami:{bankAuthCode:'A1',maskedNumber:'5400 01** **** 0001'}};
+ const rdT=ctx.F.receiptData(tOrd),rdI=ctx.F.receiptData({conversationId:'GES2',totalTL:10,paymentId:'P2',buyer});
+ assert.equal(rdT.prov,'tami');assert.equal(rdI.prov,'iyzico','card record without provider is iyzico');
+ assert.ok(!/12345678901|05330000000|a@b\.c|Gizli Sok/.test(JSON.stringify(rdT)),'receiptData: no TCKN/phone/e-mail/address');
+ const back=ctx.F.receiptOpen(ctx.F.receiptSeal(rdT));assert.equal(back.prov,'tami','sealed token round-trips prov');assert.equal(back.no,'GMK1');
+ const cmT=ctx.F.customerMailBody(tOrd,'r',''),omT=ctx.F.orderMailBody(tOrd,'r','');
+ assert.ok(cmT.includes('Garanti BBVA tami güvencesiyle')&&!/iyzico/i.test(cmT)&&!/12345678901|Gizli Sok/.test(cmT),'customer e-mail: tami, no TCKN/address');
+ assert.ok(omT.includes('tami ref no   : REF9')&&omT.includes('tami (portal.tami.com.tr)')&&!/iyzico/i.test(omT),'business e-mail: tami');
+ const cmI=ctx.F.customerMailBody({conversationId:'GES2',totalTL:10,paymentId:'P2',buyer},'r','');assert.ok(cmI.includes('iyzico güvencesiyle'),'customer e-mail: iyzico order');
+}
 // The old password was public (config.js + public repo). It must be gone from the config and rejected.
 const LEAKED_PASS='gespa2026';
 {const vm=require('node:vm');const c={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),c);const C=c.window.GESPA.config;assert.ok(!(C.admin&&C.admin.pass),'config.js carries no admin password');}
@@ -811,6 +883,9 @@ server.stdout.on('data',async d=>{
   const tok=seal({no:'GMKTEST1',date:'2026-09-28T09:47:09.000Z',amount:20000,paymentId:'P1',desc:'GES Marketim siparişi',buyer:{ad:'Ad',il:'Il',firma:''},items:[]});
   const rc=await rcPost({r:'00112233445566778899aabb',k:tok});assert.equal(rc.status,200,'receipt from token');
   const rcj=await rc.json();assert.equal(rcj.no,'GMKTEST1');assert.equal(rcj.amount,20000);
+  assert.ok(!('prov' in rcj),'old token without prov stays without prov (receipt page writes neutral text)');
+  {const rt=await rcPost({k:seal({prov:'tami',no:'GMKTAMI',date:'2026-12-16T10:00:00.000Z',amount:50,paymentId:'REF1',buyer:{ad:'Ad',il:'Il',firma:''},items:[]})});
+   assert.equal(rt.status,200);const j=await rt.json();assert.equal(j.prov,'tami','receipt endpoint returns prov from the token');}
   const forged=tok.slice(0,40)+(tok[40]==='A'?'B':'A')+tok.slice(41);
   const rf=await rcPost({k:forged});assert.equal(rf.status,404,'tampered receipt token rejected');await rf.text();
   const r0=await rcPost({});assert.equal(r0.status,400);await r0.text();

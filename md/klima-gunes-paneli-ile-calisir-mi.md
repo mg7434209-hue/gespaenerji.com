@@ -3,7 +3,7 @@ title: "Klima Güneş Paneli ile Çalışır mı? Kaç Panel Gerekir | GESPA"
 description: "Klima güneş paneli ile çalışır mı: 1.100 W, günde 6 saat için gereken panel, akü, inverter ve şarj kontrol akımı. Kendi değerlerinizle hesaplayın."
 canonical: https://www.gespaenerji.com/klima-gunes-paneli-ile-calisir-mi.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 

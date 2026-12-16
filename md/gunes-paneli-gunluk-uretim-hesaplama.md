@@ -3,7 +3,7 @@ title: "1 Güneş Paneli Günde Kaç kWh Üretir? Hesaplama | GESPA"
 description: "Güneş paneli günlük üretim hesaplama: kWh = kWp × güneş saati × sistem verimi. Panelin günde kaç kWh ürettiğini ve bir yükü kaç saat çalıştırdığını hesaplayın."
 canonical: https://www.gespaenerji.com/gunes-paneli-gunluk-uretim-hesaplama.html
 lang: tr
-dateModified: 2026-11-24
+dateModified: 2026-12-16
 publisher: "GESPA Enerji"
 ---
 
