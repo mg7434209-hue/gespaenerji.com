@@ -1860,12 +1860,27 @@ function receiptUrl(rid, rk) {
   return rid ? siteBase() + "/odeme-sonuc.html?d=ok&r=" + rid + (rk ? "#k=" + rk : "") : "";
 }
 
+// Siparişin geldiği SİTE (17 Ara 2026, işletme isteği): ödeme e-postaları
+// "gesmarketim.com" mu "gespaenerji.com" mu yazar. Kart tahsilatı iki site için
+// de bu sunucuda (tami'de kayıtlı site gespaenerji.com) yapılır. gesmarketim
+// sepeti odeme.html'e kendi sipariş numarasını `s=GM########` olarak verir
+// (gesmarketim1 server.js yeniSiparisNo); referansı bu biçimde olan link
+// ödemesi gesmarketim'dir. Kayıtta `site` varsa o, yoksa referanstan çıkarılır;
+// odeme.html'e elle girilen ödeme ve sepet siparişi gespaenerji'dir.
+function siteOf(o) {
+  const x = o || {};
+  if (x.site === "gesmarketim" || x.site === "gespaenerji") return x.site;
+  return /^GM\d{8}$/.test(String(x.ref || "").trim().toUpperCase()) ? "gesmarketim" : "gespaenerji";
+}
+function siteLabel(o) { return siteOf(o) === "gesmarketim" ? "gesmarketim.com" : "gespaenerji.com"; }
+
 // İŞLETMEYE giden sipariş özeti — fatura için gereken TÜM alanlar burada.
 function orderMailBody(o, rid, rk) {
   const b = (o && o.buyer) || {};
   const L = [];
   L.push("YENİ SİPARİŞ — ödeme alındı");
   L.push("");
+  L.push("Kaynak site   : " + siteLabel(o));
   L.push("Tahsil edilen : ₺" + money(o.paidPrice || o.totalTL));
   if (o.totalTL && o.paidPrice && Math.abs(+o.paidPrice - +o.totalTL) >= 0.01) {
     // Taksitte iyzico vade farkını müşteriye yansıtıyorsa tahsil edilen tutar
@@ -1926,6 +1941,7 @@ function customerMailBody(o, rid, rk) {
   L.push("");
   L.push("Ödemeniz " + (o.provider === "tami" ? "Garanti BBVA tami" : "iyzico") + " güvencesiyle başarıyla alındı. Teşekkür ederiz.");
   L.push("");
+  L.push("Sipariş sitesi: " + siteLabel(o));
   L.push("Tahsil edilen : ₺" + money(o.paidPrice || o.totalTL));
   L.push("Taksit        : " + installmentLine(o));
   L.push("Sipariş no    : " + (o.conversationId || "-"));
@@ -2067,6 +2083,7 @@ function itemMailLines(o) {
 }
 function havaleMailBody(o) {
   const L = ["YENİ SİPARİŞ — Havale/EFT (ödeme BEKLENİYOR)", "",
+    "Kaynak site   : " + siteLabel(o),
     "Sipariş no    : " + o.conversationId, "Tarih         : " + trTime(o.createdAt),
     "Ödenecek      : ₺" + money(o.totalTL),
     "Liste toplamı : ₺" + money(o.listTL) + (o.discountTL ? "  (havale indirimi −₺" + money(o.discountTL) + ")" : ""),
@@ -2082,17 +2099,19 @@ function havaleMailBody(o) {
 function cardTroubleMail(key, o, why) {
   if (!mailReady() || !o) return;
   const L = [why === "pending" ? "KART ÖDEMESİ TAMAMLANMADI — başlatıldı, " + Math.round(PAY_PENDING_MS / 60000) + " dakikadır sonuç yok" : "KART ÖDEMESİ BAŞARISIZ", "",
+    "Kaynak site: " + siteLabel(o),
     "Sipariş no : " + (o.conversationId || "-"), "Başlangıç  : " + trTime(o.createdAt),
     "Tutar      : ₺" + money(o.totalTL)];
   if (why !== "pending" && (o.errorMessage || o.errorCode)) L.push("Hata       : " + (o.errorMessage || "-") + (o.errorCode ? " (kod: " + o.errorCode + ")" : ""));
   if (o.desc) L.push("Açıklama   : " + o.desc);
+  if (o.ref) L.push("Referans   : " + o.ref);
   const it = itemMailLines(o);
   if (it.length) L.push("", "--- ÜRÜNLER ---"); 
   L.push.apply(L, it);
   L.push("", "--- MÜŞTERİ ---"); L.push.apply(L, buyerMailLines(o));
   L.push("", "Tahsilat YAPILMADI. Müşteriyi arayıp havale/EFT ya da yeniden kart denemesi önerebilirsiniz.");
   try {
-    sendMail(SMTP.to || SMTP.user, (why === "pending" ? "Kart ödemesi yarım kaldı" : "Kart ödemesi başarısız") + " ₺" + money(o.totalTL) + " — " + (o.conversationId || ""),
+    sendMail(SMTP.to || SMTP.user, (why === "pending" ? "Kart ödemesi yarım kaldı" : "Kart ödemesi başarısız") + " ₺" + money(o.totalTL) + " — " + (o.conversationId || "") + " · " + siteLabel(o),
       L.join("\n"), (e) => { if (e) console.warn("kart ödeme uyarı e-postası gönderilemedi:", e.message); });
   } catch (e) { console.warn("kart ödeme uyarı e-postası kurulamadı:", e && e.message); }
 }
@@ -2142,7 +2161,7 @@ function settleOrder(res, key, ok, fields, out) {
       const who = (ord.buyer && ord.buyer.ad) || "müşteri";
       // 1) İşletmeye tam döküm (fatura için TCKN dahil).
       sendMail(SMTP.to || SMTP.user,
-        "Yeni sipariş ₺" + money(ord.paidPrice || ord.totalTL) + " — " + who,
+        "Yeni sipariş ₺" + money(ord.paidPrice || ord.totalTL) + " — " + who + " · " + siteLabel(ord),
         orderMailBody(ord, rid, rk), (e) => {
           if (e) { console.warn("sipariş e-postası gönderilemedi:", e.message); writeOrder(key, { mailErr: e.message }); }
           else console.log("sipariş e-postası gönderildi:", ord.conversationId);
@@ -2470,7 +2489,7 @@ function handlePayRoutes(req, res, urlPath) {
           lines: [{ id: "gesmarketim", name: desc, qty: 1, tl: amount }],
           buyer: { name: (name + " " + surname).trim(), phone: tel, email: email, city: il.split("/")[0].trim(), addr: adres + " " + il },
           record: {
-            conversationId: convId, source: "gesmarketim", desc: desc, ref: ref || undefined,
+            conversationId: convId, source: "gesmarketim", site: siteOf({ ref: ref }), desc: desc, ref: ref || undefined,
             tek: tekCekim || undefined, taksit: (!tekCekim && taksitN >= 2 && taksitN <= 12) ? taksitN : undefined,
             buyer: { ad: buyer.ad, tel: tel, eposta: email, il: il, adres: adres }
           }
@@ -2501,7 +2520,7 @@ function handlePayRoutes(req, res, urlPath) {
           return iyzFail(res, "link ödeme", err, out);
         }
         writeOrder(out.token, {
-          conversationId: convId, source: "gesmarketim", provider: "iyzico", status: "pending",
+          conversationId: convId, source: "gesmarketim", site: siteOf({ ref: ref }), provider: "iyzico", status: "pending",
           createdAt: new Date().toISOString(), totalTL: amount, desc: desc, ref: ref || undefined,
           tek: tekCekim || undefined, taksit: (!tekCekim && taksitN >= 2 && taksitN <= 12) ? taksitN : undefined,
           // Kimlik bu yolda İSTEĞE BAĞLIDIR (yukarıda). Gelirse fatura için
