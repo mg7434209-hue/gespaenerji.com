@@ -663,7 +663,7 @@ const RECEIPT_TEST_SECRET='test-dekont-anahtari';
  const srv=fs.readFileSync(path.join(root,'server.js'),'utf8');
  const fn=n=>{const i=srv.indexOf('function '+n+'(');assert.ok(i>=0,n);return srv.slice(i,srv.indexOf('\n}\n',i)+2);};
  const ctx={money:x=>String(x),trTime:x=>String(x),siteBase:()=>'https://x',SITE_CFG:{company:{}},loadSiteConfig:()=>({}),orderLines:()=>[],Buffer,crypto:require('node:crypto'),zlib:require('node:zlib'),IYZ:{secret:'s'},tami:{cfg:{}}};
- vm.runInNewContext(['installmentOf','installmentLine','receiptUrl','receiptData','receiptKey','receiptSeal','receiptOpen','orderMailBody','customerMailBody'].map(fn).join('\n')+';this.F={receiptData,receiptSeal,receiptOpen,orderMailBody,customerMailBody};',ctx);
+ vm.runInNewContext(['siteOf','siteLabel','installmentOf','installmentLine','receiptUrl','receiptData','receiptKey','receiptSeal','receiptOpen','orderMailBody','customerMailBody'].map(fn).join('\n')+';this.F={receiptData,receiptSeal,receiptOpen,orderMailBody,customerMailBody};',ctx);
  const buyer={ad:'Ali Veli',tel:'05330000000',eposta:'a@b.c',tckn:'12345678901',adres:'Gizli Sok. 1',il:'Antalya'};
  const tOrd={provider:'tami',conversationId:'GMK1',totalTL:50,paidPrice:50,paymentId:'REF9',buyer,tami:{bankAuthCode:'A1',maskedNumber:'5400 01** **** 0001'}};
  const rdT=ctx.F.receiptData(tOrd),rdI=ctx.F.receiptData({conversationId:'GES2',totalTL:10,paymentId:'P2',buyer});
@@ -674,6 +674,15 @@ const RECEIPT_TEST_SECRET='test-dekont-anahtari';
  assert.ok(cmT.includes('Garanti BBVA tami güvencesiyle')&&!/iyzico/i.test(cmT)&&!/12345678901|Gizli Sok/.test(cmT),'customer e-mail: tami, no TCKN/address');
  assert.ok(omT.includes('tami ref no   : REF9')&&omT.includes('tami (portal.tami.com.tr)')&&!/iyzico/i.test(omT),'business e-mail: tami');
  const cmI=ctx.F.customerMailBody({conversationId:'GES2',totalTL:10,paymentId:'P2',buyer},'r','');assert.ok(cmI.includes('iyzico güvencesiyle'),'customer e-mail: iyzico order');
+ // Source site (17 Dec 2026): a link payment whose reference is a gesmarketim order number (GM + 8 digits) says gesmarketim.com;
+ // a hand-typed link payment and a cart order say gespaenerji.com; a stored `site` wins.
+ assert.ok(omT.includes('Kaynak site   : gespaenerji.com')&&cmT.includes('Sipariş sitesi: gespaenerji.com'),'mails: hand-typed link payment is gespaenerji.com');
+ const gmOrd=Object.assign({},tOrd,{ref:'GM00001234'});
+ assert.ok(ctx.F.orderMailBody(gmOrd,'r','').includes('Kaynak site   : gesmarketim.com')&&ctx.F.customerMailBody(gmOrd,'r','').includes('Sipariş sitesi: gesmarketim.com'),'mails: gesmarketim order reference is gesmarketim.com');
+ assert.ok(ctx.F.orderMailBody(Object.assign({},tOrd,{ref:'GM1'}),'r','').includes('Kaynak site   : gespaenerji.com'),'mails: other reference stays gespaenerji.com');
+ assert.ok(ctx.F.orderMailBody(Object.assign({},tOrd,{site:'gesmarketim'}),'r','').includes('Kaynak site   : gesmarketim.com'),'mails: stored site wins');
+ assert.ok(/source: "gesmarketim", site: siteOf\(\{ ref: ref \}\)/.test(srv)&&(srv.match(/site: siteOf\(\{ ref: ref \}\)/g)||[]).length===2,'link payment records its site (tami and iyzico)');
+ assert.ok(/"Yeni sipariş ₺"[^\n]*siteLabel\(ord\)/.test(srv),'business e-mail subject names the site');
 }
 // The old password was public (config.js + public repo). It must be gone from the config and rejected.
 const LEAKED_PASS='gespa2026';

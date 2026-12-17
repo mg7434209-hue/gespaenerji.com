@@ -264,6 +264,15 @@ config değeri ya da `CARD_PROVIDER=iyzico`.
   iyzico hiç tanımlı değilse tami secret'tan.
 - E-postalar sağlayıcıyı yazar ("tami ref no", maskeli kart, onay kodu;
   "Kargodan ÖNCE tutarı tami panelinden doğrulayın").
+- KAYNAK SİTE (17 Ara 2026, işletme isteği): ödeme e-postaları siparişin hangi
+  siteden geldiğini yazar — işletme e-postası "Kaynak site : …" satırı ve konu
+  sonunda "· gesmarketim.com"/"· gespaenerji.com", müşteri e-postası "Sipariş
+  sitesi", yarım kalan/başarısız kart ve havale e-postası da aynı satırı taşır.
+  Tek kural server.js `siteOf()`/`siteLabel()`: kayıttaki `site`, yoksa link
+  ödemesinin referansı gesmarketim sipariş numarası (`GM` + 8 hane; gesmarketim
+  sepeti `s=` ile verir) ise gesmarketim.com, değilse gespaenerji.com.
+  `/api/pay/custom` kayda `site` yazar. `source: "gesmarketim"` ESKİ anlamıyla
+  "link ödemesi" demektir (kanal = link); site için KULLANILMAZ.
 - HATA TEŞHİSİ: log satırı "tami … hatası: HTTP · kod · grup · mesaj ·
   cid=GM…"; cid = correlationId, tami destek isteği bununla bulur.
   9011 ("Şu anda işlemini gerçekleştiremiyoruz"): gesmarketim.com'dan
