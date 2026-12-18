@@ -3,7 +3,7 @@ title: "Kontakt — Vor-Ort-Analyse & Angebot | GESPA Energy"
 description: "Kontaktieren Sie GESPA Energy: +90 543 743 42 09, info@gespaenerji.com, Manavgat/Antalya. Kostenlose Vor-Ort-Analyse und Angebot."
 canonical: https://www.gespaenerji.com/de/iletisim.html
 lang: de
-dateModified: 2026-12-16
+dateModified: 2026-12-18
 publisher: "GESPA Enerji"
 ---
 
@@ -51,6 +51,10 @@ Handelsregister-Nr.
 Handelskammer
 
 Manavgat Ticaret ve Sanayi Odası · Oda Sicil No 14361
+
+Registrierte E-Mail (KEP)
+
+gespaenerjisanayi@hs01.kep.tr
 
 Tätigkeitscode (NACE)
 

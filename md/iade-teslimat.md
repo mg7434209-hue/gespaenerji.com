@@ -3,7 +3,7 @@ title: "İade, Teslimat ve Kargo Koşulları | GESPA Enerji"
 description: "GESPA Enerji teslimat ve iade koşulları: Türkiye geneli kargo, teslim süresi, hasarlı teslimat, 14 gün cayma hakkı, iade adımları, bedel iadesi ve garanti…"
 canonical: https://www.gespaenerji.com/iade-teslimat.html
 lang: tr
-dateModified: 2026-12-16
+dateModified: 2026-12-18
 publisher: "GESPA Enerji"
 ---
 
@@ -48,6 +48,10 @@ Ticaret Sicil No
 Kayıtlı Oda
 
 Manavgat Ticaret ve Sanayi Odası · Oda Sicil No 14361
+
+KEP Adresi
+
+gespaenerjisanayi@hs01.kep.tr
 
 ## 2. Kargo ve Gönderim
 

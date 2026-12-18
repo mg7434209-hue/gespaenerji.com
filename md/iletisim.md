@@ -3,7 +3,7 @@ title: "İletişim — Ücretsiz Keşif ve Teklif | GESPA Enerji"
 description: "GESPA Enerji ile iletişime geçin: 0543 743 42 09, info@gespaenerji.com, Örnek Mah. 1551 Sok. No:10 Manavgat/Antalya. Ücretsiz keşif ve teklif."
 canonical: https://www.gespaenerji.com/iletisim.html
 lang: tr
-dateModified: 2026-12-16
+dateModified: 2026-12-18
 publisher: "GESPA Enerji"
 ---
 
@@ -51,6 +51,10 @@ Ticaret Sicil No
 Kayıtlı Oda
 
 Manavgat Ticaret ve Sanayi Odası · Oda Sicil No 14361
+
+KEP Adresi
+
+gespaenerjisanayi@hs01.kep.tr
 
 Faaliyet Kodu
 

@@ -48,6 +48,7 @@ window.GESPA.config = {
       tradeRegistryNo: "14369",            // ticaret sicil no
       chamber: "Manavgat Ticaret ve Sanayi Odası",
       chamberRegNo: "14361",               // oda sicil no
+      kep: "gespaenerjisanayi@hs01.kep.tr",   // kayıtlı elektronik posta (KEP) adresi — düz metin basılır, mailto DEĞİL
       nace: "43.21.01",
       capital: "2.000.000 TL"       // sicil kaydı (sitede GÖSTERİLMİYOR — istek üzerine kaldırıldı)
     },

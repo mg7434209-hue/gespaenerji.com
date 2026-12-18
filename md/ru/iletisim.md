@@ -3,7 +3,7 @@ title: "Контакты — бесплатный выезд и КП | GESPA Ene
 description: "Свяжитесь с GESPA Energy: +90 543 743 42 09, info@gespaenerji.com, Манавгат/Анталья. Бесплатный выезд и коммерческое предложение."
 canonical: https://www.gespaenerji.com/ru/iletisim.html
 lang: ru
-dateModified: 2026-12-16
+dateModified: 2026-12-18
 publisher: "GESPA Enerji"
 ---
 
@@ -51,6 +51,10 @@ Manavgat Vergi Dairesi · 3941259669
 Торговая палата
 
 Manavgat Ticaret ve Sanayi Odası · Oda Sicil No 14361
+
+Зарегистрированная эл. почта (KEP)
+
+gespaenerjisanayi@hs01.kep.tr
 
 Код деятельности (NACE)
 

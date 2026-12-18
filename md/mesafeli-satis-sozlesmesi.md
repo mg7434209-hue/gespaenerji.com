@@ -3,7 +3,7 @@ title: "Mesafeli Satış Sözleşmesi | GESPA Enerji"
 description: "GESPA Enerji mesafeli satış sözleşmesi: taraflar, ürün ve bedel, ödeme, teslimat, 14 gün cayma hakkı, garanti ve uyuşmazlık çözümü."
 canonical: https://www.gespaenerji.com/mesafeli-satis-sozlesmesi.html
 lang: tr
-dateModified: 2026-12-16
+dateModified: 2026-12-18
 publisher: "GESPA Enerji"
 ---
 
@@ -50,6 +50,10 @@ Ticaret Sicil No
 Kayıtlı Oda
 
 Manavgat Ticaret ve Sanayi Odası · Oda Sicil No 14361
+
+KEP Adresi
+
+gespaenerjisanayi@hs01.kep.tr
 
 ### 1.2. ALICI
 
