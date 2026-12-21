@@ -834,7 +834,8 @@
           evset: L("Elektrikli Motor Paketleri", "E-Vehicle Solar Sets", "Solar-Sets für E-Fahrzeuge", "Комплекты для электротранспорта"),
           storage: L("Enerji Depolama", "Energy Storage", "Energiespeicher", "Накопители энергии"),
           charge: L("Şarj Kontrol & DC-DC", "Charge Controllers & DC-DC", "Laderegler & DC-DC", "Контроллеры заряда и DC-DC"),
-          lighting: L("Aydınlatma", "Lighting", "Beleuchtung", "Освещение")
+          lighting: L("Aydınlatma", "Lighting", "Beleuchtung", "Освещение"),
+          heat: L("Dizel Isıtıcı", "Diesel Heaters", "Dieselheizungen", "Дизельные обогреватели")
         })[g] || g;
       }
       // Katalog süzgecinde üst kategoriye katılan gruplar. config.packages[].group
@@ -979,7 +980,7 @@
       // seçili gelir. "Tümü" parametreyi siler. Slug yoksa grup anahtarı.
       var CAT_SLUG = { offgrid: "tasinabilir", ongrid: "cati", irrigation: "sulama", accessory: "elektrikli-arac",
         panel: "panel", cable: "kablo", evset: "motor-paketleri", storage: "enerji-depolama",
-        charge: "sarj-kontrol", lighting: "aydinlatma" };
+        charge: "sarj-kontrol", lighting: "aydinlatma", heat: "dizel-isitici" };
       var slugOf = function (g) { return CAT_SLUG[g] || g; };
       var catParam = function () { try { return new URLSearchParams(location.search).get("kategori"); } catch (e) { return null; } };
       (function () {

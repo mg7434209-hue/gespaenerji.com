@@ -461,6 +461,34 @@ Yakıt türü, depo hacmi, tüketim, çalışma süresi ve ağırlık üretici b
 
 [Sayfaya git →](https://www.gespaenerji.com/webesten-12v-dc-jenerator.html)
 
+## Çanta tipi dizel ısıtıcı — akülü ve aküsüz (WEBESTEN)
+
+### Elektrik olmadan çalışır mı?
+
+Evet. Dahili aküsüyle priz ya da araç aküsü olmadan çalışır; üretici değeri en yüksek kademede 6, en düşük kademede 40 saate kadardır ve kullanım şartlarına, dış etkenlere bağlıdır. Araç çakmaklığına ya da prize takılıyken hem çalışır hem aküsünü şarj eder.
+
+### Hangi yakıtla çalışır?
+
+Dizel yakıtla (motorin). Yakıt deposu 3 litredir.
+
+### Yakıt tüketimi ne kadar?
+
+Üretici değeri: düşük kademede 1 litre ile 5–6 saat, yüksek kademede 1 litre ile 2–3 saat. Gerçek tüketim kullanım şartlarına göre değişir.
+
+### Kapalı alanda kullanılır mı?
+
+Yalnız egzozu dış ortama verilerek. Bu cihaz yakıt yakarak ısıtır: egzoz mutlaka dış ortama verilmelidir. Egzozu dışarı verilmeden kapalı alanda asla çalıştırmayın; cihazı ve egzoz borusunu yanıcı maddelerden uzak tutun.
+
+### Garanti var mı?
+
+Evet. Üretici ürün sayfasında 2 yıl garanti beyan eder.
+
+### İlk kullanımda ne yapmalıyım?
+
+İlk kullanımdan önce cihaz mutlaka 8 saat şarjda kalmalıdır (üretici talimatı).
+
+[Sayfaya git →](https://www.gespaenerji.com/webesten-akulu-dizel-isitici.html)
+
 ## PV güneş enerjili su ısıtıcı
 
 ### Güneş olmadığında sıcak su olur mu?

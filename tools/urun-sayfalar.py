@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Paneller, TitanX akü, solar kablo, MC4, Hero LED aydınlatma ve WEBESTEN DC jeneratör ürün sayfaları — TEK KAYNAK.
+"""Paneller, TitanX akü, solar kablo, MC4, Hero LED aydınlatma, WEBESTEN DC jeneratör ve WEBESTEN dizel ısıtıcı ürün sayfaları — TEK KAYNAK.
 
 Kullanım:
   python3 tools/urun-sayfalar.py            DRY-RUN: üretir, denetler, yazmaz
@@ -1512,10 +1512,622 @@ def add_box(html, P):
         return html
     a = html.index('data-ptabpanel="acik">')
     b = html.index("</div>", a)
-    lis = "".join("<li>%s</li>" % H.esc(x) for x in WB_BOX)
-    block = ('<h3>%s</h3><ul class="ticks">%s</ul><p class="ptab-note">%s</p><p class="ptab-note">%s</p>'
-             % (H.esc(WB_BOX_H), lis, H.esc(WB_BOX_SRC), H.esc(WB_BOX_NOTE)))
+    items = P["box"] if isinstance(P["box"], list) else WB_BOX          # liste = ürüne özel kutu içeriği (dizel ısıtıcılar)
+    note = P.get("box_note") if isinstance(P["box"], list) else WB_BOX_NOTE
+    lis = "".join("<li>%s</li>" % H.esc(x) for x in items)
+    block = ('<h3>%s</h3><ul class="ticks">%s</ul><p class="ptab-note">%s</p>%s'
+             % (H.esc(WB_BOX_H), lis, H.esc(WB_BOX_SRC), ('<p class="ptab-note">%s</p>' % H.esc(note)) if note else ""))
     return html[:b] + block + html[b:]
+
+
+# ------------------------------------------------------------ WEBESTEN çanta tipi dizel ısıtıcılar (21 Ara 2026)
+# Kaynak: üreticinin üç ürün sayfası (webesten.com/urun/…, 21 Ara 2026). YALNIZ o sayfalardaki
+# değerler yazılır; "üretici değeri / üretici tablosu / üretici açıklaması" diye işaretlenir.
+# ÇELİŞKİLER (config.js'teki notla aynı): çanta tipinde ısıtma gücü (5.5kW / 2–8kW / 2–5kW) ve
+# akülü modelde ölçü (tablo 29/37/25 cm, görsel 26×25×40 cm) ile renk YAZILMAZ; akülü modelin
+# çalışma voltajı iki hâliyle yazılır. Gold sayfası akülü modelin açıklamasını kullanır, teknik
+# tablosu yoktur: Gold'a özgü yalnız görsel + ölçü (46 × 21 × 32 cm).
+# YAZILMAZ: "Türkiye'nin 1 numaralı…", "üstün", "benzersiz", "sessiz", "minimum ses", "maksimum
+# verim"; üreticinin "kapalı iç mekanlar" kullanım maddesi. GÜVENLİK cümlesi (HT_SAFE) her
+# sayfada KALIR (test): yakıtla çalışır, egzoz dış ortama verilir, yanıcılardan uzak tutulur.
+HT_MODELS = [  # id, dosya, tür
+    ("webesten-dizel-isitici-canta", "webesten-canta-tipi-dizel-isitici.html", "canta"),
+    ("webesten-dizel-isitici-akulu", "webesten-akulu-dizel-isitici.html", "akulu"),
+    ("webesten-dizel-isitici-gold", "webesten-gold-akulu-dizel-isitici.html", "gold"),
+]
+HT_YOK = t("Üretici bilgisinde yok — bize yazın, üreticiden teyit edelim", "Not in the manufacturer's information — write to us and we'll confirm with the manufacturer",
+           "Nicht in den Herstellerangaben — schreiben Sie uns, wir klären es mit dem Hersteller", "Нет в данных производителя — напишите нам, уточним у производителя")
+HT_CELISKI = t("Üretici sayfasındaki değerler birbirini tutmuyor — bize yazın, üreticiden teyit edelim",
+               "The values on the manufacturer's page contradict each other — write to us and we'll confirm with the manufacturer",
+               "Die Angaben auf der Herstellerseite widersprechen sich — schreiben Sie uns, wir klären es mit dem Hersteller",
+               "Значения на странице производителя противоречат друг другу — напишите нам, уточним у производителя")
+KAYNAK["ht-canta"] = t(
+    "Değerler üreticinin (WEBESTEN) ürün sayfasından alınmıştır. Isıtma gücü üretici sayfasında birbirini tutmayan değerlerle verildiği için yazılmamıştır; ağırlık üretici bilgisinde yer almıyor. Bize yazın, üreticiden teyit edelim.",
+    "Values are taken from the manufacturer's (WEBESTEN) product page. Heating power is not given here because the manufacturer's page states contradictory values; weight is not in the manufacturer's information. Write to us and we'll confirm with the manufacturer.",
+    "Die Werte stammen von der Produktseite des Herstellers (WEBESTEN). Die Heizleistung fehlt hier, weil die Herstellerseite widersprüchliche Werte nennt; das Gewicht steht nicht in den Herstellerangaben. Schreiben Sie uns, wir klären es mit dem Hersteller.",
+    "Значения взяты со страницы товара производителя (WEBESTEN). Тепловая мощность не указана, так как на странице производителя приведены противоречивые значения; веса в данных производителя нет. Напишите нам — уточним у производителя.")
+KAYNAK["ht-akulu"] = t(
+    "Değerler üreticinin (WEBESTEN) ürün sayfasından alınmıştır. Ölçü üretici sayfasında birbirini tutmayan değerlerle verildiği için yazılmamıştır; ağırlık üretici bilgisinde yer almıyor. 24 V araçta kullanacaksanız sipariş öncesi bize yazın, üreticiden teyit edelim.",
+    "Values are taken from the manufacturer's (WEBESTEN) product page. Dimensions are not given here because the manufacturer's page states contradictory values; weight is not in the manufacturer's information. If you will use it in a 24 V vehicle, write to us before ordering and we'll confirm with the manufacturer.",
+    "Die Werte stammen von der Produktseite des Herstellers (WEBESTEN). Die Maße fehlen hier, weil die Herstellerseite widersprüchliche Werte nennt; das Gewicht steht nicht in den Herstellerangaben. Für den Einsatz im 24-V-Fahrzeug schreiben Sie uns vor der Bestellung, wir klären es mit dem Hersteller.",
+    "Значения взяты со страницы товара производителя (WEBESTEN). Размеры не указаны, так как на странице производителя приведены противоречивые значения; веса в данных производителя нет. Если будете использовать в автомобиле с сетью 24 В, напишите нам до заказа — уточним у производителя.")
+KAYNAK["ht-gold"] = t(
+    "Değerler üreticinin (WEBESTEN) Gold model sayfasından alınmıştır. O sayfadaki açıklama metni akülü modelle aynıdır ve ayrı teknik tablo yoktur: yakıt deposu, yakıt tüketimi, ısıtma gücü, elektrik tüketimi ve ağırlık belirtilmemiştir. Bize yazın, üreticiden teyit edelim.",
+    "Values are taken from the manufacturer's (WEBESTEN) page for the Gold model. The description on that page is the same as for the battery model and there is no separate technical table: fuel tank, fuel consumption, heating power, power draw and weight are not stated. Write to us and we'll confirm with the manufacturer.",
+    "Die Werte stammen von der Herstellerseite (WEBESTEN) des Gold-Modells. Der Beschreibungstext dort ist derselbe wie beim Akku-Modell, eine eigene technische Tabelle gibt es nicht: Tankinhalt, Verbrauch, Heizleistung, Stromaufnahme und Gewicht sind nicht angegeben. Schreiben Sie uns, wir klären es mit dem Hersteller.",
+    "Значения взяты со страницы производителя (WEBESTEN) для модели Gold. Описание на ней совпадает с описанием модели с АКБ, отдельной технической таблицы нет: объём бака, расход топлива, тепловая мощность, потребление тока и вес не указаны. Напишите нам — уточним у производителя.")
+HT_S1 = t("Bu cihaz yakıt yakarak ısıtır: egzoz mutlaka dış ortama verilmelidir.",
+          "This unit heats by burning fuel: the exhaust must be led outdoors.",
+          "Dieses Gerät heizt durch Verbrennung von Kraftstoff: Das Abgas muss ins Freie geführt werden.",
+          "Устройство греет, сжигая топливо: выхлоп обязательно выводится наружу.")
+HT_S2 = t("Egzozu dışarı verilmeden kapalı alanda asla çalıştırmayın.",
+          "Never run it in an enclosed space unless the exhaust is routed outside.",
+          "Betreiben Sie es niemals in geschlossenen Räumen, ohne das Abgas nach draußen zu führen.",
+          "Никогда не запускайте его в закрытом помещении, если выхлоп не выведен наружу.")
+HT_S3 = t("Cihazı ve egzoz borusunu yanıcı maddelerden uzak tutun.",
+          "Keep the unit and the exhaust pipe away from flammable materials.",
+          "Halten Sie Gerät und Abgasrohr von brennbaren Stoffen fern.",
+          "Держите устройство и выхлопную трубу вдали от горючих материалов.")
+HT_S4 = t("İlk kullanımdan önce cihaz mutlaka 8 saat şarjda kalmalıdır (üretici talimatı).",
+          "Before first use the unit must be left on charge for 8 hours (manufacturer's instruction).",
+          "Vor dem ersten Gebrauch muss das Gerät 8 Stunden geladen werden (Herstelleranweisung).",
+          "Перед первым использованием устройство нужно заряжать 8 часов (указание производителя).")
+HT_S5 = t("Aküde şişme, fiziksel hasar ya da olağan dışı ısınma fark ederseniz cihazı kullanmayın (üretici talimatı).",
+          "If you notice swelling, physical damage or unusual heating of the battery, do not use the unit (manufacturer's instruction).",
+          "Bei Aufblähung, Beschädigung oder ungewöhnlicher Erwärmung des Akkus das Gerät nicht benutzen (Herstelleranweisung).",
+          "Если заметили вздутие, повреждение или необычный нагрев АКБ, не пользуйтесь устройством (указание производителя).")
+HT_SAFE = t("Bu cihaz yakıt yakarak ısıtır: egzoz mutlaka dış ortama verilmelidir. Egzozu dışarı verilmeden kapalı alanda asla çalıştırmayın; cihazı ve egzoz borusunu yanıcı maddelerden uzak tutun.",
+            "This unit heats by burning fuel: the exhaust must be led outdoors. Never run it in an enclosed space unless the exhaust is routed outside; keep the unit and the exhaust pipe away from flammable materials.",
+            "Dieses Gerät heizt durch Verbrennung von Kraftstoff: Das Abgas muss ins Freie geführt werden. Betreiben Sie es niemals in geschlossenen Räumen, ohne das Abgas nach draußen zu führen; halten Sie Gerät und Abgasrohr von brennbaren Stoffen fern.",
+            "Устройство греет, сжигая топливо: выхлоп обязательно выводится наружу. Никогда не запускайте его в закрытом помещении, если выхлоп не выведен наружу; держите устройство и выхлопную трубу вдали от горючих материалов.")
+HT_SAFE_K = t("Güvenlik", "Safety", "Sicherheit", "Безопасность")
+HT_SAFE_H = t("Güvenli kullanım", "Safe use", "Sicherer Betrieb", "Безопасное использование")
+HT_CARE_K = t("Akü bakımı", "Battery care", "Akkupflege", "Уход за АКБ")
+HT_CARE_H = t("Sezon dışında akü bakımı", "Battery care out of season", "Akkupflege außerhalb der Saison", "Уход за АКБ вне сезона")
+HT_CARE_P = t("Üreticinin LiFePO₄ akü muhafaza talimatının kısa özeti:", "A short summary of the manufacturer's storage instructions for the LiFePO₄ battery:",
+              "Kurzfassung der Lageranweisung des Herstellers für den LiFePO₄-Akku:", "Краткое изложение указаний производителя по хранению АКБ LiFePO₄:")
+HT_CARE = [
+    t("Sezon sonunda aküyü yaklaşık %80 dolulukta saklayın; tamamen boşalmış hâlde bekletmeyin.",
+      "At the end of the season store the battery at about 80% charge; do not leave it fully discharged.",
+      "Lagern Sie den Akku am Saisonende mit etwa 80 % Ladung; lassen Sie ihn nicht vollständig entladen stehen.",
+      "В конце сезона храните АКБ заряженным примерно на 80 %; не оставляйте его полностью разряженным."),
+    t("İki–üç ayda bir kontrol edin: ısıtıcıyı fan modunda bir süre çalıştırın, ardından aküyü yeniden yaklaşık %80'e şarj edin.",
+      "Check it every two to three months: run the heater in fan mode for a while, then recharge the battery to about 80%.",
+      "Prüfen Sie ihn alle zwei bis drei Monate: Lassen Sie die Heizung eine Weile im Lüftermodus laufen und laden Sie den Akku danach wieder auf etwa 80 %.",
+      "Проверяйте раз в два–три месяца: дайте обогревателю поработать в режиме вентилятора, затем снова зарядите АКБ примерно до 80 %."),
+    t("Yalnız cihaza uygun LiFePO₄ şarj cihazı kullanın.", "Use only a LiFePO₄ charger that suits the unit.",
+      "Verwenden Sie nur ein zum Gerät passendes LiFePO₄-Ladegerät.", "Используйте только подходящее к устройству зарядное устройство для LiFePO₄."),
+    t("Aküyü aşırı sıcak, doğrudan güneş alan ya da nemli ortamda saklamayın.", "Do not store the battery in very hot, directly sunlit or damp places.",
+      "Lagern Sie den Akku nicht an sehr heißen, direkt besonnten oder feuchten Orten.", "Не храните АКБ в очень жарком, освещённом прямым солнцем или сыром месте."),
+]
+HT_BOX_REST = [t("Dijital kontrol paneli ve uzaktan kumanda", "Digital control panel and remote control", "Digitales Bedienfeld und Fernbedienung", "Цифровая панель управления и пульт ДУ"),
+               t("Sıcak hava yönlendirme borusu", "Hot-air duct", "Warmluftschlauch", "Воздуховод тёплого воздуха"),
+               t("Hava emme filtresi ve egzoz hattı", "Air intake filter and exhaust line", "Ansaugluftfilter und Abgasleitung", "Фильтр забора воздуха и выхлопная линия"),
+               t("220 V güç kablosu ve araç bağlantı kabloları", "220 V power cable and vehicle connection cables", "220-V-Netzkabel und Fahrzeuganschlusskabel", "Кабель питания 220 В и кабели подключения к автомобилю")]
+HT_BOX = {
+    "canta": [t("Çanta tipi ısıtıcı ünitesi", "Case-type heater unit", "Heizgerät im Koffergehäuse", "Обогреватель чемоданного типа")] + HT_BOX_REST,
+    "akulu": [t("Akü entegreli çanta tipi ısıtıcı ünitesi", "Case-type heater unit with built-in battery", "Heizgerät im Koffergehäuse mit eingebautem Akku", "Обогреватель чемоданного типа со встроенным АКБ")] + HT_BOX_REST,
+}
+HT_BOX["gold"] = HT_BOX["akulu"]
+HT_BOX_NOTE = {
+    "akulu": t("Fotoğraflarda görünen diğer parçalar (şarj adaptörü, kelepçeler, kullanım kılavuzu) bu listede ayrıca sayılmaz; sipariş öncesi bize sorun, üreticiden teyit edelim.",
+               "Other parts visible in the photos (charging adapter, clamps, user manual) are not listed separately here; ask us before ordering and we'll confirm with the manufacturer.",
+               "Weitere auf den Fotos sichtbare Teile (Ladeadapter, Schellen, Bedienungsanleitung) sind hier nicht eigens aufgeführt; fragen Sie uns vor der Bestellung, wir klären es mit dem Hersteller.",
+               "Другие детали, видимые на фото (зарядный адаптер, хомуты, руководство), в этом списке отдельно не указаны; спросите нас до заказа — уточним у производителя."),
+    "gold": t("Görsel üreticinin tanıtım görselidir; kutu içeriği için bu liste geçerlidir. Görselde olup listede olmayan parçaları sipariş öncesi bize sorun.",
+              "The image is the manufacturer's promotional image; this list applies to the box contents. Ask us before ordering about parts shown in the image but not on the list.",
+              "Das Bild ist ein Werbebild des Herstellers; für den Lieferumfang gilt diese Liste. Fragen Sie uns vor der Bestellung nach Teilen, die im Bild, aber nicht in der Liste stehen.",
+              "Изображение — рекламное изображение производителя; для комплектации действует этот список. О деталях, которые есть на изображении, но не в списке, спросите нас до заказа."),
+}
+HT_ALT = {
+    "canta": t("WEBESTEN çanta tipi dizel ısıtıcı: antrasit gövde, taşıma sapı, dijital panel ve uzaktan kumanda",
+               "WEBESTEN portable diesel heater: anthracite body, carrying handle, digital panel and remote control",
+               "Tragbare WEBESTEN-Dieselheizung: anthrazitfarbenes Gehäuse, Tragegriff, Digitalanzeige und Fernbedienung",
+               "Переносной дизельный обогреватель WEBESTEN: антрацитовый корпус, ручка, цифровая панель и пульт ДУ"),
+    "akulu": t("WEBESTEN akü entegreli çanta tipi dizel ısıtıcı; yanında sıcak hava borusu, egzoz borusu ve hava emme filtresi",
+               "WEBESTEN portable diesel heater with built-in battery, shown with hot-air duct, exhaust pipe and air intake filter",
+               "Tragbare WEBESTEN-Dieselheizung mit eingebautem Akku, daneben Warmluftschlauch, Abgasrohr und Ansaugluftfilter",
+               "Переносной дизельный обогреватель WEBESTEN со встроенным АКБ; рядом воздуховод, выхлопная труба и фильтр забора воздуха"),
+    "gold": t("WEBESTEN Gold akü entegreli dizel ısıtıcı ve aksesuarları — üreticinin tanıtım görseli",
+              "WEBESTEN Gold diesel heater with built-in battery and its accessories — the manufacturer's promotional image",
+              "WEBESTEN-Gold-Dieselheizung mit eingebautem Akku und Zubehör — Werbebild des Herstellers",
+              "Дизельный обогреватель WEBESTEN Gold со встроенным АКБ и принадлежности — рекламное изображение производителя"),
+}
+GALLERY["webesten-dizel-isitici-akulu"] = [
+    ("assets/img/products/webesten-dizel-isitici-akulu-depo.webp",
+     t("Akülü dizel ısıtıcının yakıt seviye göstergeli yan yüzü; yanında şarj adaptörü, borular ve kelepçeler",
+       "Side of the battery diesel heater with the fuel level gauge; next to it the charging adapter, ducts and clamps",
+       "Seite der Akku-Dieselheizung mit Tankanzeige; daneben Ladeadapter, Schläuche und Schellen",
+       "Боковая сторона дизельного обогревателя с АКБ с указателем уровня топлива; рядом зарядный адаптер, шланги и хомуты")),
+    ("assets/img/products/webesten-dizel-isitici-akulu-on.webp",
+     t("Akülü dizel ısıtıcının ön yüzü: sıcak hava çıkışı, dijital panel, uzaktan kumanda ve açma-kapama düğmesi",
+       "Front of the battery diesel heater: hot-air outlet, digital panel, remote control and on/off switch",
+       "Vorderseite der Akku-Dieselheizung: Warmluftaustritt, Digitalanzeige, Fernbedienung und Ein/Aus-Schalter",
+       "Передняя сторона дизельного обогревателя с АКБ: выход тёплого воздуха, цифровая панель, пульт ДУ и выключатель")),
+    ("assets/img/products/webesten-dizel-isitici-akulu-yan.webp",
+     t("Akülü dizel ısıtıcı: taşıma sapı ve yakıt deposu kapağı", "Battery diesel heater: carrying handle and fuel tank cap",
+       "Akku-Dieselheizung: Tragegriff und Tankdeckel", "Дизельный обогреватель с АКБ: ручка для переноски и крышка топливного бака")),
+]
+HT_FUEL = t("Dizel (motorin)", "Diesel", "Diesel", "Дизельное топливо")
+HT_V3 = t("12 V / 24 V / 220 V", "12 V / 24 V / 220 V", "12 V / 24 V / 220 V", "12 В / 24 В / 220 В")
+HT_CTRL_B = t("Bluetooth · dijital kontrol paneli · uzaktan kumanda", "Bluetooth · digital control panel · remote control",
+              "Bluetooth · digitales Bedienfeld · Fernbedienung", "Bluetooth · цифровая панель управления · пульт ДУ")
+HT_FEAT_B = t("Türkçe sesli uyarı veren menü · haftalık zaman ayarı · yakıt göstergesi · arıza bildirimi · yüksek irtifa yazılımı",
+              "Menu with Turkish voice prompts · weekly timer · fuel gauge · fault reporting · high-altitude software",
+              "Menü mit türkischen Sprachhinweisen · Wochenzeitschaltung · Tankanzeige · Fehlermeldung · Höhenlagen-Software",
+              "Меню с голосовыми подсказками на турецком · недельный таймер · указатель топлива · сообщение о неисправностях · высотная прошивка")
+HT_CHARGE = t("Araç çakmaklığından ya da 220 V prizden; takılıyken hem çalışır hem şarj olur",
+              "From the vehicle's cigarette-lighter socket or a 220 V socket; while plugged in it both runs and charges",
+              "Über den Zigarettenanzünder des Fahrzeugs oder eine 220-V-Steckdose; angeschlossen läuft und lädt es zugleich",
+              "От прикуривателя автомобиля или розетки 220 В; при подключении работает и заряжается одновременно")
+HT_FIRST = t("İlk kullanımdan önce 8 saat şarj edilmelidir (üretici talimatı)", "Must be charged for 8 hours before first use (manufacturer's instruction)",
+             "Vor dem ersten Gebrauch 8 Stunden laden (Herstelleranweisung)", "Перед первым использованием заряжать 8 часов (указание производителя)")
+HT_L = {
+    "tur": t("Ürün türü", "Product type", "Produkttyp", "Тип изделия"),
+    "volt": t("Çalışma voltajı", "Operating voltage", "Betriebsspannung", "Рабочее напряжение"),
+    "aku": t("Dahili akü", "Built-in battery", "Eingebauter Akku", "Встроенный АКБ"),
+    "amp": t("Elektrik tüketimi (üretici tablosu)", "Power draw (manufacturer's table)", "Stromaufnahme (Herstellertabelle)", "Потребление тока (таблица производителя)"),
+    "yakit": t("Yakıt", "Fuel", "Kraftstoff", "Топливо"),
+    "depo": t("Yakıt deposu", "Fuel tank", "Kraftstofftank", "Топливный бак"),
+    "tuk": t("Yakıt tüketimi (üretici değeri)", "Fuel consumption (manufacturer's value)", "Kraftstoffverbrauch (Herstellerangabe)", "Расход топлива (данные производителя)"),
+    "kontrol": t("Kontrol", "Control", "Bedienung", "Управление"),
+    "diger": t("Diğer özellikler (üretici açıklaması)", "Other features (manufacturer's description)", "Weitere Merkmale (Herstellerbeschreibung)", "Другие функции (описание производителя)"),
+    "sure": t("Aküyle çalışma süresi (üretici değeri)", "Running time on battery (manufacturer's value)", "Laufzeit im Akkubetrieb (Herstellerangabe)", "Время работы от АКБ (данные производителя)"),
+    "sarj": t("Akü şarjı", "Battery charging", "Akkuladung", "Заряд АКБ"),
+    "ilk": t("İlk kullanım", "First use", "Erster Gebrauch", "Первое использование"),
+    "isi": t("Isıtma gücü", "Heating power", "Heizleistung", "Тепловая мощность"),
+}
+HT_NAME = {
+    "canta": t("Çanta Tipi", "Portable (no battery)", "Tragbar (ohne Akku)", "Переносной (без АКБ)"),
+    "akulu": t("Akü Entegreli", "With built-in battery", "Mit eingebautem Akku", "Со встроенным АКБ"),
+    "gold": t("Gold Akü Entegreli", "Gold with built-in battery", "Gold mit eingebautem Akku", "Gold со встроенным АКБ"),
+}
+HT_XS = {
+    "station": t("Prizin olmadığı yerde 220 V sağlayan 1200 W güç istasyonu; ısıtıcıyla uyumu sipariş öncesi teyit edilir.",
+                 "A 1200 W power station that provides 220 V where there is no socket; compatibility with the heater is confirmed before ordering.",
+                 "1200-W-Powerstation, die 220 V liefert, wo keine Steckdose ist; die Kompatibilität mit der Heizung wird vor der Bestellung geklärt.",
+                 "Электростанция 1200 Вт, дающая 220 В там, где нет розетки; совместимость с обогревателем уточняется до заказа."),
+    "gen12": t("Karavan ve teknede 12 V akü bankasını şarj eden DC jeneratör.", "A DC generator that charges the 12 V battery bank in caravans and boats.",
+               "DC-Stromerzeuger, der die 12-V-Batteriebank in Wohnmobil und Boot lädt.", "DC-генератор для заряда АКБ 12 В в автодоме и на лодке."),
+    "gen24": t("24 V akü bankası olan karavan ve tekneler için DC jeneratör.", "A DC generator for caravans and boats with a 24 V battery bank.",
+               "DC-Stromerzeuger für Wohnmobile und Boote mit 24-V-Batteriebank.", "DC-генератор для автодомов и лодок с АКБ 24 В."),
+}
+
+
+def webesten_heater(pk, pid):
+    """WEBESTEN çanta tipi dizel ısıtıcı: harici beslemeli (canta), dahili akülü (akulu), Gold akülü (gold)."""
+    _, file, kind = next(m for m in HT_MODELS if m[0] == pid)
+    p = pk[pid]
+    bat = kind != "canta"
+    garanti = t("2 yıl (üretici beyanı)", "2 years (manufacturer's statement)", "2 Jahre (Herstellerangabe)", "2 года (заявление производителя)")
+    box_join = {
+        "canta": t("Çanta tipi ısıtıcı ünitesi, dijital kontrol paneli ve uzaktan kumanda, sıcak hava yönlendirme borusu, hava emme filtresi ve egzoz hattı, 220 V güç kablosu ve araç bağlantı kabloları",
+                   "Case-type heater unit, digital control panel and remote control, hot-air duct, air intake filter and exhaust line, 220 V power cable and vehicle connection cables",
+                   "Heizgerät im Koffergehäuse, digitales Bedienfeld und Fernbedienung, Warmluftschlauch, Ansaugluftfilter und Abgasleitung, 220-V-Netzkabel und Fahrzeuganschlusskabel",
+                   "Обогреватель чемоданного типа, цифровая панель управления и пульт ДУ, воздуховод тёплого воздуха, фильтр забора воздуха и выхлопная линия, кабель питания 220 В и кабели подключения к автомобилю"),
+        "akulu": t("Akü entegreli çanta tipi ısıtıcı ünitesi, dijital kontrol paneli ve uzaktan kumanda, sıcak hava yönlendirme borusu, hava emme filtresi ve egzoz hattı, 220 V güç kablosu ve araç bağlantı kabloları",
+                   "Case-type heater unit with built-in battery, digital control panel and remote control, hot-air duct, air intake filter and exhaust line, 220 V power cable and vehicle connection cables",
+                   "Heizgerät im Koffergehäuse mit eingebautem Akku, digitales Bedienfeld und Fernbedienung, Warmluftschlauch, Ansaugluftfilter und Abgasleitung, 220-V-Netzkabel und Fahrzeuganschlusskabel",
+                   "Обогреватель чемоданного типа со встроенным АКБ, цифровая панель управления и пульт ДУ, воздуховод тёплого воздуха, фильтр забора воздуха и выхлопная линия, кабель питания 220 В и кабели подключения к автомобилю"),
+    }
+    box_join["gold"] = box_join["akulu"]
+    if kind == "canta":
+        sp = [
+            (ROW["marka"], k("WEBESTEN")),
+            (HT_L["tur"], t("Çanta tipi taşınabilir dizel hava ısıtıcısı", "Portable case-type diesel air heater", "Tragbare Diesel-Luftheizung im Koffergehäuse", "Переносной дизельный воздушный обогреватель чемоданного типа")),
+            (HT_L["volt"], HT_V3),
+            (HT_L["aku"], t("Yok — 12 V / 24 V araç aküsü ya da 220 V priz gerekir", "None — a 12 V / 24 V vehicle battery or a 220 V socket is required",
+                            "Keiner — 12-V-/24-V-Fahrzeugbatterie oder 220-V-Steckdose erforderlich", "Нет — нужен АКБ автомобиля 12 В / 24 В или розетка 220 В")),
+            (HT_L["amp"], t("2,5 A / 30 W (12 V kullanımda)", "2.5 A / 30 W (at 12 V)", "2,5 A / 30 W (bei 12 V)", "2,5 А / 30 Вт (при 12 В)")),
+            (HT_L["yakit"], HT_FUEL),
+            (HT_L["depo"], t("5 litre", "5 litres", "5 Liter", "5 литров")),
+            (HT_L["tuk"], t("Düşük kademe: 1 litre ile 5–6 saat · yüksek kademe: saatte 0,3–0,5 litre", "Low setting: 5–6 hours per litre · high setting: 0.3–0.5 litres per hour",
+                            "Niedrige Stufe: 5–6 Stunden pro Liter · hohe Stufe: 0,3–0,5 Liter pro Stunde", "Низкая ступень: 5–6 часов на 1 литре · высокая ступень: 0,3–0,5 литра в час")),
+            (HT_L["kontrol"], t("Bluetooth + dijital panel + uzaktan kumanda", "Bluetooth + digital panel + remote control", "Bluetooth + Digitalanzeige + Fernbedienung", "Bluetooth + цифровая панель + пульт ДУ")),
+            (HT_L["diger"], t("Otomatik start-stop · yüksek irtifa yazılımı · ekranda arıza bildirimi", "Automatic start-stop · high-altitude software · fault reporting on the display",
+                              "Automatisches Start-Stopp · Höhenlagen-Software · Fehlermeldung im Display", "Автоматический старт-стоп · высотная прошивка · сообщение о неисправностях на экране")),
+            (t("Ölçü (üretici tablosu)", "Dimensions (manufacturer's table)", "Maße (Herstellertabelle)", "Размеры (таблица производителя)"),
+             t("Uzunluk 29 cm · genişlik 37 cm · en 25 cm", "Length 29 cm · width 37 cm · breadth 25 cm", "Länge 29 cm · Breite 37 cm · Tiefe 25 cm", "Длина 29 см · ширина 37 см · глубина 25 см")),
+            (t("Renk", "Colour", "Farbe", "Цвет"), t("Antrasit gri", "Anthracite grey", "Anthrazitgrau", "Антрацитово-серый")),
+            (HT_L["isi"], HT_CELISKI),
+            (ROW["agirlik"], HT_YOK),
+            (ROW["garanti"], garanti),
+            (WB_BOX_H, box_join[kind]),
+        ]
+    elif kind == "akulu":
+        sp = [
+            (ROW["marka"], k("WEBESTEN")),
+            (HT_L["tur"], t("Akü entegreli çanta tipi taşınabilir dizel hava ısıtıcısı", "Portable case-type diesel air heater with built-in battery",
+                            "Tragbare Diesel-Luftheizung im Koffergehäuse mit eingebautem Akku", "Переносной дизельный воздушный обогреватель чемоданного типа со встроенным АКБ")),
+            (HT_L["volt"], t("Ürün adı ve açıklaması: 12 V / 24 V / 220 V · üretici tablosu: “12V / 220V (Tek Cihazda 3 Özellik)”",
+                             "Product name and description: 12 V / 24 V / 220 V · manufacturer's table: “12V / 220V (Tek Cihazda 3 Özellik)”",
+                             "Produktname und Beschreibung: 12 V / 24 V / 220 V · Herstellertabelle: „12V / 220V (Tek Cihazda 3 Özellik)“",
+                             "Название и описание: 12 В / 24 В / 220 В · таблица производителя: «12V / 220V (Tek Cihazda 3 Özellik)»")),
+            (HT_L["aku"], t("Var — 12 V 30 Ah LiFePO₄ (üreticinin akü bakım talimatı)", "Yes — 12 V 30 Ah LiFePO₄ (manufacturer's battery care instructions)",
+                            "Ja — 12 V 30 Ah LiFePO₄ (Akkupflegeanweisung des Herstellers)", "Есть — LiFePO₄ 12 В 30 А·ч (инструкция производителя по уходу за АКБ)")),
+            (HT_L["sure"], t("En düşük kademede 40 saat · en yüksek kademede 6 saat; kullanım şartlarına ve dış etkenlere bağlıdır",
+                             "40 hours on the lowest setting · 6 hours on the highest; depends on conditions of use and external factors",
+                             "40 Stunden auf niedrigster · 6 Stunden auf höchster Stufe; abhängig von Einsatzbedingungen und äußeren Einflüssen",
+                             "40 часов на минимальной ступени · 6 часов на максимальной; зависит от условий эксплуатации и внешних факторов")),
+            (HT_L["sarj"], HT_CHARGE),
+            (HT_L["ilk"], HT_FIRST),
+            (t("Güç seçenekleri (üretici tablosu)", "Power options (manufacturer's table)", "Leistungsstufen (Herstellertabelle)", "Варианты мощности (таблица производителя)"),
+             t("2 kW / 5 kW", "2 kW / 5 kW", "2 kW / 5 kW", "2 кВт / 5 кВт")),
+            (HT_L["amp"], t("2,5 A / 30 W (12 V çalışmada)", "2.5 A / 30 W (running at 12 V)", "2,5 A / 30 W (im 12-V-Betrieb)", "2,5 А / 30 Вт (при работе от 12 В)")),
+            (HT_L["yakit"], HT_FUEL),
+            (HT_L["depo"], t("3 litre", "3 litres", "3 Liter", "3 литра")),
+            (HT_L["tuk"], t("Düşük kademe: 1 litre ile 5–6 saat · yüksek kademe: 1 litre ile 2–3 saat", "Low setting: 5–6 hours per litre · high setting: 2–3 hours per litre",
+                            "Niedrige Stufe: 5–6 Stunden pro Liter · hohe Stufe: 2–3 Stunden pro Liter", "Низкая ступень: 5–6 часов на 1 литре · высокая ступень: 2–3 часа на 1 литре")),
+            (HT_L["kontrol"], HT_CTRL_B),
+            (HT_L["diger"], HT_FEAT_B),
+            (ROW["olcu"], HT_CELISKI),
+            (ROW["agirlik"], HT_YOK),
+            (ROW["garanti"], garanti),
+            (WB_BOX_H, box_join[kind]),
+        ]
+    else:
+        sp = [
+            (ROW["marka"], k("WEBESTEN")),
+            (HT_L["tur"], t("Akü entegreli çanta tipi taşınabilir dizel hava ısıtıcısı — Gold model", "Portable case-type diesel air heater with built-in battery — Gold model",
+                            "Tragbare Diesel-Luftheizung im Koffergehäuse mit eingebautem Akku — Gold-Modell", "Переносной дизельный воздушный обогреватель чемоданного типа со встроенным АКБ — модель Gold")),
+            (t("Çalışma voltajı (ürün adı ve açıklaması)", "Operating voltage (product name and description)", "Betriebsspannung (Produktname und Beschreibung)", "Рабочее напряжение (название и описание)"), HT_V3),
+            (HT_L["aku"], t("Var — üreticinin akü bakım talimatı akülü ısıtıcılarında 12 V 30 Ah LiFePO₄ akü kullanıldığını belirtir",
+                            "Yes — the manufacturer's battery care instructions state that its battery heaters use a 12 V 30 Ah LiFePO₄ battery",
+                            "Ja — laut Akkupflegeanweisung des Herstellers nutzen seine Akku-Heizungen einen 12-V-30-Ah-LiFePO₄-Akku",
+                            "Есть — в инструкции производителя по уходу за АКБ указано, что в его обогревателях с АКБ используется LiFePO₄ 12 В 30 А·ч")),
+            (t("Aküyle çalışma süresi (üretici açıklaması)", "Running time on battery (manufacturer's description)", "Laufzeit im Akkubetrieb (Herstellerbeschreibung)", "Время работы от АКБ (описание производителя)"),
+             t("En yüksek kademede 6, en düşük kademede 40 saate kadar; kullanım şartlarına bağlıdır. Bu açıklama akülü modelle ortaktır",
+               "Up to 6 hours on the highest and 40 hours on the lowest setting; depends on conditions of use. This description is shared with the battery model",
+               "Bis zu 6 Stunden auf höchster und 40 Stunden auf niedrigster Stufe; abhängig von den Einsatzbedingungen. Diese Beschreibung gilt gemeinsam mit dem Akku-Modell",
+               "До 6 часов на максимальной и до 40 часов на минимальной ступени; зависит от условий эксплуатации. Это описание общее с моделью с АКБ")),
+            (HT_L["sarj"], HT_CHARGE),
+            (HT_L["ilk"], HT_FIRST),
+            (HT_L["kontrol"], HT_CTRL_B),
+            (HT_L["diger"], HT_FEAT_B),
+            (t("Ölçü (üretici)", "Dimensions (manufacturer)", "Maße (Hersteller)", "Размеры (производитель)"),
+             t("Uzunluk 46 cm · genişlik 21 cm · yükseklik 32 cm", "Length 46 cm · width 21 cm · height 32 cm", "Länge 46 cm · Breite 21 cm · Höhe 32 cm", "Длина 46 см · ширина 21 см · высота 32 см")),
+            (HT_L["yakit"], HT_FUEL),
+            (t("Yakıt deposu, tüketim, ısıtma gücü, elektrik tüketimi, ağırlık", "Fuel tank, consumption, heating power, power draw, weight",
+               "Tankinhalt, Verbrauch, Heizleistung, Stromaufnahme, Gewicht", "Бак, расход, тепловая мощность, потребление тока, вес"),
+             t("Üreticinin Gold sayfasında belirtilmemiş — bize yazın, üreticiden teyit edelim", "Not stated on the manufacturer's Gold page — write to us and we'll confirm with the manufacturer",
+               "Auf der Gold-Seite des Herstellers nicht angegeben — schreiben Sie uns, wir klären es mit dem Hersteller", "На странице Gold производителя не указано — напишите нам, уточним у производителя")),
+            (ROW["garanti"], garanti),
+            (WB_BOX_H, box_join[kind]),
+        ]
+
+    # --- sorular (yalnız üretici sayfasından) ---
+    q_el = t("Elektrik olmadan çalışır mı?", "Does it work without electricity?", "Funktioniert sie ohne Stromanschluss?", "Работает ли без электричества?")
+    q_yakit = t("Hangi yakıtla çalışır?", "Which fuel does it use?", "Mit welchem Kraftstoff läuft sie?", "На каком топливе работает?")
+    q_tuk = t("Yakıt tüketimi ne kadar?", "How much fuel does it use?", "Wie hoch ist der Kraftstoffverbrauch?", "Какой расход топлива?")
+    q_kapali = (t("Kapalı alanda kullanılır mı?", "Can it be used indoors?", "Darf sie in Innenräumen benutzt werden?", "Можно ли использовать в помещении?"),
+                t("Yalnız egzozu dış ortama verilerek. Bu cihaz yakıt yakarak ısıtır: egzoz mutlaka dış ortama verilmelidir. Egzozu dışarı verilmeden kapalı alanda asla çalıştırmayın; cihazı ve egzoz borusunu yanıcı maddelerden uzak tutun.",
+                  "Only with the exhaust led outdoors. This unit heats by burning fuel: the exhaust must be led outdoors. Never run it in an enclosed space unless the exhaust is routed outside; keep the unit and the exhaust pipe away from flammable materials.",
+                  "Nur, wenn das Abgas ins Freie geführt wird. Dieses Gerät heizt durch Verbrennung von Kraftstoff: Das Abgas muss ins Freie geführt werden. Betreiben Sie es niemals in geschlossenen Räumen, ohne das Abgas nach draußen zu führen; halten Sie Gerät und Abgasrohr von brennbaren Stoffen fern.",
+                  "Только если выхлоп выведен наружу. Устройство греет, сжигая топливо: выхлоп обязательно выводится наружу. Никогда не запускайте его в закрытом помещении, если выхлоп не выведен наружу; держите устройство и выхлопную трубу вдали от горючих материалов."))
+    q_garanti = (t("Garanti var mı?", "Is there a warranty?", "Gibt es eine Garantie?", "Есть ли гарантия?"),
+                 t("Evet. Üretici ürün sayfasında 2 yıl garanti beyan eder.", "Yes. The manufacturer states a 2-year warranty on the product page.",
+                   "Ja. Der Hersteller gibt auf der Produktseite 2 Jahre Garantie an.", "Да. Производитель на странице товара заявляет гарантию 2 года."))
+    q_ilk = (t("İlk kullanımda ne yapmalıyım?", "What should I do before first use?", "Was ist vor dem ersten Gebrauch zu tun?", "Что нужно сделать перед первым использованием?"), HT_S4)
+    if kind == "canta":
+        faq = [
+            (q_el, t("Hayır. Bu modelin dahili aküsü yoktur; çalışması için 12 V / 24 V araç aküsü ya da 220 V priz gerekir. Prizin olmadığı yerde kullanacaksanız akü entegreli modellere bakın.",
+                     "No. This model has no built-in battery; it needs a 12 V / 24 V vehicle battery or a 220 V socket. If you will use it where there is no socket, look at the models with a built-in battery.",
+                     "Nein. Dieses Modell hat keinen eingebauten Akku; es braucht eine 12-V-/24-V-Fahrzeugbatterie oder eine 220-V-Steckdose. Für Orte ohne Steckdose sehen Sie sich die Modelle mit eingebautem Akku an.",
+                     "Нет. У этой модели нет встроенного АКБ; нужен АКБ автомобиля 12 В / 24 В или розетка 220 В. Если розетки не будет, посмотрите модели со встроенным АКБ.")),
+            (q_yakit, t("Dizel yakıtla (motorin). Yakıt deposu 5 litredir.", "Diesel fuel. The fuel tank holds 5 litres.", "Mit Diesel. Der Tank fasst 5 Liter.", "На дизельном топливе. Объём бака 5 литров.")),
+            (q_tuk, t("Üretici değeri: düşük kademede 1 litre ile 5–6 saat, yüksek kademede saatte 0,3–0,5 litre. Gerçek tüketim kullanım şartlarına göre değişir.",
+                      "Manufacturer's value: 5–6 hours per litre on the low setting, 0.3–0.5 litres per hour on the high setting. Actual consumption varies with conditions of use.",
+                      "Herstellerangabe: 5–6 Stunden pro Liter auf niedriger Stufe, 0,3–0,5 Liter pro Stunde auf hoher Stufe. Der tatsächliche Verbrauch hängt von den Einsatzbedingungen ab.",
+                      "По данным производителя: 5–6 часов на 1 литре на низкой ступени, 0,3–0,5 литра в час на высокой. Фактический расход зависит от условий эксплуатации.")),
+            q_kapali, q_garanti,
+            (t("Nasıl kontrol edilir?", "How is it controlled?", "Wie wird sie bedient?", "Как им управлять?"),
+             t("Üzerindeki dijital panelden, uzaktan kumandadan ya da Bluetooth ile telefondaki uygulamadan: açma-kapama, sıcaklık ayarı ve durum takibi.",
+               "From the digital panel on the unit, the remote control, or the phone app via Bluetooth: on/off, temperature setting and status monitoring.",
+               "Über die Digitalanzeige am Gerät, die Fernbedienung oder per Bluetooth über die Smartphone-App: Ein/Aus, Temperatureinstellung und Statusanzeige.",
+               "С цифровой панели на корпусе, с пульта ДУ или из приложения на телефоне по Bluetooth: включение и выключение, настройка температуры и контроль состояния.")),
+        ]
+    elif kind == "akulu":
+        faq = [
+            (q_el, t("Evet. Dahili aküsüyle priz ya da araç aküsü olmadan çalışır; üretici değeri en yüksek kademede 6, en düşük kademede 40 saate kadardır ve kullanım şartlarına, dış etkenlere bağlıdır. Araç çakmaklığına ya da prize takılıyken hem çalışır hem aküsünü şarj eder.",
+                     "Yes. With its built-in battery it runs without a socket or vehicle battery; the manufacturer's value is up to 6 hours on the highest and 40 hours on the lowest setting, depending on conditions of use and external factors. Plugged into the vehicle's cigarette-lighter socket or a mains socket it both runs and charges its battery.",
+                     "Ja. Mit dem eingebauten Akku läuft sie ohne Steckdose oder Fahrzeugbatterie; laut Hersteller bis zu 6 Stunden auf höchster und 40 Stunden auf niedrigster Stufe, abhängig von Einsatzbedingungen und äußeren Einflüssen. Am Zigarettenanzünder oder an der Steckdose läuft sie und lädt zugleich ihren Akku.",
+                     "Да. От встроенного АКБ работает без розетки и АКБ автомобиля; по данным производителя — до 6 часов на максимальной и до 40 часов на минимальной ступени, в зависимости от условий эксплуатации и внешних факторов. При подключении к прикуривателю или розетке одновременно работает и заряжает свой АКБ.")),
+            (q_yakit, t("Dizel yakıtla (motorin). Yakıt deposu 3 litredir.", "Diesel fuel. The fuel tank holds 3 litres.", "Mit Diesel. Der Tank fasst 3 Liter.", "На дизельном топливе. Объём бака 3 литра.")),
+            (q_tuk, t("Üretici değeri: düşük kademede 1 litre ile 5–6 saat, yüksek kademede 1 litre ile 2–3 saat. Gerçek tüketim kullanım şartlarına göre değişir.",
+                      "Manufacturer's value: 5–6 hours per litre on the low setting, 2–3 hours per litre on the high setting. Actual consumption varies with conditions of use.",
+                      "Herstellerangabe: 5–6 Stunden pro Liter auf niedriger Stufe, 2–3 Stunden pro Liter auf hoher Stufe. Der tatsächliche Verbrauch hängt von den Einsatzbedingungen ab.",
+                      "По данным производителя: 5–6 часов на 1 литре на низкой ступени, 2–3 часа на 1 литре на высокой. Фактический расход зависит от условий эксплуатации.")),
+            q_kapali, q_garanti, q_ilk,
+        ]
+    else:
+        faq = [
+            (q_el, t("Evet, dahili aküsüyle priz ya da araç aküsü olmadan çalışır. Üreticinin Gold sayfasındaki açıklama en yüksek kademede 6, en düşük kademede 40 saate kadar süre verir; bu açıklama akülü modelle ortaktır, Gold için süreyi sipariş öncesi bize sorun.",
+                     "Yes, with its built-in battery it runs without a socket or vehicle battery. The description on the manufacturer's Gold page gives up to 6 hours on the highest and 40 hours on the lowest setting; that description is shared with the battery model, so ask us about the Gold's running time before ordering.",
+                     "Ja, mit dem eingebauten Akku läuft sie ohne Steckdose oder Fahrzeugbatterie. Die Beschreibung auf der Gold-Seite des Herstellers nennt bis zu 6 Stunden auf höchster und 40 Stunden auf niedrigster Stufe; diese Beschreibung gilt gemeinsam mit dem Akku-Modell — fragen Sie uns vor der Bestellung nach der Laufzeit des Gold-Modells.",
+                     "Да, от встроенного АКБ работает без розетки и АКБ автомобиля. В описании на странице Gold производителя указано до 6 часов на максимальной и до 40 часов на минимальной ступени; это описание общее с моделью с АКБ — время работы Gold уточните у нас до заказа.")),
+            (q_yakit, t("Dizel yakıtla (motorin). Depo hacmi üreticinin Gold sayfasında belirtilmemiştir; bize yazın, üreticiden teyit edelim.",
+                        "Diesel fuel. The tank capacity is not stated on the manufacturer's Gold page; write to us and we'll confirm with the manufacturer.",
+                        "Mit Diesel. Der Tankinhalt ist auf der Gold-Seite des Herstellers nicht angegeben; schreiben Sie uns, wir klären es mit dem Hersteller.",
+                        "На дизельном топливе. Объём бака на странице Gold производителя не указан; напишите нам — уточним у производителя.")),
+            (q_tuk, t("Üretici Gold model için yakıt tüketimi değeri yayınlamamıştır. Bize yazın, üreticiden teyit edelim.",
+                      "The manufacturer has not published a fuel consumption figure for the Gold model. Write to us and we'll confirm with the manufacturer.",
+                      "Der Hersteller hat für das Gold-Modell keinen Verbrauchswert veröffentlicht. Schreiben Sie uns, wir klären es mit dem Hersteller.",
+                      "Производитель не опубликовал расход топлива для модели Gold. Напишите нам — уточним у производителя.")),
+            q_kapali, q_garanti,
+            (t("Akülü modelden farkı ne?", "How does it differ from the battery model?", "Worin unterscheidet sie sich vom Akku-Modell?", "Чем отличается от модели с АКБ?"),
+             t("Üretici sayfasında Gold modele özgü olarak görseller (altın rengi gövde) ve ölçü (46 × 21 × 32 cm) yer alır; açıklama metni akülü modelle aynıdır ve ayrı teknik tablo yoktur. Diğer farklar için bize yazın, üreticiden teyit edelim.",
+               "Specific to the Gold model, the manufacturer's page gives the images (gold-coloured body) and the dimensions (46 × 21 × 32 cm); the description is the same as for the battery model and there is no separate technical table. For other differences, write to us and we'll confirm with the manufacturer.",
+               "Spezifisch für das Gold-Modell nennt die Herstellerseite die Bilder (goldfarbenes Gehäuse) und die Maße (46 × 21 × 32 cm); der Beschreibungstext ist derselbe wie beim Akku-Modell, eine eigene technische Tabelle gibt es nicht. Zu weiteren Unterschieden schreiben Sie uns, wir klären es mit dem Hersteller.",
+               "Для модели Gold на странице производителя приведены только изображения (корпус золотистого цвета) и размеры (46 × 21 × 32 см); описание совпадает с моделью с АКБ, отдельной технической таблицы нет. О других отличиях напишите нам — уточним у производителя.")),
+        ]
+
+    # --- karşılaştırma tablosu (her sayfada aynı; bulunulan satır is-cur) ---
+    c_feed_b = t("Dahili akü; araç ya da 220 V prizden de çalışır ve şarj olur", "Built-in battery; also runs and charges from a vehicle or a 220 V socket",
+                 "Eingebauter Akku; läuft und lädt auch am Fahrzeug oder an 220 V", "Встроенный АКБ; также работает и заряжается от автомобиля или розетки 220 В")
+    cells = {
+        "canta": [HT_NAME["canta"],
+                  t("12/24 V araç aküsü ya da 220 V priz gerekir", "Needs a 12/24 V vehicle battery or a 220 V socket", "Braucht 12/24-V-Fahrzeugbatterie oder 220-V-Steckdose", "Нужен АКБ авто 12/24 В или розетка 220 В"),
+                  t("Yok", "None", "Keiner", "Нет"),
+                  t("5 litre", "5 litres", "5 Liter", "5 литров"),
+                  t("29 × 37 × 25 cm", "29 × 37 × 25 cm", "29 × 37 × 25 cm", "29 × 37 × 25 см")],
+        "akulu": [HT_NAME["akulu"], c_feed_b,
+                  t("Var — aküyle 6–40 saat (üretici değeri)", "Yes — 6–40 hours on battery (manufacturer's value)", "Ja — 6–40 Stunden im Akkubetrieb (Herstellerangabe)", "Есть — 6–40 часов от АКБ (данные производителя)"),
+                  t("3 litre", "3 litres", "3 Liter", "3 литра"),
+                  t("Üretici verisi çelişkili", "Manufacturer's data contradictory", "Herstellerangaben widersprüchlich", "Данные производителя противоречивы")],
+        "gold": [HT_NAME["gold"], c_feed_b,
+                 t("Var", "Yes", "Ja", "Есть"),
+                 t("Üretici belirtmemiş", "Not stated by the manufacturer", "Vom Hersteller nicht angegeben", "Производитель не указал"),
+                 t("46 × 21 × 32 cm", "46 × 21 × 32 cm", "46 × 21 × 32 cm", "46 × 21 × 32 см")],
+    }
+    rows = [(mid, mfile, cells[mk]) for mid, mfile, mk in HT_MODELS]
+
+    lead = {
+        "canta": t("Dizel yakıtla çalışan taşınabilir çanta tipi hava ısıtıcısı. Çalışması için dışarıdan elektrik ister: 12 V / 24 V araç aküsü ya da 220 V priz; dahili aküsü yoktur. Egzoz mutlaka dış ortama verilmelidir.",
+                   "A portable case-type air heater that runs on diesel. It needs external electricity to work: a 12 V / 24 V vehicle battery or a 220 V socket; it has no built-in battery. The exhaust must be led outdoors.",
+                   "Tragbare Luftheizung im Koffergehäuse, die mit Diesel läuft. Sie braucht Strom von außen: 12-V-/24-V-Fahrzeugbatterie oder 220-V-Steckdose; einen eingebauten Akku hat sie nicht. Das Abgas muss ins Freie geführt werden.",
+                   "Переносной воздушный обогреватель чемоданного типа на дизельном топливе. Для работы нужно внешнее питание: АКБ автомобиля 12 В / 24 В или розетка 220 В; встроенного АКБ нет. Выхлоп обязательно выводится наружу."),
+        "akulu": t("Dizel yakıtla çalışan, dahili aküsü olan taşınabilir çanta tipi hava ısıtıcısı: priz ya da araç aküsü olmadan çalışır (üretici değeri: en yüksek kademede 6, en düşük kademede 40 saate kadar). Araçtan ya da 220 V prizden de çalışır ve aküsünü şarj eder. Egzoz mutlaka dış ortama verilmelidir.",
+                   "A portable case-type air heater that runs on diesel and has a built-in battery: it works without a socket or vehicle battery (manufacturer's value: up to 6 hours on the highest and 40 hours on the lowest setting). It also runs from a vehicle or a 220 V socket and charges its battery. The exhaust must be led outdoors.",
+                   "Tragbare Luftheizung im Koffergehäuse, die mit Diesel läuft und einen eingebauten Akku hat: Sie arbeitet ohne Steckdose oder Fahrzeugbatterie (Herstellerangabe: bis zu 6 Stunden auf höchster, 40 Stunden auf niedrigster Stufe). Sie läuft auch am Fahrzeug oder an 220 V und lädt dabei ihren Akku. Das Abgas muss ins Freie geführt werden.",
+                   "Переносной воздушный обогреватель чемоданного типа на дизельном топливе со встроенным АКБ: работает без розетки и АКБ автомобиля (по данным производителя — до 6 часов на максимальной и до 40 часов на минимальной ступени). Также работает от автомобиля или розетки 220 В и заряжает свой АКБ. Выхлоп обязательно выводится наружу."),
+        "gold": t("Akü entegreli çanta tipi dizel hava ısıtıcısının Gold gövdeli modeli: dahili aküsüyle priz ya da araç aküsü olmadan çalışır. Üretici ölçüsü 46 × 21 × 32 cm. Üretici bu model için ayrı teknik tablo yayınlamamıştır; depo hacmi ve tüketim için bize yazın. Egzoz mutlaka dış ortama verilmelidir.",
+                  "The Gold-bodied model of the case-type diesel air heater with built-in battery: it works without a socket or vehicle battery. Manufacturer's dimensions 46 × 21 × 32 cm. The manufacturer has not published a separate technical table for this model; write to us for tank capacity and consumption. The exhaust must be led outdoors.",
+                  "Das Gold-Modell der Diesel-Luftheizung im Koffergehäuse mit eingebautem Akku: Es arbeitet ohne Steckdose oder Fahrzeugbatterie. Herstellermaße 46 × 21 × 32 cm. Eine eigene technische Tabelle hat der Hersteller für dieses Modell nicht veröffentlicht; zu Tankinhalt und Verbrauch schreiben Sie uns. Das Abgas muss ins Freie geführt werden.",
+                  "Модель Gold переносного дизельного воздушного обогревателя со встроенным АКБ: работает без розетки и АКБ автомобиля. Размеры по данным производителя 46 × 21 × 32 см. Отдельной технической таблицы для этой модели производитель не опубликовал; об объёме бака и расходе напишите нам. Выхлоп обязательно выводится наружу."),
+    }[kind]
+    about2 = {
+        "canta": t("Araç aküsüne (12 V / 24 V) ya da 220 V ev prizine bağlanır; sabit montaj gerektirmeyen taşınabilir çanta gövdelidir. Dijital panelden, uzaktan kumandadan ya da Bluetooth ile telefondaki uygulamadan açılıp kapatılır, sıcaklığı ayarlanır. Hedeflenen sıcaklığa ulaşınca otomatik start-stop devreye girer; yüksek irtifa yazılımı ve ekranda arıza bildirimi vardır (üretici açıklaması).",
+                   "It connects to a vehicle battery (12 V / 24 V) or a 220 V household socket; the portable case needs no fixed installation. It is switched on and off and its temperature set from the digital panel, the remote control, or the phone app via Bluetooth. Automatic start-stop engages when the target temperature is reached; it has high-altitude software and fault reporting on the display (manufacturer's description).",
+                   "Sie wird an die Fahrzeugbatterie (12 V / 24 V) oder eine 220-V-Haushaltssteckdose angeschlossen; das tragbare Koffergehäuse braucht keinen festen Einbau. Ein/Aus und Temperatur werden über die Digitalanzeige, die Fernbedienung oder per Bluetooth über die Smartphone-App gesteuert. Bei Erreichen der Zieltemperatur greift das automatische Start-Stopp; es gibt eine Höhenlagen-Software und Fehlermeldungen im Display (Herstellerbeschreibung).",
+                   "Подключается к АКБ автомобиля (12 В / 24 В) или к бытовой розетке 220 В; переносной корпус не требует стационарного монтажа. Включение, выключение и температура задаются с цифровой панели, пульта ДУ или из приложения на телефоне по Bluetooth. При достижении заданной температуры срабатывает автоматический старт-стоп; есть высотная прошивка и сообщения о неисправностях на экране (описание производителя)."),
+        "akulu": t("Dahili aküsü sayesinde elektrik bağlantısı olmayan yerde çalışır; araç çakmaklığına ya da prize takıldığında hem çalışmaya devam eder hem aküsünü şarj eder. Türkçe sesli uyarı veren menü, haftalık zaman ayarı, yakıt göstergesi, arıza bildirimi ve yüksek irtifa yazılımı vardır (üretici açıklaması). İlk kullanımdan önce cihaz mutlaka 8 saat şarjda kalmalıdır.",
+                   "Thanks to its built-in battery it works where there is no electrical connection; plugged into the vehicle's cigarette-lighter socket or a mains socket it keeps running and charges its battery. It has a menu with Turkish voice prompts, a weekly timer, a fuel gauge, fault reporting and high-altitude software (manufacturer's description). Before first use the unit must be left on charge for 8 hours.",
+                   "Dank des eingebauten Akkus arbeitet sie auch ohne Stromanschluss; am Zigarettenanzünder oder an der Steckdose läuft sie weiter und lädt zugleich ihren Akku. Sie hat ein Menü mit türkischen Sprachhinweisen, eine Wochenzeitschaltung, eine Tankanzeige, Fehlermeldungen und eine Höhenlagen-Software (Herstellerbeschreibung). Vor dem ersten Gebrauch muss das Gerät 8 Stunden geladen werden.",
+                   "Благодаря встроенному АКБ работает там, где нет электричества; при подключении к прикуривателю или розетке продолжает работать и заряжает свой АКБ. Есть меню с голосовыми подсказками на турецком, недельный таймер, указатель топлива, сообщения о неисправностях и высотная прошивка (описание производителя). Перед первым использованием устройство нужно заряжать 8 часов."),
+        "gold": t("Üreticinin Gold model sayfasındaki açıklama akülü modelle aynıdır: dahili aküyle elektrik bağlantısı olmadan çalışır, araç çakmaklığına ya da prize takıldığında hem çalışır hem aküsünü şarj eder. O sayfada Gold modele özgü olarak görseller (altın rengi gövde) ve ölçü (46 × 21 × 32 cm) yer alır; ayrı teknik tablo yoktur. İlk kullanımdan önce cihaz mutlaka 8 saat şarjda kalmalıdır.",
+                  "The description on the manufacturer's page for the Gold model is the same as for the battery model: it works on its built-in battery without an electrical connection, and plugged into the vehicle's cigarette-lighter socket or a mains socket it both runs and charges its battery. Specific to the Gold model, that page gives the images (gold-coloured body) and the dimensions (46 × 21 × 32 cm); there is no separate technical table. Before first use the unit must be left on charge for 8 hours.",
+                  "Die Beschreibung auf der Herstellerseite des Gold-Modells ist dieselbe wie beim Akku-Modell: Es arbeitet mit dem eingebauten Akku ohne Stromanschluss; am Zigarettenanzünder oder an der Steckdose läuft es und lädt zugleich seinen Akku. Spezifisch für das Gold-Modell nennt die Seite die Bilder (goldfarbenes Gehäuse) und die Maße (46 × 21 × 32 cm); eine eigene technische Tabelle gibt es nicht. Vor dem ersten Gebrauch muss das Gerät 8 Stunden geladen werden.",
+                  "Описание на странице производителя для модели Gold совпадает с моделью с АКБ: работает от встроенного АКБ без подключения к электричеству, а при подключении к прикуривателю или розетке одновременно работает и заряжает свой АКБ. Для модели Gold на этой странице приведены изображения (корпус золотистого цвета) и размеры (46 × 21 × 32 см); отдельной технической таблицы нет. Перед первым использованием устройство нужно заряжать 8 часов."),
+    }[kind]
+    feed12 = t("12 V / 24 V araç aküsünden beslenir.", "Powered from the 12 V / 24 V vehicle battery.", "Versorgung über die 12-V-/24-V-Fahrzeugbatterie.", "Питание от АКБ автомобиля 12 В / 24 В.")
+    feed220 = t("220 V prizden beslenir; egzoz dış ortama verilir.", "Powered from a 220 V socket; the exhaust is led outdoors.", "Versorgung über 220-V-Steckdose; das Abgas wird ins Freie geführt.", "Питание от розетки 220 В; выхлоп выводится наружу.")
+    if kind == "canta":
+        use = [
+            ("🚐", t("Karavan ve motokaravan", "Caravans and motorhomes", "Wohnwagen und Wohnmobile", "Автодома и кемперы"), feed12),
+            ("⛺", t("Kamp çadırı ve glamping", "Camping tents and glamping", "Campingzelte und Glamping", "Кемпинговые палатки и глэмпинг"),
+             t("Yakında araç aküsü ya da 220 V priz gerekir; egzoz çadırın dışına verilir.", "A vehicle battery or 220 V socket is needed nearby; the exhaust is led outside the tent.",
+               "In der Nähe wird eine Fahrzeugbatterie oder 220-V-Steckdose benötigt; das Abgas wird aus dem Zelt geführt.", "Рядом нужен АКБ автомобиля или розетка 220 В; выхлоп выводится за пределы палатки.")),
+            ("⛵", t("Tekne ve yat", "Boats and yachts", "Boote und Yachten", "Лодки и яхты"),
+             t("12 V / 24 V akü sisteminden beslenir; egzoz dış ortama verilir.", "Powered from the 12 V / 24 V battery system; the exhaust is led outdoors.",
+               "Versorgung über das 12-V-/24-V-Bordnetz; das Abgas wird ins Freie geführt.", "Питание от бортовой сети 12 В / 24 В; выхлоп выводится наружу.")),
+            ("🚚", t("Servis aracı ve kamyon kabini", "Service vehicles and truck cabs", "Servicefahrzeuge und Lkw-Kabinen", "Служебные автомобили и кабины грузовиков"), feed12),
+            ("🏡", t("Bağ evi", "Country houses", "Ferienhäuser", "Дачи"), feed220),
+            ("🛠️", t("Atölye", "Workshops", "Werkstätten", "Мастерские"), feed220),
+        ]
+        use_p = t("Üreticinin saydığı kullanım alanları. Her birinde egzoz dış ortama verilir.", "The uses listed by the manufacturer. In each of them the exhaust is led outdoors.",
+                  "Die vom Hersteller genannten Einsatzbereiche. In jedem Fall wird das Abgas ins Freie geführt.", "Области применения, названные производителем. В каждом случае выхлоп выводится наружу.")
+    else:
+        onbat = t("Dahili aküyle çalışır; egzoz dış ortama verilir.", "Runs on the built-in battery; the exhaust is led outdoors.", "Läuft mit dem eingebauten Akku; das Abgas wird ins Freie geführt.", "Работает от встроенного АКБ; выхлоп выводится наружу.")
+        use = [
+            ("⛺", t("Elektriksiz kamp alanı ve çadır", "Campsites without power and tents", "Campingplätze ohne Strom und Zelte", "Кемпинги без электричества и палатки"), onbat),
+            ("🚐", t("Karavan ve tekne", "Caravans and boats", "Wohnmobile und Boote", "Автодома и лодки"),
+             t("Dahili aküyle çalışır; araca takılıyken aküsünü şarj eder.", "Runs on the built-in battery; charges it while plugged into the vehicle.",
+               "Läuft mit dem eingebauten Akku; lädt ihn, solange sie am Fahrzeug angeschlossen ist.", "Работает от встроенного АКБ; заряжает его при подключении к автомобилю.")),
+            ("🏡", t("Ev ve bağ evi", "Houses and country houses", "Häuser und Ferienhäuser", "Дома и дачи"),
+             t("Prize takılıyken hem çalışır hem şarj olur; egzoz dış ortama verilir.", "Plugged into a socket it both runs and charges; the exhaust is led outdoors.",
+               "An der Steckdose läuft und lädt sie zugleich; das Abgas wird ins Freie geführt.", "При подключении к розетке работает и заряжается; выхлоп выводится наружу.")),
+            ("🚚", t("Servis aracı ve kamyon kabini", "Service vehicles and truck cabs", "Servicefahrzeuge und Lkw-Kabinen", "Служебные автомобили и кабины грузовиков"),
+             t("Araç çakmaklığından şarj olur.", "Charges from the vehicle's cigarette-lighter socket.", "Lädt über den Zigarettenanzünder des Fahrzeugs.", "Заряжается от прикуривателя автомобиля.")),
+        ]
+        use_p = t("Üreticinin saydığı kullanım alanları; dahili akü sayesinde elektrik hattı olmayan yerde de çalışır. Her birinde egzoz dış ortama verilir.",
+                  "The uses listed by the manufacturer; thanks to the built-in battery it also works where there is no power line. In each of them the exhaust is led outdoors.",
+                  "Die vom Hersteller genannten Einsatzbereiche; dank des eingebauten Akkus auch dort, wo es keinen Stromanschluss gibt. In jedem Fall wird das Abgas ins Freie geführt.",
+                  "Области применения, названные производителем; благодаря встроенному АКБ работает и там, где нет электросети. В каждом случае выхлоп выводится наружу.")
+    step_exh = (t("Egzozu dışarı verin", "Lead the exhaust outdoors", "Abgas ins Freie führen", "Выведите выхлоп наружу"),
+                t("Kutudan çıkan egzoz hattını mutlaka dış ortama çıkarın. Egzozu dışarı verilmeden kapalı alanda asla çalıştırmayın.",
+                  "Always route the exhaust line from the box to the outside. Never run it in an enclosed space unless the exhaust is routed outside.",
+                  "Führen Sie die mitgelieferte Abgasleitung immer ins Freie. Betreiben Sie das Gerät niemals in geschlossenen Räumen, ohne das Abgas nach draußen zu führen.",
+                  "Обязательно выведите выхлопную линию из комплекта наружу. Никогда не запускайте устройство в закрытом помещении, если выхлоп не выведен наружу."))
+    step_ctrl = (t("Açın ve sıcaklığı ayarlayın", "Switch on and set the temperature", "Einschalten und Temperatur einstellen", "Включите и задайте температуру"),
+                 t("Dijital panelden, uzaktan kumandadan ya da Bluetooth ile telefondan açıp kapatın, sıcaklığı ayarlayın.",
+                   "Switch it on and off and set the temperature from the digital panel, the remote control or your phone via Bluetooth.",
+                   "Schalten Sie das Gerät über die Digitalanzeige, die Fernbedienung oder per Bluetooth am Smartphone ein und aus und stellen Sie die Temperatur ein.",
+                   "Включайте, выключайте и задавайте температуру с цифровой панели, пульта ДУ или с телефона по Bluetooth."))
+    if kind == "canta":
+        flow = [("🔌", t("Elektrik", "Electricity", "Strom", "Электропитание"), t("12 V / 24 V araç · 220 V priz", "12 V / 24 V vehicle · 220 V socket", "12 V / 24 V Fahrzeug · 220-V-Steckdose", "авто 12 В / 24 В · розетка 220 В")),
+                ("🔥", k("WEBESTEN"), t("dizel yakıt · 5 L depo", "diesel · 5 L tank", "Diesel · 5-L-Tank", "дизель · бак 5 л"))]
+        steps = [step_exh,
+                 (t("Elektriği bağlayın", "Connect the electricity", "Strom anschließen", "Подключите питание"),
+                  t("Kutudan çıkan 220 V güç kablosuyla prize ya da araç bağlantı kablolarıyla 12 V / 24 V araç aküsüne bağlayın.",
+                    "Connect it to a socket with the 220 V power cable from the box, or to the 12 V / 24 V vehicle battery with the vehicle connection cables.",
+                    "Schließen Sie das Gerät mit dem beiliegenden 220-V-Netzkabel an eine Steckdose oder mit den Fahrzeuganschlusskabeln an die 12-V-/24-V-Fahrzeugbatterie an.",
+                    "Подключите кабелем питания 220 В из комплекта к розетке или кабелями подключения к автомобилю — к АКБ 12 В / 24 В.")),
+                 step_ctrl]
+    else:
+        flow = [("🔋", t("Dahili akü", "Built-in battery", "Eingebauter Akku", "Встроенный АКБ"), t("ya da araç · 220 V priz", "or vehicle · 220 V socket", "oder Fahrzeug · 220-V-Steckdose", "или авто · розетка 220 В")),
+                ("🔥", k("WEBESTEN"), (t("dizel yakıt · 3 L depo", "diesel · 3 L tank", "Diesel · 3-L-Tank", "дизель · бак 3 л") if kind == "akulu" else t("dizel yakıt", "diesel", "Diesel", "дизель")))]
+        steps = [(t("Önce 8 saat şarj edin", "Charge for 8 hours first", "Zuerst 8 Stunden laden", "Сначала заряжайте 8 часов"),
+                  t("İlk kullanımdan önce cihaz mutlaka 8 saat şarjda kalmalıdır (üretici talimatı). Sonrasında dahili aküyle çalışır; araç çakmaklığına ya da prize takılıyken hem çalışır hem aküsünü şarj eder.",
+                    "Before first use the unit must be left on charge for 8 hours (manufacturer's instruction). After that it runs on its built-in battery; plugged into the vehicle's cigarette-lighter socket or a mains socket it both runs and charges its battery.",
+                    "Vor dem ersten Gebrauch muss das Gerät 8 Stunden geladen werden (Herstelleranweisung). Danach läuft es mit dem eingebauten Akku; am Zigarettenanzünder oder an der Steckdose läuft es und lädt zugleich seinen Akku.",
+                    "Перед первым использованием устройство нужно заряжать 8 часов (указание производителя). Затем оно работает от встроенного АКБ; при подключении к прикуривателю или розетке одновременно работает и заряжает свой АКБ.")),
+                 step_exh, step_ctrl]
+    flow += [("🌬️", t("Sıcak hava borusu", "Hot-air duct", "Warmluftschlauch", "Воздуховод"), t("ısıtılacak alana", "to the space to be heated", "zum zu beheizenden Raum", "в обогреваемое пространство")),
+             ("💨", t("Egzoz hattı", "Exhaust line", "Abgasleitung", "Выхлопная линия"), t("dış ortama", "outdoors", "ins Freie", "наружу"))]
+    cmp_tips = [
+        t("Çanta tipi model yalnız harici beslemeyle çalışır; akülü modeller prizsiz çalışır ve araç çakmaklığından ya da prizden şarj olur.",
+          "The model without a battery runs on external power only; the battery models run without a socket and charge from the vehicle's cigarette-lighter socket or a mains socket.",
+          "Das Modell ohne Akku läuft nur mit externer Stromversorgung; die Akku-Modelle laufen ohne Steckdose und laden über Zigarettenanzünder oder Steckdose.",
+          "Модель без АКБ работает только от внешнего питания; модели с АКБ работают без розетки и заряжаются от прикуривателя или розетки."),
+        t("Gold da dahili akülüdür; üretici sayfasında bu modele özgü olarak yalnız görseller (altın rengi gövde) ve ölçü (46 × 21 × 32 cm) yer alır.",
+          "The Gold also has a built-in battery; specific to this model, the manufacturer's page gives only the images (gold-coloured body) and the dimensions (46 × 21 × 32 cm).",
+          "Auch das Gold-Modell hat einen eingebauten Akku; spezifisch für dieses Modell nennt die Herstellerseite nur die Bilder (goldfarbenes Gehäuse) und die Maße (46 × 21 × 32 cm).",
+          "Gold тоже со встроенным АКБ; для этой модели на странице производителя приведены только изображения (корпус золотистого цвета) и размеры (46 × 21 × 32 см)."),
+        t("Akülü modelin üretici tablosunda çalışma voltajı “12V / 220V” yazıyor, ürün adında 12 V – 24 V – 220 V; 24 V araçta kullanacaksanız sipariş öncesi bize yazın.",
+          "The manufacturer's table for the battery model gives the operating voltage as “12V / 220V”, the product name says 12 V – 24 V – 220 V; if you will use it in a 24 V vehicle, write to us before ordering.",
+          "In der Herstellertabelle des Akku-Modells steht als Betriebsspannung „12V / 220V“, im Produktnamen 12 V – 24 V – 220 V; für den Einsatz im 24-V-Fahrzeug schreiben Sie uns vor der Bestellung.",
+          "В таблице производителя для модели с АКБ рабочее напряжение указано как «12V / 220V», в названии — 12 В – 24 В – 220 В; если будете использовать в автомобиле с сетью 24 В, напишите нам до заказа."),
+        t("Üç modelde de egzoz mutlaka dış ortama verilmelidir.", "On all three models the exhaust must be led outdoors.",
+          "Bei allen drei Modellen muss das Abgas ins Freie geführt werden.", "У всех трёх моделей выхлоп обязательно выводится наружу."),
+    ]
+    # Çapraz satış: yalnız TAMAMLAYICI ürünler (kardeş modeller karşılaştırma tablosunda bağlıdır).
+    xs = [("lexron-guc-1200w", HT_XS["station"]), ("webesten-dc-jenerator-12v", HT_XS["gen12"]), ("webesten-dc-jenerator-24v", HT_XS["gen24"])]
+    title = {"canta": "Çanta Tipi Dizel Isıtıcı 12/24/220V WEBESTEN | GESPA Enerji",
+             "akulu": "Akülü Dizel Isıtıcı (Çanta Tipi) WEBESTEN | GESPA Enerji",
+             "gold": "Gold Akülü Dizel Isıtıcı (Çanta) WEBESTEN | GESPA Enerji"}[kind]
+    desc = {"canta": "WEBESTEN çanta tipi dizel ısıtıcı: 12/24 V araç aküsü ya da 220 V prizle çalışır, 5 L depo, Bluetooth ve kumanda. Karavan, çadır, tekne; egzoz dışarı verilir.",
+            "akulu": "WEBESTEN akü entegreli çanta tipi dizel ısıtıcı: dahili aküyle prizsiz çalışır (üretici: 6–40 saat), 3 L depo, Bluetooth. Çadır, karavan; egzoz dışarı verilir.",
+            "gold": "WEBESTEN Gold akü entegreli çanta tipi dizel ısıtıcı: dahili aküyle prizsiz çalışır, 46 × 21 × 32 cm, Bluetooth. Karavan, çadır, tekne; egzoz dışarı verilir."}[kind]
+    if len(title) > 60 or len(desc) > 160:
+        sys.exit("başlık/açıklama uzun (%s): %d / %d" % (pid, len(title), len(desc)))
+    P = {
+        "id": pid, "file": file, "kaynak": KAYNAK["ht-" + kind],
+        "title": title, "desc": desc, "alt": HT_ALT[kind],
+        "kicker": {"canta": t("🔥 Dizel Isıtıcı · Çanta Tipi", "🔥 Diesel Heater · Portable", "🔥 Dieselheizung · Tragbar", "🔥 Дизельный обогреватель · переносной"),
+                   "akulu": t("🔥 Dizel Isıtıcı · Dahili Akülü", "🔥 Diesel Heater · Built-in Battery", "🔥 Dieselheizung · Eingebauter Akku", "🔥 Дизельный обогреватель · со встроенным АКБ"),
+                   "gold": t("🔥 Dizel Isıtıcı · Gold · Dahili Akülü", "🔥 Diesel Heater · Gold · Built-in Battery", "🔥 Dieselheizung · Gold · Eingebauter Akku", "🔥 Дизельный обогреватель · Gold · со встроенным АКБ")}[kind],
+        "lead": lead,
+        "info": [("🏷️", t("Marka: WEBESTEN", "Brand: WEBESTEN", "Marke: WEBESTEN", "Марка: WEBESTEN")),
+                 (("🔋", t("Dahili akülü: priz olmadan çalışır — üç model aşağıda karşılaştırılır", "Built-in battery: works without a socket — the three models are compared below",
+                           "Eingebauter Akku: läuft ohne Steckdose — die drei Modelle werden unten verglichen", "Встроенный АКБ: работает без розетки — три модели сравниваются ниже")) if bat else
+                  ("🔌", t("Harici besleme ister: 12/24 V araç aküsü ya da 220 V priz — üç model aşağıda karşılaştırılır", "Needs external power: a 12/24 V vehicle battery or a 220 V socket — the three models are compared below",
+                           "Braucht externe Stromversorgung: 12/24-V-Fahrzeugbatterie oder 220-V-Steckdose — die drei Modelle werden unten verglichen", "Нужно внешнее питание: АКБ авто 12/24 В или розетка 220 В — три модели сравниваются ниже"))),
+                 ("⚠️", t("Yakıtla çalışır: egzoz mutlaka dış ortama verilmelidir", "Burns fuel: the exhaust must be led outdoors",
+                          "Verbrennt Kraftstoff: Das Abgas muss ins Freie geführt werden", "Работает на топливе: выхлоп обязательно выводится наружу"))],
+        "chips": p["chips"],
+        "about": [p["desc"], about2, HT_SAFE],
+        "specs": sp,
+        "gloss": ((t("LiFePO₄ akü nedir?", "What is a LiFePO₄ battery?", "Was ist ein LiFePO₄-Akku?", "Что такое АКБ LiFePO₄?"), "sozluk.html#lifepo4") if bat else
+                  (t("Off-grid (şebekesiz) sistem nedir?", "What is an off-grid system?", "Was ist ein Off-Grid-System?", "Что такое автономная (off-grid) система?"), "sozluk.html#off-grid")),
+        "use": use, "use_p": use_p,
+        "how_p": HT_SAFE,
+        "flow": flow, "flow_here": 1, "flow_notes": [],
+        "steps": steps,
+        "tips": [HT_S3,
+                 t("Emin olmadığınız bir bağlantı için bize WhatsApp'tan yazın.", "If you are unsure about a connection, write to us on WhatsApp.",
+                   "Wenn Sie bei einem Anschluss unsicher sind, schreiben Sie uns per WhatsApp.", "Если не уверены в подключении, напишите нам в WhatsApp.")],
+        "cmp": {
+            "heads": [t("Model", "Model", "Modell", "Модель"), t("Elektrik beslemesi", "Power supply", "Stromversorgung", "Электропитание"),
+                      HT_L["aku"], HT_L["depo"], t("Ölçü (üretici)", "Dimensions (manufacturer)", "Maße (Hersteller)", "Размеры (производитель)")],
+            "rows": rows,
+            "p": t("Kullanacağınız yerde 12/24 V araç aküsü ya da 220 V priz varsa çanta tipi model yeterlidir. Priz ve araç aküsü olmayan yerde (çadır, elektriksiz kamp alanı) dahili akülü modellerden birini seçin.",
+                   "If the place of use has a 12/24 V vehicle battery or a 220 V socket, the model without a battery is enough. Where there is neither a socket nor a vehicle battery (tent, campsite without power), choose one of the models with a built-in battery.",
+                   "Gibt es am Einsatzort eine 12/24-V-Fahrzeugbatterie oder eine 220-V-Steckdose, reicht das Modell ohne Akku. Wo es weder Steckdose noch Fahrzeugbatterie gibt (Zelt, Campingplatz ohne Strom), wählen Sie eines der Modelle mit eingebautem Akku.",
+                   "Если на месте есть АКБ автомобиля 12/24 В или розетка 220 В, достаточно модели без АКБ. Там, где нет ни розетки, ни АКБ автомобиля (палатка, кемпинг без электричества), выбирайте одну из моделей со встроенным АКБ."),
+            "tips": cmp_tips,
+        },
+        "xsell": xs,
+        "faq": faq,
+        "note": (t("Hangi model size uygun?", "Which model suits you?", "Welches Modell passt zu Ihnen?", "Какая модель вам подходит?"),
+                 t("Kullanacağınız yeri ve elektrik durumunu yazın; doğru modeli birlikte seçelim.", "Tell us where you will use it and what power is available; we'll pick the right model together.",
+                   "Schreiben Sie uns Einsatzort und Stromversorgung; wir wählen gemeinsam das passende Modell.", "Напишите, где будете использовать и какое есть питание — вместе подберём модель."),
+                 "iletisim.html",
+                 t("Bize yazın →", "Write to us →", "Schreiben Sie uns →", "Напишите нам →")),
+        "cta": t("Kullanım yerinize uygun ısıtıcıyı seçin", "Choose the heater that suits your place of use", "Wählen Sie die Heizung für Ihren Einsatzort", "Выберите обогреватель для вашего места"),
+        "box": HT_BOX[kind], "box_note": HT_BOX_NOTE.get(kind),
+        "heat": kind,
+    }
+    return P
+
+
+def add_heat(html, P):
+    """Dizel ısıtıcı: sekmelerin hemen ardına GÜVENLİK kutusu (+ akülü modellerde akü bakımı)."""
+    kind = P.get("heat")
+    if not kind:
+        return html
+    bat = kind != "canta"
+    safe = [HT_S1, HT_S2, HT_S3] + ([HT_S4, HT_S5] if bat else [])
+    inner = (H.head_block(HT_SAFE_K, HT_SAFE_H) +
+             '<div class="art-note crit reveal" id="guvenlik"><ul>%s</ul></div>' % "".join("<li>%s</li>" % H.esc(x) for x in safe))
+    if bat:
+        inner += ('<div class="how-note reveal" id="aku-bakimi"><strong>%s</strong><p>%s</p><ul class="ticks">%s</ul></div>'
+                  % (H.esc(HT_CARE_H), H.esc(HT_CARE_P), "".join("<li>%s</li>" % H.esc(x) for x in HT_CARE)))
+    block = H.sec(inner, True).replace("{alt}", "")
+    a = html.index('<section class="section prod-tabs-sec">')
+    b = html.index("    </section>\n", a) + len("    </section>\n")
+    return html[:b] + block + html[b:]
+
+
+# Katalog kartı / Product şeması metinleri (config.packages) — dizel ısıtıcılar
+t("Dizel Isıtıcı", "Diesel Heater", "Dieselheizung", "Дизельный обогреватель")
+t("WEBESTEN Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V)", "WEBESTEN Portable Diesel Heater (12 V / 24 V / 220 V)",
+  "WEBESTEN Tragbare Dieselheizung (12 V / 24 V / 220 V)", "Переносной дизельный обогреватель WEBESTEN (12 В / 24 В / 220 В)")
+t("WEBESTEN Akü Entegreli Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V · Bluetooth)", "WEBESTEN Portable Diesel Heater with Built-in Battery (12 V / 24 V / 220 V · Bluetooth)",
+  "WEBESTEN Tragbare Dieselheizung mit eingebautem Akku (12 V / 24 V / 220 V · Bluetooth)", "Переносной дизельный обогреватель WEBESTEN со встроенным АКБ (12 В / 24 В / 220 В · Bluetooth)")
+t("WEBESTEN Gold Akü Entegreli Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V · Bluetooth)", "WEBESTEN Gold Portable Diesel Heater with Built-in Battery (12 V / 24 V / 220 V · Bluetooth)",
+  "WEBESTEN Gold Tragbare Dieselheizung mit eingebautem Akku (12 V / 24 V / 220 V · Bluetooth)", "Переносной дизельный обогреватель WEBESTEN Gold со встроенным АКБ (12 В / 24 В / 220 В · Bluetooth)")
+t("Dizel yakıtla çalışan taşınabilir çanta tipi hava ısıtıcısı. 12 V / 24 V araç aküsünden ya da 220 V prizden beslenir; dahili aküsü yoktur. 5 litre yakıt deposu; Bluetooth, dijital panel ve uzaktan kumanda. Egzoz mutlaka dış ortama verilmelidir.",
+  "A portable case-type air heater that runs on diesel. Powered from a 12 V / 24 V vehicle battery or a 220 V socket; it has no built-in battery. 5-litre fuel tank; Bluetooth, digital panel and remote control. The exhaust must be led outdoors.",
+  "Tragbare Luftheizung im Koffergehäuse, die mit Diesel läuft. Versorgung über 12-V-/24-V-Fahrzeugbatterie oder 220-V-Steckdose; kein eingebauter Akku. 5-Liter-Tank; Bluetooth, Digitalanzeige und Fernbedienung. Das Abgas muss ins Freie geführt werden.",
+  "Переносной воздушный обогреватель чемоданного типа на дизельном топливе. Питание от АКБ автомобиля 12 В / 24 В или розетки 220 В; встроенного АКБ нет. Бак 5 литров; Bluetooth, цифровая панель и пульт ДУ. Выхлоп обязательно выводится наружу.")
+t("Dizel yakıtla çalışan, dahili aküsü olan taşınabilir çanta tipi hava ısıtıcısı: priz ya da araç aküsü olmadan çalışır (üretici değeri: en yüksek kademede 6, en düşük kademede 40 saate kadar). 3 litre yakıt deposu, Bluetooth. Egzoz mutlaka dış ortama verilmelidir.",
+  "A portable case-type air heater that runs on diesel and has a built-in battery: it works without a socket or vehicle battery (manufacturer's value: up to 6 hours on the highest and 40 hours on the lowest setting). 3-litre fuel tank, Bluetooth. The exhaust must be led outdoors.",
+  "Tragbare Luftheizung im Koffergehäuse, die mit Diesel läuft und einen eingebauten Akku hat: Sie arbeitet ohne Steckdose oder Fahrzeugbatterie (Herstellerangabe: bis zu 6 Stunden auf höchster, 40 Stunden auf niedrigster Stufe). 3-Liter-Tank, Bluetooth. Das Abgas muss ins Freie geführt werden.",
+  "Переносной воздушный обогреватель чемоданного типа на дизельном топливе со встроенным АКБ: работает без розетки и АКБ автомобиля (по данным производителя — до 6 часов на максимальной и до 40 часов на минимальной ступени). Бак 3 литра, Bluetooth. Выхлоп обязательно выводится наружу.")
+t("Dizel yakıtla çalışan, dahili aküsü olan çanta tipi hava ısıtıcısının Gold gövdeli modeli: priz ya da araç aküsü olmadan çalışır. Üretici ölçüsü 46 × 21 × 32 cm; Bluetooth. Egzoz mutlaka dış ortama verilmelidir.",
+  "The Gold-bodied model of the case-type diesel air heater with built-in battery: it works without a socket or vehicle battery. Manufacturer's dimensions 46 × 21 × 32 cm; Bluetooth. The exhaust must be led outdoors.",
+  "Das Gold-Modell der Diesel-Luftheizung im Koffergehäuse mit eingebautem Akku: Es arbeitet ohne Steckdose oder Fahrzeugbatterie. Herstellermaße 46 × 21 × 32 cm; Bluetooth. Das Abgas muss ins Freie geführt werden.",
+  "Модель Gold дизельного воздушного обогревателя чемоданного типа со встроенным АКБ: работает без розетки и АКБ автомобиля. Размеры по данным производителя 46 × 21 × 32 см; Bluetooth. Выхлоп обязательно выводится наружу.")
+t("Karavan, çadır, tekne, araç kabini ve bağ evi — 12/24 V araç aküsü ya da 220 V prizle", "Caravans, tents, boats, vehicle cabs and country houses — with a 12/24 V vehicle battery or a 220 V socket",
+  "Wohnmobil, Zelt, Boot, Fahrerkabine und Ferienhaus — mit 12/24-V-Fahrzeugbatterie oder 220-V-Steckdose", "Автодом, палатка, лодка, кабина автомобиля и дача — от АКБ авто 12/24 В или розетки 220 В")
+t("Elektrik olmayan kamp alanı, çadır, karavan, tekne ve bağ evi — dahili aküyle prizsiz", "Campsites without power, tents, caravans, boats and country houses — socket-free on the built-in battery",
+  "Campingplatz ohne Strom, Zelt, Wohnmobil, Boot und Ferienhaus — ohne Steckdose mit eingebautem Akku", "Кемпинг без электричества, палатка, автодом, лодка и дача — без розетки, от встроенного АКБ")
+t("Elektrik olmayan kamp alanı, çadır, karavan, tekne ve bağ evi — Gold gövdeli akülü model", "Campsites without power, tents, caravans, boats and country houses — the Gold-bodied battery model",
+  "Campingplatz ohne Strom, Zelt, Wohnmobil, Boot und Ferienhaus — das Gold-Modell mit Akku", "Кемпинг без электричества, палатка, автодом, лодка и дача — модель Gold с АКБ")
+t("🔌 12 V · 24 V · 220 V", "🔌 12 V · 24 V · 220 V", "🔌 12 V · 24 V · 220 V", "🔌 12 В · 24 В · 220 В")
+t("⛽ 5 L yakıt deposu", "⛽ 5 L fuel tank", "⛽ 5-L-Tank", "⛽ Бак 5 л")
+t("⛽ 3 L yakıt deposu", "⛽ 3 L fuel tank", "⛽ 3-L-Tank", "⛽ Бак 3 л")
+t("📱 Bluetooth + kumanda", "📱 Bluetooth + remote", "📱 Bluetooth + Fernbedienung", "📱 Bluetooth + пульт")
+t("🔋 Dahili LiFePO₄ akü", "🔋 Built-in LiFePO₄ battery", "🔋 Eingebauter LiFePO₄-Akku", "🔋 Встроенный АКБ LiFePO₄")
+t("⏱️ Aküyle 6–40 saat (üretici)", "⏱️ 6–40 h on battery (maker)", "⏱️ 6–40 h im Akkubetrieb (Hersteller)", "⏱️ 6–40 ч от АКБ (производитель)")
+t("🔋 Dahili akü", "🔋 Built-in battery", "🔋 Eingebauter Akku", "🔋 Встроенный АКБ")
+t("📐 46 × 21 × 32 cm", "📐 46 × 21 × 32 cm", "📐 46 × 21 × 32 cm", "📐 46 × 21 × 32 см")
+t("📱 Bluetooth", "📱 Bluetooth", "📱 Bluetooth", "📱 Bluetooth")
+t("Çalışma voltajı 12 V / 24 V / 220 V · dahili aküsü yoktur", "Operating voltage 12 V / 24 V / 220 V · no built-in battery", "Betriebsspannung 12 V / 24 V / 220 V · kein eingebauter Akku", "Рабочее напряжение 12 В / 24 В / 220 В · встроенного АКБ нет")
+t("5 litre yakıt deposu", "5-litre fuel tank", "5-Liter-Tank", "Топливный бак 5 литров")
+t("Yakıt tüketimi (üretici değeri): düşük kademede 1 litre ile 5–6 saat · yüksek kademede saatte 0,3–0,5 litre", "Fuel consumption (manufacturer's value): 5–6 hours per litre on low · 0.3–0.5 litres per hour on high",
+  "Verbrauch (Herstellerangabe): 5–6 Stunden pro Liter auf niedriger Stufe · 0,3–0,5 Liter pro Stunde auf hoher Stufe", "Расход топлива (данные производителя): 5–6 часов на 1 литре на низкой ступени · 0,3–0,5 литра в час на высокой")
+t("Bluetooth + dijital panel + uzaktan kumanda", "Bluetooth + digital panel + remote control", "Bluetooth + Digitalanzeige + Fernbedienung", "Bluetooth + цифровая панель + пульт ДУ")
+t("Yakıtla çalışır: egzoz dış ortama verilmelidir", "Burns fuel: the exhaust must be led outdoors", "Verbrennt Kraftstoff: Das Abgas muss ins Freie geführt werden", "Работает на топливе: выхлоп выводится наружу")
+t("Dahili akü: priz ya da araç aküsü olmadan çalışır", "Built-in battery: works without a socket or vehicle battery", "Eingebauter Akku: läuft ohne Steckdose oder Fahrzeugbatterie", "Встроенный АКБ: работает без розетки и АКБ автомобиля")
+t("Aküyle çalışma (üretici değeri): en yüksek kademede 6, en düşük kademede 40 saate kadar", "On battery (manufacturer's value): up to 6 hours on the highest and 40 hours on the lowest setting",
+  "Akkubetrieb (Herstellerangabe): bis zu 6 Stunden auf höchster, 40 Stunden auf niedrigster Stufe", "От АКБ (данные производителя): до 6 часов на максимальной и до 40 часов на минимальной ступени")
+t("3 litre yakıt deposu · düşük kademede 1 litre ile 5–6 saat (üretici değeri)", "3-litre fuel tank · 5–6 hours per litre on low (manufacturer's value)",
+  "3-Liter-Tank · 5–6 Stunden pro Liter auf niedriger Stufe (Herstellerangabe)", "Бак 3 литра · 5–6 часов на 1 литре на низкой ступени (данные производителя)")
+t("İlk kullanımdan önce 8 saat şarj edilmelidir", "Must be charged for 8 hours before first use", "Vor dem ersten Gebrauch 8 Stunden laden", "Перед первым использованием заряжать 8 часов")
+t("Ölçü (üretici): 46 × 21 × 32 cm", "Dimensions (manufacturer): 46 × 21 × 32 cm", "Maße (Hersteller): 46 × 21 × 32 cm", "Размеры (производитель): 46 × 21 × 32 см")
+# build.js FIT.heat kutusu (statik çeviri DICT'ten)
+for _row in [
+    ("Karavan, çadır, tekne, araç kabini ve bağ evi", "Caravans, tents, boats, vehicle cabs and country houses", "Wohnmobil, Zelt, Boot, Fahrerkabine und Ferienhaus", "Автодом, палатка, лодка, кабина автомобиля и дача"),
+    ("Egzozun dış ortama verilebildiği yerler", "Places where the exhaust can be led outdoors", "Orte, an denen das Abgas ins Freie geführt werden kann", "Места, где выхлоп можно вывести наружу"),
+    ("12/24 V araç aküsü ya da 220 V priz olan yerler; akülü modeller prizsiz de çalışır", "Places with a 12/24 V vehicle battery or a 220 V socket; the battery models also work without a socket",
+     "Orte mit 12/24-V-Fahrzeugbatterie oder 220-V-Steckdose; die Akku-Modelle laufen auch ohne Steckdose", "Места с АКБ авто 12/24 В или розеткой 220 В; модели с АКБ работают и без розетки"),
+    ("Egzozu dışarı verilmeden kapalı alanda kullanım", "Use in an enclosed space without routing the exhaust outside", "Betrieb in geschlossenen Räumen, ohne das Abgas nach draußen zu führen", "Использование в закрытом помещении без вывода выхлопа наружу"),
+    ("Yanıcı maddelerin yakınında kullanım", "Use near flammable materials", "Betrieb in der Nähe brennbarer Stoffe", "Использование рядом с горючими материалами"),
+    ("Elektrik bağlantısı olmayan yerde aküsüz model (harici besleme ister)", "The model without a battery where there is no electrical connection (it needs external power)",
+     "Das Modell ohne Akku an Orten ohne Stromanschluss (braucht externe Versorgung)", "Модель без АКБ там, где нет электричества (нужно внешнее питание)"),
+]:
+    t(*_row)
 
 
 # Katalog kartı / Product şeması metinleri (config.packages) — 3 dil
@@ -1612,13 +2224,14 @@ def main():
     prods = [panel_product(pk, *row) for row in PANELS] + [titanx(pk), lexron_station(pk), accessory(pk, "kablo-solar-5m"), accessory(pk, "mc4-set"),
                                                      lighting(pk, "hero-led-ampul-10w"), lighting(pk, "hero-led-solar-sokak-100w")] + \
             [lighting2(pk, x) for x in ("hero-led-aplik-50w", "hero-led-bahce-50w", "hero-led-solar-sokak-200w", "hero-led-solar-sokak-600w")] + \
-            [webesten_gen(pk, m[0]) for m in WB_MODELS]
+            [webesten_gen(pk, m[0]) for m in WB_MODELS] + \
+            [webesten_heater(pk, m[0]) for m in HT_MODELS]
     pages, problems = {}, 0
     for P in prods:
         if pk[P["id"]].get("url") != P["file"]:
             sys.exit("config url uyuşmuyor (%s): %r ≠ %r" % (P["id"], pk[P["id"]].get("url"), P["file"]))
         H.KAYNAK = P["kaynak"]
-        html = add_box(add_bulk(add_gallery(H.build_page(tpl, P, pk, H.main_html(P, pk)), P, pk), P, pk), P)
+        html = add_heat(add_box(add_bulk(add_gallery(H.build_page(tpl, P, pk, H.main_html(P, pk)), P, pk), P, pk), P), P)
         for lang, x in H.check_translations(html, base):
             print("ÇEVİRİ EKSİK [%s] %s: %s" % (lang, P["file"], x[:90]))
             problems += 1

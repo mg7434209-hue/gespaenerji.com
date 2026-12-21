@@ -419,6 +419,34 @@ Kraftstoffart, Tankinhalt, Verbrauch, Laufzeit und Gewicht stehen nicht in den H
 
 [Zur Seite →](https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html)
 
+## Tragbare Dieselheizung — mit und ohne Akku (WEBESTEN)
+
+### Funktioniert sie ohne Stromanschluss?
+
+Ja. Mit dem eingebauten Akku läuft sie ohne Steckdose oder Fahrzeugbatterie; laut Hersteller bis zu 6 Stunden auf höchster und 40 Stunden auf niedrigster Stufe, abhängig von Einsatzbedingungen und äußeren Einflüssen. Am Zigarettenanzünder oder an der Steckdose läuft sie und lädt zugleich ihren Akku.
+
+### Mit welchem Kraftstoff läuft sie?
+
+Mit Diesel. Der Tank fasst 3 Liter.
+
+### Wie hoch ist der Kraftstoffverbrauch?
+
+Herstellerangabe: 5–6 Stunden pro Liter auf niedriger Stufe, 2–3 Stunden pro Liter auf hoher Stufe. Der tatsächliche Verbrauch hängt von den Einsatzbedingungen ab.
+
+### Darf sie in Innenräumen benutzt werden?
+
+Nur, wenn das Abgas ins Freie geführt wird. Dieses Gerät heizt durch Verbrennung von Kraftstoff: Das Abgas muss ins Freie geführt werden. Betreiben Sie es niemals in geschlossenen Räumen, ohne das Abgas nach draußen zu führen; halten Sie Gerät und Abgasrohr von brennbaren Stoffen fern.
+
+### Gibt es eine Garantie?
+
+Ja. Der Hersteller gibt auf der Produktseite 2 Jahre Garantie an.
+
+### Was ist vor dem ersten Gebrauch zu tun?
+
+Vor dem ersten Gebrauch muss das Gerät 8 Stunden geladen werden (Herstelleranweisung).
+
+[Zur Seite →](https://www.gespaenerji.com/de/webesten-akulu-dizel-isitici.html)
+
 ## PV-Solar-Warmwasserbereiter
 
 ### Gibt es Warmwasser ohne Sonne?

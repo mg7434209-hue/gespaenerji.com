@@ -537,6 +537,33 @@ ve sepet simgesi ekran dışında kalır.
   süre geçerlidir." der. `stock: 0` üründe hiçbir yerde süre sözü verilmez (satır gizli).
   Kargo sınıfı `aku-51v` VARSAYIM (ağırlık bilinmiyor). Ana sayfa `.m-prods` ilk kartı 12 V
   jeneratördür ("Yeni Ürün" etiketi `.pkg-badge`).
+- WEBESTEN ÇANTA TİPİ DİZEL ISITICILAR (21 Ara 2026, `webesten-dizel-isitici-canta/-akulu/-gold`,
+  sayfalar `webesten-canta-tipi-dizel-isitici.html` · `webesten-akulu-dizel-isitici.html` ·
+  `webesten-gold-akulu-dizel-isitici.html`, `tools/urun-sayfalar.py` `webesten_heater()` + `add_heat()`):
+  YAKITLA çalışan taşınabilir hava ısıtıcıları. Fark: çanta tipi HARİCİ besleme ister (12/24 V araç
+  aküsü ya da 220 V priz), akülü ve Gold modeller DAHİLİ akülüdür (prizsiz çalışır). GÜVENLİK cümlesi
+  ("…egzoz mutlaka dış ortama verilmelidir. Egzozu dışarı verilmeden kapalı alanda asla çalıştırmayın;
+  …yanıcı maddelerden uzak tutun.") ve `#guvenlik` kutusu her sayfada KALIR (test); akülü modellerde
+  "ilk kullanımdan önce 8 saat şarj" + `#aku-bakimi` (üreticinin LiFePO₄ talimatının özeti: ~%80'de
+  sakla, 2–3 ayda bir kontrol). Üç modelin karşılaştırma tablosu her sayfada (bulunulan satır `is-cur`).
+  `group:"heat"` = "Dizel Isıtıcı": YALNIZ katalogda (main.js `groupLabel` + `CAT_SLUG`
+  `dizel-isitici`, build.js `FIT.heat`; GROUPS/URUNLER_GROUPS'ta YOK). Değerler YALNIZ üreticinin üç
+  ürün sayfasından; ÜRETİCİ SAYFASI KENDİYLE ÇELİŞEN değer YAZILMAZ: çanta tipinde ısıtma gücü (adında
+  5.5kW, tablolarda 2–8 kW ve 2–5 kW), akülüde ölçü (tablo 29/37/25 cm, görsel 26×25×40 cm) ve renk;
+  akülünün çalışma voltajı iki hâliyle yazılır (ad 12/24/220 V, tablo "12V / 220V") + 24 V teyit notu.
+  GOLD sayfası akülü modelin açıklamasını kullanır, teknik tablosu YOK: Gold'a özgü yalnız görsel +
+  ölçü 46 × 21 × 32 cm; depo/tüketim/güç YAZILMAZ. YAZILMAZ: "1 numaralı", "üstün", "benzersiz",
+  "sessiz", üreticinin "kapalı iç mekanlar" maddesi, üreticinin telefonu/adresi ve üstü çizili fiyatı.
+  Fiyat = üretici sitesi fiyatı (liste ₺8.500 / ₺13.500 / ₺16.500 @ 51,4406; havale site geneli %3),
+  `warranty: "2 yıl"` (üretici beyanı), `shipDays: "1–3"`. Kargo sınıfı VARSAYIM (ağırlık yok):
+  aküsüz `istasyon`, akülüler `aku`. GÖRSEL: `kaynak/webesten-dizel-isitici-gold-2.jpeg` "豆包AI生成"
+  (yapay zekâ üretimi) damgalıdır ve `-akulu-5-olcu.jpeg` tabloyla çelişen ölçü taşır — ikisi de
+  YAYINLANMAZ, damga kırpılmaz. Çapraz satış yalnız tamamlayıcı ürünler (güç istasyonu, DC jeneratör).
+- ÜRETİCİ BETİĞİ + TARİH TUZAĞI: `urun-sayfalar.py --uygula` 24 sayfanın HEPSİNİ ham hâliyle yeniden
+  yazar; ardından gelen build değişmeyen sayfaları da "bugün değişti" sayar (dateModified/lastmod).
+  Yalnız bir aileyi değiştirdiysen diğer üretilmiş sayfaları build'den ÖNCE `git checkout HEAD --` ile
+  geri al. Aynı şey `FX_AUTO=1` ile açılan test sunucusundan sonra da olur (statik çıktıyı canlı kurla
+  yeniden üretir): önce çıktıları HEAD'e döndür, sonra düz `node build.js`.
 - TÜKENEN ÜRÜN (`stock: 0`, 26 Eki 2026): SATILAMAZ. main.js `sellable()`
   false döner (sepete girmez, eski sepetten temizlenir); ürün sayfasında
   düğmeler "⛔ Stokta yok" + "WhatsApp'tan sor", mağaza kartında pasif düğme;

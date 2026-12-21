@@ -61,6 +61,36 @@ Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 24 V akü şarjı
 
 KDV dahil · kargo ₺700
 
+### [WEBESTEN Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V)](https://www.gespaenerji.com/webesten-canta-tipi-dizel-isitici.html)
+
+Karavan, çadır, tekne, araç kabini ve bağ evi — 12/24 V araç aküsü ya da 220 V prizle
+
+**₺8.150**≈ $165
+
+💰 Havale/EFT ile: **₺7.900**
+
+KDV dahil · kargo ₺400
+
+### [WEBESTEN Akü Entegreli Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V · Bluetooth)](https://www.gespaenerji.com/webesten-akulu-dizel-isitici.html)
+
+Elektrik olmayan kamp alanı, çadır, karavan, tekne ve bağ evi — dahili aküyle prizsiz
+
+**₺12.900**≈ $262
+
+💰 Havale/EFT ile: **₺12.500**
+
+KDV dahil · kargo ₺500
+
+### [WEBESTEN Gold Akü Entegreli Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V · Bluetooth)](https://www.gespaenerji.com/webesten-gold-akulu-dizel-isitici.html)
+
+Elektrik olmayan kamp alanı, çadır, karavan, tekne ve bağ evi — Gold gövdeli akülü model
+
+**₺15.800**≈ $321
+
+💰 Havale/EFT ile: **₺15.350**
+
+KDV dahil · kargo ₺500
+
 ### [MS Teknik BOOST MPPT 24-72 V Şarj Kontrol Cihazı](https://www.gespaenerji.com/elektrikli-arac-donusum.html)
 
 Golf aracı, hizmet aracı ve elektrikli platformlar
