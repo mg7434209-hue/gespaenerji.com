@@ -327,9 +327,9 @@ window.GESPA.config = {
   // "Tümü" ve teknik kategoride görünür).
   shopScenarios: [
     { id: "bagevi", icon: "🏡", label: "Bağ evi & kamp", hint: "Şebekesiz küçük ev",
-      ids: ["kit-285w", "kit-2x540w", "lexron-guc-1200w", "unv-trek-pro-2500", "webesten-dc-jenerator-12v", "webesten-dc-jenerator-24v", "webesten-dc-jenerator-48v", "panel-160w", "panel-50w", "panel-240w", "panel-360w", "lexron-pwm-20a", "lexron-pwm-30a", "lexron-pwm-40a", "lexron-pwm-60a", "lexron-mppt-20a", "lexron-mppt-30a", "lexron-mppt-40a", "hero-led-ampul-10w", "kablo-solar-5m", "mc4-set"] },
+      ids: ["kit-285w", "kit-2x540w", "lexron-guc-1200w", "unv-trek-pro-2500", "webesten-dc-jenerator-12v", "webesten-dc-jenerator-24v", "webesten-dc-jenerator-48v", "webesten-dizel-isitici-canta", "webesten-dizel-isitici-akulu", "webesten-dizel-isitici-gold", "panel-160w", "panel-50w", "panel-240w", "panel-360w", "lexron-pwm-20a", "lexron-pwm-30a", "lexron-pwm-40a", "lexron-pwm-60a", "lexron-mppt-20a", "lexron-mppt-30a", "lexron-mppt-40a", "hero-led-ampul-10w", "kablo-solar-5m", "mc4-set"] },
     { id: "karavan", icon: "🚐", label: "Karavan & tekne", hint: "12/24 V mobil sistem",
-      ids: ["lexron-guc-1200w", "unv-trek-pro-2500", "webesten-dc-jenerator-12v", "webesten-dc-jenerator-24v", "panel-160w", "havensis-dcdc-1224-30", "havensis-dcdc-1224-40", "havensis-dcdc-1224b-40", "havensis-dcdc-2448", "panel-50w", "panel-240w", "hero-led-ampul-10w", "lexron-mppt-20a", "lexron-pwm-20a", "kablo-solar-5m", "mc4-set"] },
+      ids: ["lexron-guc-1200w", "unv-trek-pro-2500", "webesten-dc-jenerator-12v", "webesten-dc-jenerator-24v", "webesten-dizel-isitici-canta", "webesten-dizel-isitici-akulu", "webesten-dizel-isitici-gold", "panel-160w", "havensis-dcdc-1224-30", "havensis-dcdc-1224-40", "havensis-dcdc-1224b-40", "havensis-dcdc-2448", "panel-50w", "panel-240w", "hero-led-ampul-10w", "lexron-mppt-20a", "lexron-pwm-20a", "kablo-solar-5m", "mc4-set"] },
     { id: "arac", icon: "🛺", label: "Elektrikli araç şarjı", hint: "Triportör, golf, mini araç",
       ids: ["set-yolcu", "set-kargo", "set-golf", "set-mini", "boost-mppt", "aku-lifepo4-72v", "panel-240w", "panel-460w", "panel-700w", "kablo-solar-5m", "mc4-set"] },
     { id: "ev", icon: "🏠", label: "Ev & çatı sistemi", hint: "Büyük panel, akü, MPPT",
@@ -433,6 +433,72 @@ window.GESPA.config = {
       name: "WEBESTEN 48 V DC Portatif Jeneratör 1800 W (48 V Akü Doldurur)",
       desc: "48 V akü gruplarını şarj eden DC portatif jeneratör: maks. 1800 W, 48 V DC çıkış, maks. 35 A. Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.",
       features: ["Maks. 1800 W · 48 V DC çıkış · maks. 35 A", "Çalışma gürültüsü 52–58 dB (üretici değeri)", "Manuel çalıştırma · uzaktan kumanda · Bluetooth", "LCD ekran: gerilim, akım, çalışma durumu, uyarılar, enerji verisi", "220 V prizi yoktur; 220 V cihazlar aküden inverter ile çalışır"]
+    },
+
+    // —— WEBESTEN çanta tipi dizel ısıtıcılar (21 Ara 2026; jeneratörlerin hemen ardında) ——
+    // YAKITLA (dizel) çalışan taşınabilir hava ısıtıcıları: EGZOZ DIŞ ORTAMA VERİLİR — güvenlik
+    // cümlesi sayfalarda KALIR (test). group "heat" = "Dizel Isıtıcı": YALNIZ online-satis
+    // kataloğunda (urunler.html GROUPS'ta YOK); etiket main.js groupLabel, adres CAT_SLUG
+    // "dizel-isitici", FIT kutusu build.js FIT.heat.
+    // Değerler YALNIZ üreticinin üç ürün sayfasından (webesten.com/urun/…, 21 Ara 2026); sayfaları
+    // tools/urun-sayfalar.py üretir (webesten_heater()). sku = üreticinin ürün kodu.
+    // ÜRETİCİ SAYFALARINDAKİ ÇELİŞKİLER — değer YAZILMADI ya da iki hâli birlikte yazıldı:
+    //  · Çanta tipi: model adı "5.5kW", bir tabloda "2kW - 8kW", ikinci tabloda "2kW - 5kW"
+    //    → ısıtma gücü YAZILMAZ ("bize yazın").
+    //  · Akülü: tabloda çalışma voltajı "12V / 220V (Tek Cihazda 3 Özellik)", ürün adı ve
+    //    açıklamada 12V - 24V - 220V → teknik tabloda İKİSİ de yazılı, 24 V için teyit notu.
+    //    Tabloda ölçü 29 / 37 / 25 cm, galeri görselinde 26 × 25 × 40 cm → ölçü YAZILMAZ.
+    //    Tabloda renk "Antrasit Gri", fotoğraflar turkuaz → renk YAZILMAZ.
+    //  · Gold: sayfa akülü modelin açıklamasını AYNEN kullanıyor, teknik tablo YOK. Gold'a
+    //    özgü: ad, kod, görseller, ölçü 46 × 21 × 32 cm. Depo, tüketim, ısıtma gücü, elektrik
+    //    tüketimi YAZILMAZ. Açıklamadaki akü süresi (6–40 saat) "açıklama akülü modelle ortak"
+    //    notuyla aktarılır.
+    // YAZILMAZ: "Türkiye'nin 1 numaralı…", "üstün", "benzersiz", "sessiz", "minimum ses /
+    // maksimum verim" (rakamsız iddia); üreticinin "kapalı iç mekanlar" kullanım maddesi
+    // (egzoz kuralıyla çelişir). Üreticinin telefonu/adresi ve üstü çizili fiyatları KONMAZ.
+    // FİYAT (işletme: "site fiyatlarını gir", 21 Ara 2026) = üretici sitesi fiyatı, LİSTE:
+    // ₺8.500 / ₺13.500 / ₺16.500. price = ₺ ÷ 51,4406 (21 Ara 2026 uygulanan kur, TCMB).
+    // Havale/EFT site geneli %3 (discountPct YOK) → ₺8.250 / ₺13.100 / ₺16.000 @ 51,4406.
+    // (@ 49,2 taban kurda liste ₺8.150 / ₺12.900 / ₺15.800.) oldPrice / kampanya YOK.
+    // GARANTİ: üç sayfa da "2 yıl" beyan eder (Gold'da akülü modelle ortak açıklamada).
+    // KARGO: ağırlık üretici sayfalarında YOK → VARSAYIM (işletme teyit edecek): aküsüz model
+    // "istasyon" (₺400, benzer ölçüde taşınabilir kutu), akülü modeller "aku" (₺500, içinde
+    // LiFePO₄ akü var). shipDays "1–3": jeneratörlerle aynı tedarik düzeni.
+    {
+      id: "webesten-dizel-isitici-canta", ship: "istasyon", icon: "🔥", tag: "Dizel Isıtıcı", group: "heat",
+      url: "webesten-canta-tipi-dizel-isitici.html", sku: "ÇANTA1",
+      brand: "WEBESTEN", warranty: "2 yıl", shipDays: "1–3",
+      img: "assets/img/products/webesten-dizel-isitici-canta.webp",
+      price: 165.24, currency: "USD",                       // ₺8.500 liste / havale ₺8.250 @ 51,4406
+      chips: ["🔌 12 V · 24 V · 220 V", "⛽ 5 L yakıt deposu", "📱 Bluetooth + kumanda"],
+      for: "Karavan, çadır, tekne, araç kabini ve bağ evi — 12/24 V araç aküsü ya da 220 V prizle",
+      name: "WEBESTEN Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V)",
+      desc: "Dizel yakıtla çalışan taşınabilir çanta tipi hava ısıtıcısı. 12 V / 24 V araç aküsünden ya da 220 V prizden beslenir; dahili aküsü yoktur. 5 litre yakıt deposu; Bluetooth, dijital panel ve uzaktan kumanda. Egzoz mutlaka dış ortama verilmelidir.",
+      features: ["Çalışma voltajı 12 V / 24 V / 220 V · dahili aküsü yoktur", "5 litre yakıt deposu", "Yakıt tüketimi (üretici değeri): düşük kademede 1 litre ile 5–6 saat · yüksek kademede saatte 0,3–0,5 litre", "Bluetooth + dijital panel + uzaktan kumanda", "Yakıtla çalışır: egzoz dış ortama verilmelidir"]
+    },
+    {
+      id: "webesten-dizel-isitici-akulu", ship: "aku", icon: "🔥", tag: "Dizel Isıtıcı", group: "heat",
+      url: "webesten-akulu-dizel-isitici.html", sku: "AKÜ01",
+      brand: "WEBESTEN", warranty: "2 yıl", shipDays: "1–3",
+      img: "assets/img/products/webesten-dizel-isitici-akulu.webp",
+      price: 262.44, currency: "USD",                       // ₺13.500 liste / havale ₺13.100 @ 51,4406
+      chips: ["🔋 Dahili LiFePO₄ akü", "⏱️ Aküyle 6–40 saat (üretici)", "⛽ 3 L yakıt deposu"],
+      for: "Elektrik olmayan kamp alanı, çadır, karavan, tekne ve bağ evi — dahili aküyle prizsiz",
+      name: "WEBESTEN Akü Entegreli Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V · Bluetooth)",
+      desc: "Dizel yakıtla çalışan, dahili aküsü olan taşınabilir çanta tipi hava ısıtıcısı: priz ya da araç aküsü olmadan çalışır (üretici değeri: en yüksek kademede 6, en düşük kademede 40 saate kadar). 3 litre yakıt deposu, Bluetooth. Egzoz mutlaka dış ortama verilmelidir.",
+      features: ["Dahili akü: priz ya da araç aküsü olmadan çalışır", "Aküyle çalışma (üretici değeri): en yüksek kademede 6, en düşük kademede 40 saate kadar", "3 litre yakıt deposu · düşük kademede 1 litre ile 5–6 saat (üretici değeri)", "İlk kullanımdan önce 8 saat şarj edilmelidir", "Yakıtla çalışır: egzoz dış ortama verilmelidir"]
+    },
+    {
+      id: "webesten-dizel-isitici-gold", ship: "aku", icon: "🔥", tag: "Dizel Isıtıcı", group: "heat",
+      url: "webesten-gold-akulu-dizel-isitici.html", sku: "GOLDAKÜ",
+      brand: "WEBESTEN", warranty: "2 yıl", shipDays: "1–3",
+      img: "assets/img/products/webesten-dizel-isitici-gold.webp",
+      price: 320.76, currency: "USD",                       // ₺16.500 liste / havale ₺16.000 @ 51,4406
+      chips: ["🔋 Dahili akü", "📐 46 × 21 × 32 cm", "📱 Bluetooth"],
+      for: "Elektrik olmayan kamp alanı, çadır, karavan, tekne ve bağ evi — Gold gövdeli akülü model",
+      name: "WEBESTEN Gold Akü Entegreli Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V · Bluetooth)",
+      desc: "Dizel yakıtla çalışan, dahili aküsü olan çanta tipi hava ısıtıcısının Gold gövdeli modeli: priz ya da araç aküsü olmadan çalışır. Üretici ölçüsü 46 × 21 × 32 cm; Bluetooth. Egzoz mutlaka dış ortama verilmelidir.",
+      features: ["Dahili akü: priz ya da araç aküsü olmadan çalışır", "Ölçü (üretici): 46 × 21 × 32 cm", "Bluetooth + dijital panel + uzaktan kumanda", "İlk kullanımdan önce 8 saat şarj edilmelidir", "Yakıtla çalışır: egzoz dış ortama verilmelidir"]
     },
 
     // —— Elektrikli araç dönüşümü —— tekil cihaz (panel ve akü ürüne dahil değildir)

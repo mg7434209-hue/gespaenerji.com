@@ -419,6 +419,34 @@ Fuel type, tank capacity, consumption, running time and weight are not in the ma
 
 [Go to page →](https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html)
 
+## Portable diesel heater — with and without battery (WEBESTEN)
+
+### Does it work without electricity?
+
+Yes. With its built-in battery it runs without a socket or vehicle battery; the manufacturer's value is up to 6 hours on the highest and 40 hours on the lowest setting, depending on conditions of use and external factors. Plugged into the vehicle's cigarette-lighter socket or a mains socket it both runs and charges its battery.
+
+### Which fuel does it use?
+
+Diesel fuel. The fuel tank holds 3 litres.
+
+### How much fuel does it use?
+
+Manufacturer's value: 5–6 hours per litre on the low setting, 2–3 hours per litre on the high setting. Actual consumption varies with conditions of use.
+
+### Can it be used indoors?
+
+Only with the exhaust led outdoors. This unit heats by burning fuel: the exhaust must be led outdoors. Never run it in an enclosed space unless the exhaust is routed outside; keep the unit and the exhaust pipe away from flammable materials.
+
+### Is there a warranty?
+
+Yes. The manufacturer states a 2-year warranty on the product page.
+
+### What should I do before first use?
+
+Before first use the unit must be left on charge for 8 hours (manufacturer's instruction).
+
+[Go to page →](https://www.gespaenerji.com/en/webesten-akulu-dizel-isitici.html)
+
 ## PV solar water heater
 
 ### Is there hot water when there's no sun?

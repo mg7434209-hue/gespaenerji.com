@@ -180,6 +180,26 @@ JOBS = [
      "crop": (0, 0, 800, 800), "canvas": (880, 660), "pad": 0, "quality": 86},
     {"src": "webesten-dc-jenerator-12v-kontrol-isletme.png", "out": "webesten-dc-jenerator-12v-kontrol.webp",
      "crop": (0, 0, 1009, 821), "canvas": (880, 660), "pad": 0, "quality": 86},
+    # WEBESTEN çanta tipi dizel ısıtıcılar (21 Ara 2026). Kaynak: üreticinin ürün sayfası
+    # görselleri (webesten.com/urun/...). WEBESTEN GERÇEK MARKADIR: logo SİLİNMEZ.
+    # Akülü model ana foto: alt kenardaki kamera tarih damgası kırpılır (y > 1200).
+    # YAYINLANMAYAN ham görseller (kaynak/ altında durur):
+    #   -akulu-5-olcu.jpeg → "Parking heater 26 × 25 × 40 cm" çizimi üreticinin kendi
+    #                         tablosundaki ölçüyle (29 / 37 / 25 cm) ÇELİŞİYOR;
+    #   -gold-2.jpeg       → sağ alt köşesinde "豆包AI生成" (yapay zekâ üretimi) damgası var;
+    #                         damga kırpılıp gerçek fotoğraf gibi sunulmaz, görsel yayınlanmaz.
+    {"src": "webesten-dizel-isitici-canta.webp", "out": "webesten-dizel-isitici-canta.webp",
+     "crop": (0, 0, 720, 720), "canvas": (880, 660), "pad": 0, "quality": 86},
+    {"src": "webesten-dizel-isitici-akulu-2.jpeg", "out": "webesten-dizel-isitici-akulu.webp",
+     "crop": (0, 0, 1280, 1200), "canvas": (880, 660), "pad": 0, "quality": 86},
+    {"src": "webesten-dizel-isitici-akulu-3.jpeg", "out": "webesten-dizel-isitici-akulu-depo.webp",
+     "crop": (0, 0, 1280, 1280), "canvas": (880, 660), "pad": 0, "quality": 86},
+    {"src": "webesten-dizel-isitici-akulu-1.jpeg", "out": "webesten-dizel-isitici-akulu-on.webp",
+     "crop": (0, 0, 1280, 1280), "canvas": (880, 660), "pad": 0, "quality": 86},
+    {"src": "webesten-dizel-isitici-akulu-4.jpeg", "out": "webesten-dizel-isitici-akulu-yan.webp",
+     "crop": (0, 0, 1280, 1280), "canvas": (880, 660), "pad": 0, "quality": 86},
+    {"src": "webesten-dizel-isitici-gold-1.jpeg", "out": "webesten-dizel-isitici-gold.webp",
+     "crop": (0, 0, 1254, 1254), "canvas": (880, 660), "pad": 0, "quality": 86},
 ]
 
 

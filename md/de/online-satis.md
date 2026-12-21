@@ -61,6 +61,36 @@ Inkl. MwSt. · Versand ₺700
 
 Inkl. MwSt. · Versand ₺700
 
+### [WEBESTEN Tragbare Dieselheizung (12 V / 24 V / 220 V)](https://www.gespaenerji.com/de/webesten-canta-tipi-dizel-isitici.html)
+
+Wohnmobil, Zelt, Boot, Fahrerkabine und Ferienhaus — mit 12/24-V-Fahrzeugbatterie oder 220-V-Steckdose
+
+**₺8.150**≈ $165
+
+💰 Per Überweisung: **₺7.900**
+
+Inkl. MwSt. · Versand ₺400
+
+### [WEBESTEN Tragbare Dieselheizung mit eingebautem Akku (12 V / 24 V / 220 V · Bluetooth)](https://www.gespaenerji.com/de/webesten-akulu-dizel-isitici.html)
+
+Campingplatz ohne Strom, Zelt, Wohnmobil, Boot und Ferienhaus — ohne Steckdose mit eingebautem Akku
+
+**₺12.900**≈ $262
+
+💰 Per Überweisung: **₺12.500**
+
+Inkl. MwSt. · Versand ₺500
+
+### [WEBESTEN Gold Tragbare Dieselheizung mit eingebautem Akku (12 V / 24 V / 220 V · Bluetooth)](https://www.gespaenerji.com/de/webesten-gold-akulu-dizel-isitici.html)
+
+Campingplatz ohne Strom, Zelt, Wohnmobil, Boot und Ferienhaus — das Gold-Modell mit Akku
+
+**₺15.800**≈ $321
+
+💰 Per Überweisung: **₺15.350**
+
+Inkl. MwSt. · Versand ₺500
+
 ### [MS Teknik BOOST MPPT 24-72 V Laderegler](https://www.gespaenerji.com/de/elektrikli-arac-donusum.html)
 
 Golfwagen, Servicefahrzeuge und elektrische Plattformen

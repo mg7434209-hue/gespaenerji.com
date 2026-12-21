@@ -44,6 +44,7 @@ const PAGES = [
   "panel-50w.html", "panel-160w.html", "panel-240w.html", "panel-360w.html", "panel-460w.html", "panel-arcelik-540w.html", "panel-lexron-655w.html", "panel-700w.html",
   "aku-titanx-51v-102ah.html", "lexron-guc-istasyonu-1200w.html", "kablo-solar-5m.html", "mc4-set.html",
   "webesten-12v-dc-jenerator.html", "webesten-24v-dc-jenerator.html", "webesten-48v-dc-jenerator.html",
+  "webesten-canta-tipi-dizel-isitici.html", "webesten-akulu-dizel-isitici.html", "webesten-gold-akulu-dizel-isitici.html",
   "hero-led-ampul-10w.html", "hero-led-solar-sokak-100w.html",
   "hero-led-aplik-50w.html", "hero-led-bahce-50w.html", "hero-led-solar-sokak-200w.html", "hero-led-solar-sokak-600w.html",
   "sepet.html"   // noindex; sitemap'e girmez (NOSITEMAP)
@@ -307,6 +308,30 @@ const META = {
           d: "WEBESTEN 48 V DC-Stromerzeuger: lädt eine 48-V-Batteriebank, max. 1800 W / 35 A, 52–58 dB. DC-Ausgang, keine 220-V-Steckdose; mit Wechselrichter." },
     ru: { t: "DC-генератор 48 В (заряд АКБ) WEBESTEN 1800 Вт | GESPA",
           d: "Портативный DC-генератор WEBESTEN 48 В: заряжает АКБ 48 В, макс. 1800 Вт / 35 А, 52–58 дБ. Выход DC, розетки 220 В нет; используется с инвертором." }
+  },
+  "webesten-canta-tipi-dizel-isitici.html": {
+    en: { t: "Portable Diesel Heater 12/24/220V WEBESTEN | GESPA",
+          d: "WEBESTEN portable diesel air heater: runs from a 12/24 V vehicle battery or a 220 V socket, 5 L tank, Bluetooth and remote. Exhaust must be led outdoors." },
+    de: { t: "Tragbare Dieselheizung 12/24/220V WEBESTEN | GESPA",
+          d: "Tragbare WEBESTEN-Diesel-Luftheizung: läuft an 12/24-V-Fahrzeugbatterie oder 220-V-Steckdose, 5-L-Tank, Bluetooth, Fernbedienung. Abgas ins Freie führen." },
+    ru: { t: "Переносной дизельный обогреватель WEBESTEN | GESPA",
+          d: "Переносной дизельный воздушный обогреватель WEBESTEN: питание от АКБ авто 12/24 В или розетки 220 В, бак 5 л, Bluetooth и пульт. Выхлоп выводится наружу." }
+  },
+  "webesten-akulu-dizel-isitici.html": {
+    en: { t: "Battery Diesel Heater (Portable) WEBESTEN | GESPA",
+          d: "WEBESTEN portable diesel heater with built-in battery: runs without a socket (maker: 6–40 h), 3 L tank, Bluetooth. Exhaust must be led outdoors." },
+    de: { t: "Dieselheizung mit Akku (tragbar) WEBESTEN | GESPA",
+          d: "Tragbare WEBESTEN-Dieselheizung mit eingebautem Akku: läuft ohne Steckdose (Hersteller: 6–40 h), 3-L-Tank, Bluetooth. Abgas ins Freie führen." },
+    ru: { t: "Дизельный обогреватель с АКБ WEBESTEN | GESPA",
+          d: "Переносной дизельный обогреватель WEBESTEN со встроенным АКБ: работает без розетки (производитель: 6–40 ч), бак 3 л, Bluetooth. Выхлоп — наружу." }
+  },
+  "webesten-gold-akulu-dizel-isitici.html": {
+    en: { t: "Gold Battery Diesel Heater WEBESTEN | GESPA",
+          d: "WEBESTEN Gold portable diesel heater with built-in battery: runs without a socket, 46 × 21 × 32 cm, Bluetooth. Exhaust must be led outdoors." },
+    de: { t: "Gold-Dieselheizung mit Akku WEBESTEN | GESPA",
+          d: "Tragbare WEBESTEN-Gold-Dieselheizung mit eingebautem Akku: läuft ohne Steckdose, 46 × 21 × 32 cm, Bluetooth. Abgas ins Freie führen." },
+    ru: { t: "Дизельный обогреватель Gold с АКБ WEBESTEN | GESPA",
+          d: "Переносной дизельный обогреватель WEBESTEN Gold со встроенным АКБ: работает без розетки, 46 × 21 × 32 см, Bluetooth. Выхлоп выводится наружу." }
   },
   "lexron-guc-istasyonu-1200w.html": {
     en: { t: "Lexron 1200 W Portable Power Station | GESPA",
@@ -671,6 +696,9 @@ const FIT = {
   // DC jeneratör (WEBESTEN): aküyü şarj eder, 220 V prizi yoktur — güç istasyonu metni UYMAZ.
   jenerator: [["Akü bankası modelin gerilimiyle aynı olan karavan, tekne ve bağ evi", "Güneşin yetmediği zamanlarda off-grid sistemin yedek akü şarjı", "Açık havada çalıştırılabilecek yerler"],
               ["Doğrudan 220 V cihaz çalıştırmak (çıkış DC'dir, inverter gerekir)", "Kapalı alanda çalıştırmak (egzoz gazı)", "Modelden farklı gerilimli akü bankası"]],
+  // Dizel ısıtıcı (WEBESTEN, group "heat"): yakıtla çalışır, egzoz dış ortama verilir.
+  heat: [["Karavan, çadır, tekne, araç kabini ve bağ evi", "Egzozun dış ortama verilebildiği yerler", "12/24 V araç aküsü ya da 220 V priz olan yerler; akülü modeller prizsiz de çalışır"],
+         ["Egzozu dışarı verilmeden kapalı alanda kullanım", "Yanıcı maddelerin yakınında kullanım", "Elektrik bağlantısı olmayan yerde aküsüz model (harici besleme ister)"]],
   offgrid: [["Bağ evi, kamp ve karavanda TV, aydınlatma ve şarj", "Şebekenin olmadığı yerler", "Tak-çalıştır kurulum isteyenler"],
             ["Klima, fırın gibi yüksek güçlü cihazlar", "Şebekeye satış (on-grid) amacı", "Teknik tablodaki kapasitenin üstünde günlük tüketim"]],
 };
@@ -2174,6 +2202,7 @@ const PRIORITY = {
   "hakkimizda.html": "0.6", "iletisim.html": "0.8",
   "elektrikli-arac-donusum.html": "0.8", "unv-trek-pro-2500.html": "0.8", "lexron-guc-istasyonu-1200w.html": "0.8",
   "webesten-12v-dc-jenerator.html": "0.8", "webesten-24v-dc-jenerator.html": "0.8", "webesten-48v-dc-jenerator.html": "0.8",
+  "webesten-canta-tipi-dizel-isitici.html": "0.8", "webesten-akulu-dizel-isitici.html": "0.8", "webesten-gold-akulu-dizel-isitici.html": "0.8",
   "kvkk.html": "0.3", "gizlilik.html": "0.3", "cerez-politikasi.html": "0.3",
   "mesafeli-satis-sozlesmesi.html": "0.4", "iade-teslimat.html": "0.4",
   "sss.html": "0.7", "sozluk.html": "0.6", "gunes-paneli-kacak-elektrik-cezasi.html": "0.7",
@@ -2204,6 +2233,7 @@ const LLMS_GROUPS = [
     "lexron-pwm-20a.html", "lexron-pwm-30a.html", "lexron-pwm-40a.html", "lexron-pwm-60a.html", "lexron-mppt-20a.html", "lexron-mppt-30a.html", "lexron-mppt-40a.html", "lexron-mppt-80a-hv.html",
     "panel-50w.html", "panel-160w.html", "panel-240w.html", "panel-360w.html", "panel-460w.html", "panel-arcelik-540w.html", "panel-lexron-655w.html", "panel-700w.html", "aku-titanx-51v-102ah.html", "lexron-guc-istasyonu-1200w.html", "kablo-solar-5m.html", "mc4-set.html",
     "webesten-12v-dc-jenerator.html", "webesten-24v-dc-jenerator.html", "webesten-48v-dc-jenerator.html",
+    "webesten-canta-tipi-dizel-isitici.html", "webesten-akulu-dizel-isitici.html", "webesten-gold-akulu-dizel-isitici.html",
     "hero-led-ampul-10w.html", "hero-led-solar-sokak-100w.html",
     "hero-led-aplik-50w.html", "hero-led-bahce-50w.html", "hero-led-solar-sokak-200w.html", "hero-led-solar-sokak-600w.html",
     "su-isitici.html", "toptan.html"]],

@@ -655,6 +655,79 @@ const RECEIPT_TEST_SECRET='test-dekont-anahtari';
  // rate text is rounded, the computation keeps the decimal
  {const mj=fs.readFileSync(path.join(root,'assets/main.js'),'utf8'),bj=fs.readFileSync(path.join(root,'build.js'),'utf8');
   assert.ok(/function pctTxt\(x\) \{ return Math\.round\(x\); \}/.test(mj)&&/function pctTxt\(x\) \{ return Math\.round\(x\); \}/.test(bj),'one rounding rule for the rate text');}}
+// WEBESTEN portable diesel air heaters (21 Dec 2026): third-party brand, catalog-only group "heat" ("Dizel Isıtıcı"),
+// manufacturer-site list prices ₺8.500 / ₺13.500 / ₺16.500 at the applied rate of 21 Dec 2026 (site-wide havale rate,
+// no reference price), own dispatch time 1–3 business days. Fuel-burning: the exhaust-outdoors safety sentence stays
+// on every page. Values come only from the manufacturer's pages; where those contradict themselves the value is
+// left out (heating power of the plain model, dimensions of the battery model) and the Gold page gets no value
+// its own page does not state.
+{const sbh={window:{}};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),sbh);const C=sbh.window.GESPA.config;
+ const kurH=require(path.join(root,'kur.js'));
+ const list=(p,r)=>kurH.tlRound(p.price*r),hav=(p,r)=>{const l=list(p,r);return Math.min(l,Math.round(l*(100-C.cartDiscountPct)/100/50)*50);};
+ const HT=[['webesten-dizel-isitici-canta','webesten-canta-tipi-dizel-isitici.html','istasyon','ÇANTA1',8500,8250],
+           ['webesten-dizel-isitici-akulu','webesten-akulu-dizel-isitici.html','aku','AKÜ01',13500,13100],
+           ['webesten-dizel-isitici-gold','webesten-gold-akulu-dizel-isitici.html','aku','GOLDAKÜ',16500,16000]];
+ const forbidden=/1 numaralı|benzersiz|üstün|en iyi fiyat|minimum ses|maksimum (ısı )?verim|sessiz|tam mobilite|kapalı iç mekan|anında teslim|aynı gün kargo|\d[.,]\d{3},00 TL/i;
+ const supplier=/0546|908 ?44 ?14|Nuhkuyusu|webestenkurumsal|Üsküdar/;
+ const SAFE='Bu cihaz yakıt yakarak ısıtır: egzoz mutlaka dış ortama verilmelidir. Egzozu dışarı verilmeden kapalı alanda asla çalıştırmayın; cihazı ve egzoz borusunu yanıcı maddelerden uzak tutun.';
+ const ids=C.packages.map(x=>x.id);
+ assert.equal(ids.slice(ids.indexOf('webesten-dc-jenerator-48v')+1,ids.indexOf('webesten-dc-jenerator-48v')+4).join(),HT.map(x=>x[0]).join(),'heaters sit right after the generators');
+ for(const [id,file,ship,sku,L,Hv] of HT){
+  const p=C.packages.find(x=>x.id===id);assert.ok(p,id+': in config.packages');
+  assert.equal(p.brand,'WEBESTEN',id+': brand');assert.equal(p.ship,ship,id+': shipping class');assert.ok(C.commerce.shipping.classes[p.ship],id+': shipping class exists');
+  assert.equal(p.group,'heat',id+': group');assert.equal(p.currency,'USD',id+': USD price');assert.equal(p.url,file,id+': url');assert.equal(p.sku,sku,id+': manufacturer product code');
+  assert.equal(p.shipDays,'1–3',id+': own dispatch time');assert.equal(p.warranty,'2 yıl',id+': manufacturer-stated warranty');
+  assert.ok(p.oldPrice==null&&p.discountPct==null&&!p.noCartDiscount&&!p.bulk&&!('stock' in p),id+': no reference price, own rate, campaign or stock count');
+  // owner's price = manufacturer-site list price at the applied rate of 21 Dec 2026; the static build uses config.usdTry
+  assert.equal(list(p,51.4406),L,id+': list at 51,4406');assert.equal(hav(p,51.4406),Hv,id+': havale at 51,4406');
+  const h=fs.readFileSync(path.join(root,file),'utf8'),nf=x=>x.toLocaleString('tr-TR');
+  assert.ok(h.includes('data-pkg-price>₺'+nf(list(p,C.usdTry))+'<')&&h.includes('data-pkg-havale>₺'+nf(hav(p,C.usdTry))+'<'),file+': static list/havale = formula at usdTry');
+  const title=h.match(/<title>([\s\S]*?)<\/title>/)[1],desc=h.match(/<meta name="description" content="([^"]*)"/)[1];
+  assert.ok(title.length<=60&&desc.length<=160&&title.slice(0,32).includes("Dizel Isıtıcı"),file+': title ≤60 / description ≤160, search phrase first');
+  const ld=[...h.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(x=>x['@type']==='Product');
+  assert.equal(ld.brand.name,'WEBESTEN',file+': Product brand');assert.ok(!ld.aggregateRating&&!ld.review,file+': no rating or review in schema');
+  assert.equal(ld.offers.availability,'https://schema.org/InStock',file+': InStock');assert.equal(ld.offers.warranty.durationOfWarranty.value,2,file+': 2-year warranty in schema');
+  assert.deepEqual([ld.offers.shippingDetails.deliveryTime.handlingTime.minValue,ld.offers.shippingDetails.deliveryTime.handlingTime.maxValue],[1,3],file+': handlingTime 1–3');
+  const body=h.slice(h.indexOf('<main'),h.indexOf('</main>'));
+  assert.ok(!forbidden.test(body),file+': forbidden claim');assert.ok(!supplier.test(h),file+': supplier contact details');
+  assert.ok(body.includes(SAFE)&&/<div class="art-note crit[^"]*" id="guvenlik">/.test(body)&&body.includes('<li>Cihazı ve egzoz borusunu yanıcı maddelerden uzak tutun.</li>'),file+': exhaust-outdoors safety sentence and box');
+  assert.ok(body.includes('<b id="shipDays">1–3</b>')&&body.includes('<span>1–3 iş günü içinde kargoya verilir</span>')&&body.includes('Garanti: <b>2 yıl</b>'),file+': dispatch 1–3 business days and warranty row');
+  // comparison table of the three models on every page: this model highlighted, the other two linked
+  assert.ok(/<table class="spec-table cmp-table">/.test(body),file+': comparison table');
+  assert.equal((body.match(/<tr class="is-cur">/g)||[]).length,1,file+': comparison table highlights this model');
+  for(const [,f2] of HT)if(f2!==file)assert.ok(body.includes('<td><a href="'+f2+'">'),file+': comparison links '+f2);
+  const spec=body.slice(body.indexOf('<table class="spec-table">'),body.indexOf('</table>',body.indexOf('<table class="spec-table">')));
+  const bat=id!=='webesten-dizel-isitici-canta';
+  assert.equal(body.includes('id="aku-bakimi"'),bat,file+': battery care box only on battery models');
+  if(bat)assert.ok(body.includes('İlk kullanımdan önce cihaz mutlaka 8 saat şarjda kalmalıdır (üretici talimatı).')&&body.includes('yaklaşık %80 dolulukta saklayın')&&body.includes('İki–üç ayda bir kontrol edin'),file+': first-charge and off-season battery care as stated by the manufacturer');
+  else assert.ok(/dahili aküsü yoktur/.test(body)&&!/8 saat şarj/.test(body),file+': plain model needs external power, no battery instructions');
+  if(id.endsWith('-canta')){
+   assert.ok(spec.includes('<td>12 V / 24 V / 220 V</td>')&&spec.includes('<td>5 litre</td>')&&spec.includes('saatte 0,3–0,5 litre')&&spec.includes('Uzunluk 29 cm · genişlik 37 cm · en 25 cm'),file+': manufacturer table values');
+   assert.ok(!/\d ?kW/.test(body),file+': contradictory heating power is left out');}
+  if(id.endsWith('-akulu')){
+   assert.ok(spec.includes('“12V / 220V (Tek Cihazda 3 Özellik)”')&&spec.includes('<td>3 litre</td>')&&spec.includes('<td>2 kW / 5 kW</td>')&&spec.includes('12 V 30 Ah LiFePO₄')&&spec.includes('En düşük kademede 40 saat · en yüksek kademede 6 saat'),file+': manufacturer table values, both voltage statements');
+   assert.ok(!/\d ?cm/.test(spec)&&!/Antrasit/.test(body),file+': contradictory dimensions and colour are left out');}
+  if(id.endsWith('-gold')){
+   assert.ok(spec.includes('Uzunluk 46 cm · genişlik 21 cm · yükseklik 32 cm')&&spec.includes('Üreticinin Gold sayfasında belirtilmemiş')&&spec.includes('Bu açıklama akülü modelle ortaktır'),file+': Gold-specific dimensions, shared description flagged');
+   assert.ok(!/\d ?kW|\d litre|\d ?L yakıt|2,5 A/.test(spec)&&!/\d ?kW/.test(body.replace(/<table class="spec-table cmp-table">[\s\S]*?<\/table>/,'')),file+': no tank, consumption or power value attributed to the Gold');}
+  assert.ok(!/webesten-dizel-isitici-(gold-2|akulu-5)/.test(h),file+': AI-watermarked / contradictory manufacturer images are not published');
+  assert.ok(fs.existsSync(path.join(root,p.img)),id+': product image exists');
+  const md=fs.readFileSync(path.join(root,'md',file.replace(/\.html$/,'.md')),'utf8');assert.ok(!forbidden.test(md)&&!supplier.test(md)&&md.includes('egzoz mutlaka dış ortama verilmelidir'),file+': markdown mirror clean, safety kept');
+  for(const lang of ['en','de','ru'])assert.ok(fs.existsSync(path.join(root,lang,file)),lang+'/'+file+': language page');
+ }
+ // no supplier contact details or manufacturer prices in the sources either
+ for(const f of ['assets/config.js','assets/i18n.js','tools/urun-sayfalar.py','llms-full.txt','urunler.xml'])assert.ok(!/0546|908 ?44 ?14|Nuhkuyusu|webestenkurumsal/.test(fs.readFileSync(path.join(root,f),'utf8')),f+': supplier contact details');
+ // catalog-only group: label + published slug in main.js, FIT box in build.js, not in the urunler.html showcase
+ {const mj=fs.readFileSync(path.join(root,'assets/main.js'),'utf8'),bj=fs.readFileSync(path.join(root,'build.js'),'utf8');
+  assert.ok(/heat: L\("Dizel Isıtıcı", "Diesel Heaters", "Dieselheizungen", "[^"]+"\)/.test(mj)&&/heat: "dizel-isitici"/.test(mj),'main.js: heat group label and category slug');
+  assert.ok(/\n  heat: \[\[/.test(bj)&&!/URUNLER_GROUPS = \[[^\]]*"heat"/.test(bj)&&!/id: "heat"/.test(mj)&&!/id: "heat"/.test(bj),'heat: FIT box, not a showcase group');
+  assert.ok(!fs.readFileSync(path.join(root,'urunler.html'),'utf8').includes('webesten-dizel-isitici'),'urunler.html does not list the heaters');
+  const os=fs.readFileSync(path.join(root,'online-satis.html'),'utf8');for(const [,file] of HT)assert.ok(os.includes('href="'+file+'"'),'online-satis static list links '+file);
+  const fitPage=fs.readFileSync(path.join(root,HT[0][1]),'utf8');assert.ok(fitPage.includes('<li>Egzozu dışarı verilmeden kapalı alanda kullanım</li>')&&fitPage.includes('<li>Egzozun dış ortama verilebildiği yerler</li>'),'heater FIT box');}
+ for(const sid of ['bagevi','karavan']){const s=C.shopScenarios.find(x=>x.id===sid).ids,i=s.indexOf('webesten-dizel-isitici-canta');
+  assert.ok(i>0&&/^webesten-dc-jenerator-/.test(s[i-1])&&s[i+1]==='webesten-dizel-isitici-akulu'&&s[i+2]==='webesten-dizel-isitici-gold',sid+': heaters in the scenario, after the generators');}
+ const lfh=fs.readFileSync(path.join(root,'llms-full.txt'),'utf8');
+ assert.ok(/WEBESTEN Çanta Tipi Dizel Isıtıcı[^\n]*ÇANTA1[^\n]*%3 indirimli[^\n]*kargoya veriliş 1–3 iş günü/.test(lfh),'llms-full: heater line with site-wide rate and own dispatch time');}
 // Card provider (16 Dec 2026, business decision): tami (Garanti BBVA) is the only customer-facing card
 // provider; iyzico stays installed as an invisible fallback. Customer-visible provider text comes from ONE
 // build helper (build.js PAY_TEXT/payText → data-pay elements), the receipt from the token's `prov`.

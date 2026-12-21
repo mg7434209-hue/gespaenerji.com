@@ -90,6 +90,57 @@
       </g:shipping>
     </item>
     <item>
+      <g:id>webesten-dizel-isitici-canta</g:id>
+      <g:title>WEBESTEN Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V)</g:title>
+      <g:description>Dizel yakıtla çalışan taşınabilir çanta tipi hava ısıtıcısı. 12 V / 24 V araç aküsünden ya da 220 V prizden beslenir; dahili aküsü yoktur. 5 litre yakıt deposu; Bluetooth, dijital panel ve uzaktan kumanda. Egzoz mutlaka dış ortama verilmelidir.</g:description>
+      <g:link>https://www.gespaenerji.com/webesten-canta-tipi-dizel-isitici.html</g:link>
+      <g:image_link>https://www.gespaenerji.com/assets/img/products/webesten-dizel-isitici-canta.webp</g:image_link>
+      <g:availability>in stock</g:availability>
+      <g:price>8150.00 TRY</g:price>
+      <g:brand>WEBESTEN</g:brand>
+      <g:condition>new</g:condition>
+      <g:mpn>ÇANTA1</g:mpn>
+      <g:product_type>Dizel Isıtıcı</g:product_type>
+      <g:shipping>
+        <g:country>TR</g:country>
+        <g:price>400.00 TRY</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>webesten-dizel-isitici-akulu</g:id>
+      <g:title>WEBESTEN Akü Entegreli Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V · Bluetooth)</g:title>
+      <g:description>Dizel yakıtla çalışan, dahili aküsü olan taşınabilir çanta tipi hava ısıtıcısı: priz ya da araç aküsü olmadan çalışır (üretici değeri: en yüksek kademede 6, en düşük kademede 40 saate kadar). 3 litre yakıt deposu, Bluetooth. Egzoz mutlaka dış ortama verilmelidir.</g:description>
+      <g:link>https://www.gespaenerji.com/webesten-akulu-dizel-isitici.html</g:link>
+      <g:image_link>https://www.gespaenerji.com/assets/img/products/webesten-dizel-isitici-akulu.webp</g:image_link>
+      <g:availability>in stock</g:availability>
+      <g:price>12900.00 TRY</g:price>
+      <g:brand>WEBESTEN</g:brand>
+      <g:condition>new</g:condition>
+      <g:mpn>AKÜ01</g:mpn>
+      <g:product_type>Dizel Isıtıcı</g:product_type>
+      <g:shipping>
+        <g:country>TR</g:country>
+        <g:price>500.00 TRY</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>webesten-dizel-isitici-gold</g:id>
+      <g:title>WEBESTEN Gold Akü Entegreli Çanta Tipi Dizel Isıtıcı (12 V / 24 V / 220 V · Bluetooth)</g:title>
+      <g:description>Dizel yakıtla çalışan, dahili aküsü olan çanta tipi hava ısıtıcısının Gold gövdeli modeli: priz ya da araç aküsü olmadan çalışır. Üretici ölçüsü 46 × 21 × 32 cm; Bluetooth. Egzoz mutlaka dış ortama verilmelidir.</g:description>
+      <g:link>https://www.gespaenerji.com/webesten-gold-akulu-dizel-isitici.html</g:link>
+      <g:image_link>https://www.gespaenerji.com/assets/img/products/webesten-dizel-isitici-gold.webp</g:image_link>
+      <g:availability>in stock</g:availability>
+      <g:price>15800.00 TRY</g:price>
+      <g:brand>WEBESTEN</g:brand>
+      <g:condition>new</g:condition>
+      <g:mpn>GOLDAKÜ</g:mpn>
+      <g:product_type>Dizel Isıtıcı</g:product_type>
+      <g:shipping>
+        <g:country>TR</g:country>
+        <g:price>500.00 TRY</g:price>
+      </g:shipping>
+    </item>
+    <item>
       <g:id>boost-mppt</g:id>
       <g:title>MS Teknik BOOST MPPT 24-72 V Şarj Kontrol Cihazı</g:title>
       <g:description>Güneş panelinden 24-72 V akü grubuna doğrudan şarj sağlayan MPPT yükseltici (boost) şarj kontrol cihazı. AGM, jel, sulu kurşun-asit ve lityum akülerle uyumlu; Bluetooth ile programlanır. Panel ve akü ürüne dahil değildir.</g:description>

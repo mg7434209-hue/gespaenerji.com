@@ -61,6 +61,36 @@ VAT included · shipping ₺700
 
 VAT included · shipping ₺700
 
+### [WEBESTEN Portable Diesel Heater (12 V / 24 V / 220 V)](https://www.gespaenerji.com/en/webesten-canta-tipi-dizel-isitici.html)
+
+Caravans, tents, boats, vehicle cabs and country houses — with a 12/24 V vehicle battery or a 220 V socket
+
+**₺8.150**≈ $165
+
+💰 By bank transfer: **₺7.900**
+
+VAT included · shipping ₺400
+
+### [WEBESTEN Portable Diesel Heater with Built-in Battery (12 V / 24 V / 220 V · Bluetooth)](https://www.gespaenerji.com/en/webesten-akulu-dizel-isitici.html)
+
+Campsites without power, tents, caravans, boats and country houses — socket-free on the built-in battery
+
+**₺12.900**≈ $262
+
+💰 By bank transfer: **₺12.500**
+
+VAT included · shipping ₺500
+
+### [WEBESTEN Gold Portable Diesel Heater with Built-in Battery (12 V / 24 V / 220 V · Bluetooth)](https://www.gespaenerji.com/en/webesten-gold-akulu-dizel-isitici.html)
+
+Campsites without power, tents, caravans, boats and country houses — the Gold-bodied battery model
+
+**₺15.800**≈ $321
+
+💰 By bank transfer: **₺15.350**
+
+VAT included · shipping ₺500
+
 ### [MS Teknik BOOST MPPT 24-72 V Charge Controller](https://www.gespaenerji.com/en/elektrikli-arac-donusum.html)
 
 Golf carts, service vehicles and electric platforms
