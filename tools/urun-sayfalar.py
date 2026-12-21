@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Paneller, TitanX akü, solar kablo, MC4 ve Hero LED aydınlatma ürün sayfaları (15 sayfa) — TEK KAYNAK.
+"""Paneller, TitanX akü, solar kablo, MC4, Hero LED aydınlatma ve WEBESTEN DC jeneratör ürün sayfaları — TEK KAYNAK.
 
 Kullanım:
   python3 tools/urun-sayfalar.py            DRY-RUN: üretir, denetler, yazmaz
@@ -1279,6 +1279,298 @@ def lighting2(pk, pid):
     return P
 
 
+# ------------------------------------------------------------ WEBESTEN DC jeneratörler (21 Ara 2026)
+# Kaynak: üreticinin ürün sayfaları (webesten.com/urun/…, 21 Ara 2026). YALNIZ şu değerler:
+# maks. güç, çıkış gerilimi, maks. akım, 52–58 dB (mesafe/yük belirtilmemiş), 50 × 30 × 46 cm,
+# manuel/kumanda/Bluetooth, LCD (gerilim, akım, çalışma durumu, uyarılar, enerji verisi),
+# kutu içeriği. YAZILMAZ: yakıt türü, depo, tüketim, çalışma süresi, ağırlık, motor hacmi,
+# garanti süresi, lityum/BMS uyumu, aküye göre otomatik çalışma, 230 V AC çıkış; "ultra sessiz",
+# "uzun ömürlü", "güvenli kullanım" gibi mutlak iddialar (dB yazılır).
+WB_MODELS = [  # id, dosya, gerilim, güç, akım
+    ("webesten-dc-jenerator-12v", "webesten-12v-dc-jenerator.html", 12, 1200, 85),
+    ("webesten-dc-jenerator-24v", "webesten-24v-dc-jenerator.html", 24, 1800, 65),
+    ("webesten-dc-jenerator-48v", "webesten-48v-dc-jenerator.html", 48, 1800, 35),
+]
+KAYNAK["webesten"] = t(
+    "Değerler üreticinin (WEBESTEN) ürün sayfasından alınmıştır. Yakıt türü, depo hacmi, tüketim, çalışma süresi, ağırlık ve garanti süresi üretici bilgisinde yer almıyor; bize yazın, üreticiden teyit edelim.",
+    "Values are taken from the manufacturer's (WEBESTEN) product page. Fuel type, tank capacity, consumption, running time, weight and warranty period are not in the manufacturer's information; write to us and we'll confirm them with the manufacturer.",
+    "Die Werte stammen von der Produktseite des Herstellers (WEBESTEN). Kraftstoffart, Tankinhalt, Verbrauch, Laufzeit, Gewicht und Garantiedauer stehen nicht in den Herstellerangaben; schreiben Sie uns, wir klären sie mit dem Hersteller.",
+    "Значения взяты со страницы товара производителя (WEBESTEN). Вида топлива, объёма бака, расхода, времени работы, веса и срока гарантии в данных производителя нет; напишите нам — уточним у производителя.")
+WB_DC = t("Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.",
+          "The output is DC and charges the battery; it has no 220 V socket. 220 V devices run from your battery through an inverter.",
+          "Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.",
+          "Выход DC, генератор заряжает АКБ; розетки 220 В нет. Приборы на 220 В работают от вашей АКБ через инвертор.")
+WB_SAFE = t("Jeneratörde içten yanmalı motor vardır: egzoz gazı nedeniyle yalnız açık havada çalıştırın, kapalı alanda asla çalıştırmayın.",
+            "The generator has a combustion engine: because of the exhaust gas, run it outdoors only and never in an enclosed space.",
+            "Der Generator hat einen Verbrennungsmotor: wegen der Abgase nur im Freien betreiben, niemals in geschlossenen Räumen.",
+            "У генератора двигатель внутреннего сгорания: из-за выхлопных газов запускайте его только на открытом воздухе и никогда в закрытом помещении.")
+WB_BOX = [t("Jeneratör", "Generator", "Generator", "Генератор"),
+          t("Uzaktan kumanda", "Remote control", "Fernbedienung", "Пульт ДУ"),
+          t("Kullanım kılavuzu", "User manual", "Bedienungsanleitung", "Руководство пользователя"),
+          t("Bağlantı kabloları", "Connection cables", "Anschlusskabel", "Соединительные кабели"),
+          t("Garanti belgesi", "Warranty certificate", "Garantieschein", "Гарантийный талон")]
+WB_BOX_H = t("Kutu içeriği", "Box contents", "Lieferumfang", "Комплектация")
+WB_BOX_SRC = t("Üreticinin kutu içeriği listesi.", "The manufacturer's list of box contents.", "Lieferumfang laut Hersteller.", "Комплектация по данным производителя.")
+WB_BOX_NOTE = t("Fotoğrafta görünen huni, yağ şişesi ve parça poşeti bu listede yer almaz; sipariş öncesi bize sorun, üreticiden teyit edelim.",
+                "The funnel, oil bottle and parts bag visible in the photo are not on this list; ask us before ordering and we'll confirm with the manufacturer.",
+                "Trichter, Ölflasche und Teilebeutel auf dem Foto stehen nicht auf dieser Liste; fragen Sie uns vor der Bestellung, wir klären es mit dem Hersteller.",
+                "Воронки, бутылки масла и пакета с деталями, видимых на фото, в этом списке нет; спросите нас до заказа — уточним у производителя.")
+WB_LCD = t("Gerilim, akım, çalışma durumu, uyarılar ve enerji verisi", "Voltage, current, running state, warnings and energy data",
+           "Spannung, Strom, Betriebszustand, Warnungen und Energiedaten", "Напряжение, ток, режим работы, предупреждения и данные об энергии")
+WB_CTRL = t("Manuel çalıştırma · uzaktan kumanda · Bluetooth", "Manual start · remote control · Bluetooth",
+            "Manueller Start · Fernbedienung · Bluetooth", "Ручной запуск · пульт ДУ · Bluetooth")
+WB_ALT_MAIN = t("WEBESTEN DC portatif jeneratör, uzaktan kumanda ve akü bağlantı kablosuyla",
+                "WEBESTEN DC portable generator with remote control and battery connection cable",
+                "WEBESTEN DC-Stromerzeuger mit Fernbedienung und Batterieanschlusskabel",
+                "Портативный DC-генератор WEBESTEN с пультом ДУ и кабелем подключения АКБ")
+GALLERY["webesten-dc-jenerator-12v"] = [
+    ("assets/img/products/webesten-dc-jenerator-12v-olcu.webp",
+     t("WEBESTEN 12 V DC jeneratör ölçüleri: 50 × 30 × 46 cm", "WEBESTEN 12 V DC generator dimensions: 50 × 30 × 46 cm",
+       "Maße des WEBESTEN 12 V DC-Generators: 50 × 30 × 46 cm", "Размеры DC-генератора WEBESTEN 12 В: 50 × 30 × 46 см")),
+    ("assets/img/products/webesten-dc-jenerator-12v-kontrol.webp",
+     t("Beş kontrol modu: manuel çalıştırma, Bluetooth, uzaktan kumanda, güç göstergesi ve LCD ekran",
+       "Five control modes: manual start, Bluetooth, remote control, power indicator and LCD display",
+       "Fünf Bedienarten: manueller Start, Bluetooth, Fernbedienung, Betriebsanzeige und LCD-Display",
+       "Пять способов управления: ручной запуск, Bluetooth, пульт ДУ, индикатор питания и ЖК-дисплей")),
+]
+
+
+def _v(n):
+    return u("%d V" % n)
+
+
+def webesten_gen(pk, pid):
+    """WEBESTEN DC portatif jeneratör (12/24/48 V) — aküyü şarj eden DC jeneratör."""
+    _, file, V, W, A = next(m for m in WB_MODELS if m[0] == pid)
+    p = pk[pid]
+    vs, ws, as_ = "%d V" % V, "%d W" % W, "%d A" % A
+    ru_v = "%d В" % V
+    sp = [
+        (ROW["marka"], k("WEBESTEN")),
+        (t("Ürün türü", "Product type", "Produkttyp", "Тип изделия"),
+         t("DC portatif jeneratör (akü şarjı)", "DC portable generator (battery charging)", "Tragbarer DC-Stromerzeuger (Akkuladung)", "Портативный DC-генератор (заряд АКБ)")),
+        (t("Maksimum güç", "Maximum power", "Maximale Leistung", "Максимальная мощность"), u(ws)),
+        (t("Çıkış gerilimi", "Output voltage", "Ausgangsspannung", "Выходное напряжение"), u(vs + " DC")),
+        (t("Maksimum akım", "Maximum current", "Maximaler Strom", "Максимальный ток"), u(as_)),
+        (t("220 V priz", "220 V socket", "220-V-Steckdose", "Розетка 220 В"),
+         t("Yok — 220 V cihazlar aküden inverter ile çalışır", "None — 220 V devices run from the battery through an inverter",
+           "Keine — 220-V-Geräte laufen über einen Wechselrichter an der Batterie", "Нет — приборы на 220 В работают от АКБ через инвертор")),
+        (t("Çalışma gürültüsü", "Operating noise", "Betriebsgeräusch", "Уровень шума"),
+         t("52–58 dB (üretici değeri; ölçüm mesafesi ve yük belirtilmemiş)", "52–58 dB (manufacturer's value; measuring distance and load not stated)",
+           "52–58 dB (Herstellerangabe; Messabstand und Last nicht angegeben)", "52–58 дБ (данные производителя; расстояние и нагрузка при измерении не указаны)")),
+        (t("Kontrol", "Control", "Bedienung", "Управление"), WB_CTRL),
+        (t("Ekran", "Display", "Display", "Дисплей"),
+         t("LCD — gerilim, akım, çalışma durumu, uyarılar, enerji verisi", "LCD — voltage, current, running state, warnings, energy data",
+           "LCD — Spannung, Strom, Betriebszustand, Warnungen, Energiedaten", "ЖК — напряжение, ток, режим работы, предупреждения, данные об энергии")),
+        (t("Ölçü (U × G × Y)", "Dimensions (L × W × H)", "Maße (L × B × H)", "Размеры (Д × Ш × В)"),
+         t("50 × 30 × 46 cm", "50 × 30 × 46 cm", "50 × 30 × 46 cm", "50 × 30 × 46 см")),
+        (WB_BOX_H, t("Jeneratör, uzaktan kumanda, kullanım kılavuzu, bağlantı kabloları, garanti belgesi",
+                     "Generator, remote control, user manual, connection cables, warranty certificate",
+                     "Generator, Fernbedienung, Bedienungsanleitung, Anschlusskabel, Garantieschein",
+                     "Генератор, пульт ДУ, руководство пользователя, соединительные кабели, гарантийный талон")),
+        (t("Yakıt, tüketim, çalışma süresi, ağırlık", "Fuel, consumption, running time, weight", "Kraftstoff, Verbrauch, Laufzeit, Gewicht", "Топливо, расход, время работы, вес"),
+         t("Üretici bilgisinde yok — bize yazın, üreticiden teyit edelim", "Not in the manufacturer's information — write to us and we'll confirm with the manufacturer",
+           "Nicht in den Herstellerangaben — schreiben Sie uns, wir klären es mit dem Hersteller", "Нет в данных производителя — напишите нам, уточним у производителя")),
+    ]
+    choose_a = t("Akü bankanızın gerilimine göre seçin: 12 V akü için 12 V model (1200 W, 85 A), 24 V akü için 24 V model (1800 W, 65 A), 48 V akü için 48 V model (1800 W, 35 A). Emin değilseniz akü etiketinin fotoğrafını WhatsApp'tan gönderin.",
+                 "Choose by the voltage of your battery bank: the 12 V model (1200 W, 85 A) for a 12 V battery, the 24 V model (1800 W, 65 A) for 24 V, the 48 V model (1800 W, 35 A) for 48 V. If unsure, send a photo of the battery label on WhatsApp.",
+                 "Wählen Sie nach der Spannung Ihrer Batteriebank: 12-V-Modell (1200 W, 85 A) für 12-V-Batterien, 24-V-Modell (1800 W, 65 A) für 24 V, 48-V-Modell (1800 W, 35 A) für 48 V. Wenn Sie unsicher sind, schicken Sie uns ein Foto des Batterieetiketts per WhatsApp.",
+                 "Выбирайте по напряжению вашей АКБ: модель 12 В (1200 Вт, 85 А) для АКБ 12 В, модель 24 В (1800 Вт, 65 А) для 24 В, модель 48 В (1800 Вт, 35 А) для 48 В. Если не уверены, пришлите фото этикетки АКБ в WhatsApp.")
+    faq = [
+        (SEC_CMP_H, choose_a),
+        (t("220 V cihaz bağlanır mı?", "Can I plug in 220 V devices?", "Kann ich 220-V-Geräte anschließen?", "Можно ли подключить приборы на 220 В?"),
+         t("Doğrudan bağlanmaz. Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.",
+           "Not directly. The output is DC and charges the battery; it has no 220 V socket. 220 V devices run from your battery through an inverter.",
+           "Nicht direkt. Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.",
+           "Напрямую — нет. Выход DC, генератор заряжает АКБ; розетки 220 В нет. Приборы на 220 В работают от вашей АКБ через инвертор.")),
+        (t("Lityum aküyle kullanılır mı?", "Can it be used with a lithium battery?", "Funktioniert er mit Lithium-Batterien?", "Можно ли использовать с литиевой АКБ?"),
+         t("Lityum akü uyumu üretici bilgisinde yer almıyor. Akünüzün BMS'ine göre sipariş öncesi bizimle teyit edin; üreticiden teyit edelim.",
+           "Lithium battery compatibility is not in the manufacturer's information. Check with us before ordering based on your battery's BMS; we'll confirm with the manufacturer.",
+           "Die Lithium-Kompatibilität steht nicht in den Herstellerangaben. Klären Sie es vor der Bestellung anhand des BMS Ihrer Batterie mit uns; wir fragen beim Hersteller nach.",
+           "Совместимость с литиевыми АКБ в данных производителя не указана. До заказа уточните у нас с учётом BMS вашей АКБ — мы сверим с производителем.")),
+        (t("Ne kadar ses yapar?", "How loud is it?", "Wie laut ist er?", "Насколько он шумный?"),
+         t("Üreticinin verdiği çalışma gürültüsü 52–58 dB'dir. Bu değerin hangi mesafede ve hangi yükte ölçüldüğü belirtilmemiştir.",
+           "The manufacturer states an operating noise of 52–58 dB. The distance and load at which this was measured are not stated.",
+           "Der Hersteller gibt ein Betriebsgeräusch von 52–58 dB an. In welchem Abstand und unter welcher Last gemessen wurde, ist nicht angegeben.",
+           "Производитель указывает уровень шума 52–58 дБ. На каком расстоянии и при какой нагрузке он измерен, не указано.")),
+        (t("Kapalı alanda çalışır mı?", "Can it run indoors?", "Darf er in Innenräumen laufen?", "Можно ли запускать в помещении?"),
+         t("Hayır. Jeneratörde içten yanmalı motor vardır; egzoz gazı nedeniyle yalnız açık havada çalıştırın, kapalı alanda asla çalıştırmayın.",
+           "No. The generator has a combustion engine; because of the exhaust gas, run it outdoors only and never in an enclosed space.",
+           "Nein. Der Generator hat einen Verbrennungsmotor; wegen der Abgase nur im Freien betreiben, niemals in geschlossenen Räumen.",
+           "Нет. У генератора двигатель внутреннего сгорания; из-за выхлопных газов запускайте его только на открытом воздухе и никогда в закрытом помещении.")),
+        (t("Yakıt türü, tüketim ve ağırlığı nedir?", "What are the fuel type, consumption and weight?", "Welche Kraftstoffart, welchen Verbrauch und welches Gewicht hat er?", "Какой вид топлива, расход и вес?"),
+         t("Yakıt türü, depo hacmi, tüketim, çalışma süresi ve ağırlık üretici bilgisinde yer almıyor. Bize yazın, üreticiden teyit edelim.",
+           "Fuel type, tank capacity, consumption, running time and weight are not in the manufacturer's information. Write to us and we'll confirm with the manufacturer.",
+           "Kraftstoffart, Tankinhalt, Verbrauch, Laufzeit und Gewicht stehen nicht in den Herstellerangaben. Schreiben Sie uns, wir klären es mit dem Hersteller.",
+           "Вида топлива, объёма бака, расхода, времени работы и веса в данных производителя нет. Напишите нам — уточним у производителя.")),
+    ]
+    bank = t("%s akü bankasını şarj eder." % vs, "Charges a %s battery bank." % vs, "Lädt eine %s-Batteriebank." % vs.replace(" ", "-"), "Заряжает АКБ %s." % ru_v)
+    rows = []
+    for mid, mfile, mv, mw, ma in WB_MODELS:
+        rows.append((mid, mfile, [t("WEBESTEN %d V" % mv, "WEBESTEN %d V" % mv, "WEBESTEN %d V" % mv, "WEBESTEN %d В" % mv),
+                                  u("%d W" % mw), u("%d V DC" % mv), u("%d A" % ma)]))
+    P = {
+        "id": pid, "file": file, "kaynak": KAYNAK["webesten"],
+        "title": "%dV DC Jeneratör (Akü Şarj) WEBESTEN %dW | GESPA Enerji" % (V, W),
+        "desc": "WEBESTEN %d V DC portatif jeneratör: %d V akü bankasını şarj eder, maks. %d W / %d A, 52–58 dB. Çıkışı DC, 220 V prizi yok; inverterle kullanılır." % (V, V, W, A),
+        "alt": WB_ALT_MAIN,
+        "kicker": t("⚡ DC Jeneratör · Akü Şarjı", "⚡ DC Generator · Battery Charging", "⚡ DC-Generator · Akkuladung", "⚡ DC-генератор · заряд АКБ"),
+        "lead": t("%s akü bankasını şarj eden DC portatif jeneratör: maks. %s, maks. %s. " % (vs, ws, as_) + WB_DC,
+                  "A DC portable generator that charges a %s battery bank: max. %s, max. %s. " % (vs, ws, as_) + H.REG[WB_DC][0],
+                  "Tragbarer DC-Stromerzeuger, der eine %s-Batteriebank lädt: max. %s, max. %s. " % (vs.replace(" ", "-"), ws, as_) + H.REG[WB_DC][1],
+                  "Портативный DC-генератор для заряда АКБ %s: макс. %d Вт, макс. %d А. " % (ru_v, W, A) + H.REG[WB_DC][2]),
+        "info": [("🏷️", t("Marka: WEBESTEN", "Brand: WEBESTEN", "Marke: WEBESTEN", "Марка: WEBESTEN")),
+                 ("🔋", t("%s akü bankası için — 12 / 24 / 48 V modeller aşağıda karşılaştırılır" % vs,
+                          "For a %s battery bank — the 12 / 24 / 48 V models are compared below" % vs,
+                          "Für eine %s-Batteriebank — die Modelle 12 / 24 / 48 V werden unten verglichen" % vs.replace(" ", "-"),
+                          "Для АКБ %s — модели 12 / 24 / 48 В сравниваются ниже" % ru_v)),
+                 ("⚠️", t("Motorludur: yalnız açık havada çalıştırın (egzoz gazı)", "It has an engine: run it outdoors only (exhaust gas)",
+                          "Mit Motor: nur im Freien betreiben (Abgase)", "С двигателем: запускайте только на открытом воздухе (выхлоп)"))],
+        "chips": p["chips"],
+        "about": [p["desc"],
+                  t("Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde, güneşin yetmediği zamanlarda akü bankasını şarj etmek için kullanılır. Çalıştırma manuel, uzaktan kumanda ya da Bluetooth ile yapılır; LCD ekran gerilim, akım, çalışma durumu, uyarılar ve enerji verisini gösterir.",
+                    "It is used to charge the battery bank in caravans, boats, country houses and off-grid solar systems when the sun is not enough. It is started manually, by remote control or via Bluetooth; the LCD shows voltage, current, running state, warnings and energy data.",
+                    "Er lädt die Batteriebank in Wohnmobilen, Booten, Gartenhäusern und Insel-Solaranlagen, wenn die Sonne nicht reicht. Gestartet wird manuell, per Fernbedienung oder über Bluetooth; das LCD zeigt Spannung, Strom, Betriebszustand, Warnungen und Energiedaten.",
+                    "Используется для заряда АКБ в автодомах, на лодках, дачах и в автономных солнечных системах, когда солнца недостаточно. Запуск вручную, с пульта ДУ или по Bluetooth; ЖК-дисплей показывает напряжение, ток, режим работы, предупреждения и данные об энергии."),
+                  WB_SAFE],
+        "specs": sp,
+        "gloss": (t("İnverter nedir?", "What is an inverter?", "Was ist ein Wechselrichter?", "Что такое инвертор?"), "sozluk.html#inverter"),
+        "use": [
+            ("🚐", t("Karavan", "Caravans", "Wohnmobile", "Автодома"), bank),
+            ("⛵", t("Tekne", "Boats", "Boote", "Лодки"), bank),
+            ("🏡", t("Bağ evi", "Country houses", "Ferienhäuser", "Дачи"), bank),
+            ("☀️", t("Off-grid güneş sistemi", "Off-grid solar system", "Insel-Solaranlage", "Автономная солнечная система"),
+             t("Güneş olmadığında akü bankası için yedek şarj.", "Backup charging for the battery bank when there is no sun.",
+               "Ersatzladung für die Batteriebank, wenn keine Sonne scheint.", "Резервный заряд АКБ, когда нет солнца.")),
+        ],
+        "use_p": t("Akü bankasıyla çalışan sistemlerde aküyü şarj etmek için.", "For charging the battery in systems that run on a battery bank.",
+                   "Zum Laden der Batterie in Systemen mit Batteriebank.", "Для заряда АКБ в системах с аккумуляторным банком."),
+        "how_p": WB_DC,
+        "flow": [("⚡", k("WEBESTEN"), u(vs + " DC")),
+                 ("🔋", t("Akü bankanız", "Your battery bank", "Ihre Batteriebank", "Ваша АКБ"), u(vs)),
+                 ("🔁", t("İnverter", "Inverter", "Wechselrichter", "Инвертор"), t("DC → 220 V", "DC → 220 V", "DC → 220 V", "DC → 220 В")),
+                 ("🔌", t("220 V cihazlar", "220 V devices", "220-V-Geräte", "Приборы 220 В"), t("aküden", "from the battery", "aus der Batterie", "от АКБ"))],
+        "flow_here": 0, "flow_notes": [],
+        "steps": [
+            (t("Gerilimi eşleştirin", "Match the voltage", "Spannung abstimmen", "Совместите напряжение"),
+             t("Jeneratörün çıkış gerilimi akü bankanızın gerilimiyle aynı olmalıdır.", "The generator's output voltage must be the same as your battery bank's voltage.",
+               "Die Ausgangsspannung des Generators muss der Spannung Ihrer Batteriebank entsprechen.", "Выходное напряжение генератора должно совпадать с напряжением вашей АКБ.")),
+            (t("Açık havada çalıştırın", "Run it outdoors", "Im Freien betreiben", "Запускайте на улице"), WB_SAFE),
+            (t("Bağlayın ve izleyin", "Connect and monitor", "Anschließen und überwachen", "Подключите и контролируйте"),
+             t("Akü bağlantısını kutudan çıkan kablolarla, kullanım kılavuzuna göre yapın; LCD ekrandan gerilim ve akımı izleyin.",
+               "Connect the battery with the cables in the box, following the user manual; monitor voltage and current on the LCD.",
+               "Schließen Sie die Batterie mit den beiliegenden Kabeln gemäß Bedienungsanleitung an; Spannung und Strom zeigt das LCD.",
+               "Подключите АКБ кабелями из комплекта по руководству пользователя; напряжение и ток видны на ЖК-дисплее.")),
+        ],
+        "tips": [
+            t("220 V cihazlar için akü bankanıza uygun bir inverter gerekir.", "220 V devices need an inverter that suits your battery bank.",
+              "Für 220-V-Geräte brauchen Sie einen zu Ihrer Batteriebank passenden Wechselrichter.", "Для приборов на 220 В нужен инвертор, подходящий к вашей АКБ."),
+            t("Lityum akülerde uyumu akünüzün BMS'ine göre sipariş öncesi bizimle teyit edin.", "For lithium batteries, check compatibility with us before ordering based on your battery's BMS.",
+              "Bei Lithium-Batterien klären Sie die Kompatibilität vor der Bestellung anhand des BMS mit uns.", "Для литиевых АКБ уточните совместимость у нас до заказа с учётом BMS."),
+        ],
+        "cmp": {
+            "heads": [t("Model", "Model", "Modell", "Модель"), t("Maks. güç", "Max. power", "Max. Leistung", "Макс. мощность"),
+                      t("Çıkış", "Output", "Ausgang", "Выход"), t("Maks. akım", "Max. current", "Max. Strom", "Макс. ток")],
+            "rows": rows,
+            "p": t("Jeneratörü akü bankanızın gerilimine göre seçin: 12 V akü → 12 V model, 24 V akü → 24 V model, 48 V akü → 48 V model.",
+                   "Choose the generator by your battery bank voltage: 12 V battery → 12 V model, 24 V → 24 V model, 48 V → 48 V model.",
+                   "Wählen Sie den Generator nach der Spannung Ihrer Batteriebank: 12 V → 12-V-Modell, 24 V → 24-V-Modell, 48 V → 48-V-Modell.",
+                   "Выбирайте генератор по напряжению АКБ: 12 В → модель 12 В, 24 В → модель 24 В, 48 В → модель 48 В."),
+            "tips": [t("Üç modelin ölçüsü (50 × 30 × 46 cm), ses değeri (52–58 dB), kontrol seçenekleri ve kutu içeriği aynıdır.",
+                       "All three models share the same dimensions (50 × 30 × 46 cm), noise figure (52–58 dB), control options and box contents.",
+                       "Alle drei Modelle haben dieselben Maße (50 × 30 × 46 cm), denselben Geräuschwert (52–58 dB), dieselben Bedienarten und denselben Lieferumfang.",
+                       "У всех трёх моделей одинаковые размеры (50 × 30 × 46 см), уровень шума (52–58 дБ), способы управления и комплектация.")],
+        },
+        "xsell": ([("aku-titanx-51v-102ah", WB_XS["titanx"]), ("havensis-s60amps150", XS["mppt150"]), ("lexron-mppt-80a-hv", XS["mppt80"])] if V == 48 else
+                  [("havensis-s60amps100", XS["mppt100"]), ("havensis-s60amps150", XS["mppt150"]), ("kablo-solar-5m", XS["kablo"])]),
+        "faq": faq,
+        "note": (t("Hangi model size uygun?", "Which model suits you?", "Welches Modell passt zu Ihnen?", "Какая модель вам подходит?"),
+                 t("Akü etiketinizin fotoğrafını gönderin; gerilime göre doğru modeli birlikte seçelim.",
+                   "Send us a photo of your battery label; we'll pick the right model by voltage together.",
+                   "Schicken Sie uns ein Foto Ihres Batterieetiketts; wir wählen gemeinsam das passende Modell nach Spannung.",
+                   "Пришлите фото этикетки АКБ — вместе подберём модель по напряжению."),
+                 "iletisim.html",
+                 t("Bize yazın →", "Write to us →", "Schreiben Sie uns →", "Напишите нам →")),
+        "cta": t("Akü bankanıza uygun modeli seçin", "Choose the model for your battery bank", "Wählen Sie das Modell für Ihre Batteriebank", "Выберите модель для вашей АКБ"),
+        "box": True,
+    }
+    return P
+
+
+SEC_CMP_H = H.SEC["cmp_h"]
+WB_XS = {
+    "titanx": t("48 V sistem için 5,22 kWh LiFePO₄ akü; jeneratörle uyumu sipariş öncesi teyit edilir.",
+                "5.22 kWh LiFePO₄ battery for a 48 V system; compatibility with the generator is confirmed before ordering.",
+                "5,22-kWh-LiFePO₄-Akku für ein 48-V-System; die Kompatibilität mit dem Generator wird vor der Bestellung geklärt.",
+                "АКБ LiFePO₄ 5,22 кВт·ч для системы 48 В; совместимость с генератором уточняется до заказа."),
+}
+
+
+def add_box(html, P):
+    """Açıklama sekmesine "Kutu içeriği" listesi (üreticinin listesi)."""
+    if not P.get("box"):
+        return html
+    a = html.index('data-ptabpanel="acik">')
+    b = html.index("</div>", a)
+    lis = "".join("<li>%s</li>" % H.esc(x) for x in WB_BOX)
+    block = ('<h3>%s</h3><ul class="ticks">%s</ul><p class="ptab-note">%s</p><p class="ptab-note">%s</p>'
+             % (H.esc(WB_BOX_H), lis, H.esc(WB_BOX_SRC), H.esc(WB_BOX_NOTE)))
+    return html[:b] + block + html[b:]
+
+
+# Katalog kartı / Product şeması metinleri (config.packages) — 3 dil
+for _id, _f, _V, _W, _A in WB_MODELS:
+    _vs, _ru = "%d V" % _V, "%d В" % _V
+    t("WEBESTEN %s DC Portatif Jeneratör %d W (%s Akü Doldurur)" % (_vs, _W, _vs),
+      "WEBESTEN %s DC Portable Generator %d W (Charges %s Batteries)" % (_vs, _W, _vs),
+      "WEBESTEN %s DC-Stromerzeuger %d W (lädt %s-Batterien)" % (_vs, _W, _vs.replace(" ", "-")),
+      "Портативный DC-генератор WEBESTEN %s %d Вт (заряд АКБ %s)" % (_ru, _W, _ru))
+    t("%s akü gruplarını şarj eden DC portatif jeneratör: maks. %d W, %s DC çıkış, maks. %d A. " % (_vs, _W, _vs, _A) + WB_DC,
+      "A DC portable generator that charges %s battery banks: max. %d W, %s DC output, max. %d A. " % (_vs, _W, _vs, _A) + H.REG[WB_DC][0],
+      "Tragbarer DC-Stromerzeuger, der %s-Batteriebänke lädt: max. %d W, %s DC-Ausgang, max. %d A. " % (_vs.replace(" ", "-"), _W, _vs, _A) + H.REG[WB_DC][1],
+      "Портативный DC-генератор для заряда АКБ %s: макс. %d Вт, выход %s DC, макс. %d А. " % (_ru, _W, _ru, _A) + H.REG[WB_DC][2])
+    t("⚡ Maks. %d W" % _W, "⚡ Max. %d W" % _W, "⚡ Max. %d W" % _W, "⚡ Макс. %d Вт" % _W)
+    t("🔋 %s DC · maks. %d A" % (_vs, _A), "🔋 %s DC · max. %d A" % (_vs, _A), "🔋 %s DC · max. %d A" % (_vs, _A), "🔋 %s DC · макс. %d А" % (_ru, _A))
+    t("Maks. %d W · %s DC çıkış · maks. %d A" % (_W, _vs, _A), "Max. %d W · %s DC output · max. %d A" % (_W, _vs, _A),
+      "Max. %d W · %s DC-Ausgang · max. %d A" % (_W, _vs, _A), "Макс. %d Вт · выход %s DC · макс. %d А" % (_W, _ru, _A))
+t("Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 12 V akü şarjı", "12 V battery charging in caravans, boats, country houses and off-grid solar systems",
+  "12-V-Akkuladung in Wohnmobilen, Booten, Gartenhäusern und Insel-Solaranlagen", "Заряд АКБ 12 В в автодомах, на лодках, дачах и в автономных солнечных системах")
+t("Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 24 V akü şarjı", "24 V battery charging in caravans, boats, country houses and off-grid solar systems",
+  "24-V-Akkuladung in Wohnmobilen, Booten, Gartenhäusern und Insel-Solaranlagen", "Заряд АКБ 24 В в автодомах, на лодках, дачах и в автономных солнечных системах")
+t("Off-grid güneş sistemleri, karavan, tekne ve bağ evinde 48 V akü şarjı", "48 V battery charging in off-grid solar systems, caravans, boats and country houses",
+  "48-V-Akkuladung in Insel-Solaranlagen, Wohnmobilen, Booten und Gartenhäusern", "Заряд АКБ 48 В в автономных солнечных системах, автодомах, на лодках и дачах")
+t("🔊 52–58 dB", "🔊 52–58 dB", "🔊 52–58 dB", "🔊 52–58 дБ")
+t("Çalışma gürültüsü 52–58 dB (üretici değeri)", "Operating noise 52–58 dB (manufacturer's value)", "Betriebsgeräusch 52–58 dB (Herstellerangabe)", "Уровень шума 52–58 дБ (данные производителя)")
+t("LCD ekran: gerilim, akım, çalışma durumu, uyarılar, enerji verisi", "LCD display: voltage, current, running state, warnings, energy data",
+  "LCD-Display: Spannung, Strom, Betriebszustand, Warnungen, Energiedaten", "ЖК-дисплей: напряжение, ток, режим работы, предупреждения, данные об энергии")
+t("220 V prizi yoktur; 220 V cihazlar aküden inverter ile çalışır", "No 220 V socket; 220 V devices run from the battery through an inverter",
+  "Keine 220-V-Steckdose; 220-V-Geräte laufen über einen Wechselrichter an der Batterie", "Розетки 220 В нет; приборы на 220 В работают от АКБ через инвертор")
+t("Jeneratör", "Generator", "Generator", "Генератор")
+# build.js shipDaysOf: ürüne özel kargoya veriliş süresi ("1–3") ve tükenen üründe süresiz cümle
+t("Ödemenin hesabımıza geçmesinden itibaren ürün 1–3 iş günü içinde kargoya verilir; kargo takip numarası WhatsApp'tan iletilir.",
+  "The product is handed to the courier within 1–3 business days after the payment reaches our account; the tracking number is sent via WhatsApp.",
+  "Die Ware wird innerhalb von 1–3 Werktagen nach Zahlungseingang dem Versand übergeben; die Sendungsnummer kommt per WhatsApp.",
+  "Товар передаётся в доставку в течение 1–3 рабочих дней после поступления оплаты; трек-номер отправляем в WhatsApp.")
+t("1–3 iş günü içinde kargoya verilir", "dispatched within 1–3 business days", "Versand innerhalb von 1–3 Werktagen", "отправка в течение 1–3 рабочих дней")
+t("Ürün şu an stokta yok; kargoya veriliş süresi ürün stoğa girdiğinde bu sayfada yazılır.",
+  "The product is currently out of stock; the dispatch time will be given on this page once it is back in stock.",
+  "Das Produkt ist derzeit nicht auf Lager; die Versandzeit steht auf dieser Seite, sobald es wieder verfügbar ist.",
+  "Товара сейчас нет в наличии; срок отправки появится на этой странице, когда товар поступит.")
+# build.js FIT "jenerator" kutusu (statik çeviri DICT'ten)
+for _row in [
+    ("Akü bankası modelin gerilimiyle aynı olan karavan, tekne ve bağ evi", "Caravans, boats and country houses whose battery bank matches the model's voltage",
+     "Wohnmobile, Boote und Gartenhäuser, deren Batteriebank zur Modellspannung passt", "Автодома, лодки и дачи с АКБ того же напряжения, что и модель"),
+    ("Güneşin yetmediği zamanlarda off-grid sistemin yedek akü şarjı", "Backup battery charging for an off-grid system when the sun is not enough",
+     "Ersatz-Akkuladung für Inselanlagen, wenn die Sonne nicht reicht", "Резервный заряд АКБ автономной системы, когда солнца недостаточно"),
+    ("Açık havada çalıştırılabilecek yerler", "Places where it can be run outdoors", "Orte, an denen er im Freien laufen kann", "Места, где его можно запускать на открытом воздухе"),
+    ("Doğrudan 220 V cihaz çalıştırmak (çıkış DC'dir, inverter gerekir)", "Running 220 V devices directly (the output is DC, an inverter is needed)",
+     "220-V-Geräte direkt betreiben (der Ausgang ist DC, ein Wechselrichter ist nötig)", "Прямое питание приборов 220 В (выход DC, нужен инвертор)"),
+    ("Kapalı alanda çalıştırmak (egzoz gazı)", "Running it in an enclosed space (exhaust gas)", "Betrieb in geschlossenen Räumen (Abgase)", "Запуск в закрытом помещении (выхлопные газы)"),
+    ("Modelden farklı gerilimli akü bankası", "A battery bank with a different voltage from the model", "Batteriebank mit anderer Spannung als das Modell", "АКБ с напряжением, отличным от модели"),
+]:
+    t(*_row)
+
+
 # ------------------------------------------------------------ yazım
 def load_base():
     js = r"""
@@ -1319,13 +1611,14 @@ def main():
     tpl = open(os.path.join(ROOT, H.TEMPLATE), encoding="utf-8").read()
     prods = [panel_product(pk, *row) for row in PANELS] + [titanx(pk), lexron_station(pk), accessory(pk, "kablo-solar-5m"), accessory(pk, "mc4-set"),
                                                      lighting(pk, "hero-led-ampul-10w"), lighting(pk, "hero-led-solar-sokak-100w")] + \
-            [lighting2(pk, x) for x in ("hero-led-aplik-50w", "hero-led-bahce-50w", "hero-led-solar-sokak-200w", "hero-led-solar-sokak-600w")]
+            [lighting2(pk, x) for x in ("hero-led-aplik-50w", "hero-led-bahce-50w", "hero-led-solar-sokak-200w", "hero-led-solar-sokak-600w")] + \
+            [webesten_gen(pk, m[0]) for m in WB_MODELS]
     pages, problems = {}, 0
     for P in prods:
         if pk[P["id"]].get("url") != P["file"]:
             sys.exit("config url uyuşmuyor (%s): %r ≠ %r" % (P["id"], pk[P["id"]].get("url"), P["file"]))
         H.KAYNAK = P["kaynak"]
-        html = add_bulk(add_gallery(H.build_page(tpl, P, pk, H.main_html(P, pk)), P, pk), P, pk)
+        html = add_box(add_bulk(add_gallery(H.build_page(tpl, P, pk, H.main_html(P, pk)), P, pk), P, pk), P)
         for lang, x in H.check_translations(html, base):
             print("ÇEVİRİ EKSİK [%s] %s: %s" % (lang, P["file"], x[:90]))
             problems += 1
@@ -1342,9 +1635,14 @@ def main():
         with open(os.path.join(ROOT, f), "w", encoding="utf-8", newline="") as fh:
             fh.write(html)
     src = open(H.I18N, encoding="utf-8").read()
-    src = re.sub(r"\n  // URUNPAGE:DICT[\s\S]*?// /URUNPAGE:DICT\n", "\n", src)
-    i = src.index("  var SKIP = ")
-    src = src[:i] + block + src[i:]
+    # Blok varsa YERİNDE değiştirilir (sonraki DICT bloklarıyla sıra korunur, fark küçük kalır);
+    # yoksa `var SKIP`'ten önce eklenir.
+    m = re.search(r"  // URUNPAGE:DICT[\s\S]*?// /URUNPAGE:DICT\n", src)
+    if m:
+        src = src[:m.start()] + block + src[m.end():]
+    else:
+        i = src.index("  var SKIP = ")
+        src = src[:i] + block + src[i:]
     with open(H.I18N, "w", encoding="utf-8", newline="") as fh:
         fh.write(src)
     print("yazıldı: " + ", ".join(pages) + " + assets/i18n.js")

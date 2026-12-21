@@ -3,7 +3,7 @@ title: "GESPA Energy — Solar Products & Turnkey PV Plants | Antalya"
 description: "Solar panels, batteries, charge controllers and ready kits shipped across Türkiye; rooftop, ground and agricultural PV plants built turnkey in…"
 canonical: https://www.gespaenerji.com/en/
 lang: en
-dateModified: 2026-12-16
+dateModified: 2026-12-21
 publisher: "GESPA Enerji"
 ---
 
@@ -30,7 +30,7 @@ Panels, batteries, charge controllers and ready-made kits shipped anywhere in T�
 
 [All products →](https://www.gespaenerji.com/en/online-satis.html)
 
-[![240W Solar Panel Package](https://www.gespaenerji.com/assets/img/products/kit-285w.webp)285W Güneş Paneli Paketi ₺24.000](https://www.gespaenerji.com/en/paket-285w.html)[![700 W Bifacial TOPCon Solar Panel](https://www.gespaenerji.com/assets/img/products/panel-700w.webp)700 W Bifacial TOPCon Solar Panel ₺8.700](https://www.gespaenerji.com/en/panel-700w.html)[![MS Teknik BOOST MPPT 24-72 V Charge Controller](https://www.gespaenerji.com/assets/img/products/ev/boost-mppt-on.webp)MS Teknik BOOST MPPT 24-72 V Charge Controller ₺7.200](https://www.gespaenerji.com/en/elektrikli-arac-donusum.html)[![Hero LED 200 W Solar Street Light (Sensor, Remote)](https://www.gespaenerji.com/assets/img/products/hero-led-solar-sokak-200w.webp)Hero LED 200 W Solar Street Light (Sensor, Remote) ₺2.250](https://www.gespaenerji.com/en/hero-led-solar-sokak-200w.html)
+[New Product ![WEBESTEN 12 V DC Portable Generator 1200 W (Charges 12 V Batteries)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 12 V DC Portable Generator 1200 W (Charges 12 V Batteries) ₺23.500](https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html)[![240W Solar Panel Package](https://www.gespaenerji.com/assets/img/products/kit-285w.webp)285W Güneş Paneli Paketi ₺24.000](https://www.gespaenerji.com/en/paket-285w.html)[![700 W Bifacial TOPCon Solar Panel](https://www.gespaenerji.com/assets/img/products/panel-700w.webp)700 W Bifacial TOPCon Solar Panel ₺8.700](https://www.gespaenerji.com/en/panel-700w.html)[![Hero LED 200 W Solar Street Light (Sensor, Remote)](https://www.gespaenerji.com/assets/img/products/hero-led-solar-sokak-200w.webp)Hero LED 200 W Solar Street Light (Sensor, Remote) ₺2.250](https://www.gespaenerji.com/en/hero-led-solar-sokak-200w.html)
 
 Our Services
 

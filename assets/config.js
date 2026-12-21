@@ -327,9 +327,9 @@ window.GESPA.config = {
   // "Tümü" ve teknik kategoride görünür).
   shopScenarios: [
     { id: "bagevi", icon: "🏡", label: "Bağ evi & kamp", hint: "Şebekesiz küçük ev",
-      ids: ["kit-285w", "kit-2x540w", "lexron-guc-1200w", "unv-trek-pro-2500", "panel-160w", "panel-50w", "panel-240w", "panel-360w", "lexron-pwm-20a", "lexron-pwm-30a", "lexron-pwm-40a", "lexron-pwm-60a", "lexron-mppt-20a", "lexron-mppt-30a", "lexron-mppt-40a", "hero-led-ampul-10w", "kablo-solar-5m", "mc4-set"] },
+      ids: ["kit-285w", "kit-2x540w", "lexron-guc-1200w", "unv-trek-pro-2500", "webesten-dc-jenerator-12v", "webesten-dc-jenerator-24v", "webesten-dc-jenerator-48v", "panel-160w", "panel-50w", "panel-240w", "panel-360w", "lexron-pwm-20a", "lexron-pwm-30a", "lexron-pwm-40a", "lexron-pwm-60a", "lexron-mppt-20a", "lexron-mppt-30a", "lexron-mppt-40a", "hero-led-ampul-10w", "kablo-solar-5m", "mc4-set"] },
     { id: "karavan", icon: "🚐", label: "Karavan & tekne", hint: "12/24 V mobil sistem",
-      ids: ["lexron-guc-1200w", "unv-trek-pro-2500", "panel-160w", "havensis-dcdc-1224-30", "havensis-dcdc-1224-40", "havensis-dcdc-1224b-40", "havensis-dcdc-2448", "panel-50w", "panel-240w", "hero-led-ampul-10w", "lexron-mppt-20a", "lexron-pwm-20a", "kablo-solar-5m", "mc4-set"] },
+      ids: ["lexron-guc-1200w", "unv-trek-pro-2500", "webesten-dc-jenerator-12v", "webesten-dc-jenerator-24v", "panel-160w", "havensis-dcdc-1224-30", "havensis-dcdc-1224-40", "havensis-dcdc-1224b-40", "havensis-dcdc-2448", "panel-50w", "panel-240w", "hero-led-ampul-10w", "lexron-mppt-20a", "lexron-pwm-20a", "kablo-solar-5m", "mc4-set"] },
     { id: "arac", icon: "🛺", label: "Elektrikli araç şarjı", hint: "Triportör, golf, mini araç",
       ids: ["set-yolcu", "set-kargo", "set-golf", "set-mini", "boost-mppt", "aku-lifepo4-72v", "panel-240w", "panel-460w", "panel-700w", "kablo-solar-5m", "mc4-set"] },
     { id: "ev", icon: "🏠", label: "Ev & çatı sistemi", hint: "Büyük panel, akü, MPPT",
@@ -371,6 +371,68 @@ window.GESPA.config = {
       name: "Tam Kapsamlı Güneş Enerjisi Sistemi",
       desc: "2× 540 W güneş paneli dahil komple mobil sistem: LiFePO₄ lityum batarya ve büyük güç kutusuyla buzdolabı, TV, çamaşır ve bulaşık makinesini çalıştırır.",
       features: ["Büyük boy buzdolabı, TV, çamaşır-bulaşık makinesi ve süpürgeyi çalıştırır", "Günlük ~6,5 kWh güneş üretimi", "LiFePO₄ lityum batarya dahil", "Mobil taşınabilir, off-grid çalışma"]
+    },
+
+    // —— WEBESTEN DC portatif jeneratörler (21 Ara 2026; YENİ ÜRÜN — katalogda üstte
+    // dursun diye kitlerin hemen ardında) —— AKÜ ŞARJ eden DC
+    // jeneratör: 220 V prizi YOKTUR, 220 V cihazlar aküden inverter ile çalışır.
+    // Değerler YALNIZ üreticinin ürün sayfalarından (webesten.com/urun/…, 21 Ara
+    // 2026): maks. güç, çıkış gerilimi, maks. akım, 52–58 dB (mesafe/yük yok),
+    // 50 × 30 × 46 cm, manuel/kumanda/Bluetooth, LCD, kutu içeriği. ÜRETİCİDE
+    // OLMAYAN değer YAZILMAZ: yakıt türü, depo, tüketim, çalışma süresi, ağırlık,
+    // motor hacmi, GARANTİ SÜRESİ, lityum/BMS uyumu, aküye göre otomatik çalışma,
+    // 230 V AC çıkış. "ultra sessiz" gibi mutlak iddialar yazılmaz (dB yazılır).
+    // WEBESTEN gerçek marka: foto logosu SİLİNMEZ. Sayfaları tools/urun-sayfalar.py
+    // üretir (webesten_gen()). sku = üreticinin ürün sayfasındaki kod.
+    // FİYAT (işletme kararı, 21 Ara 2026): liste ₺24.500 (kartla ödenen), havale/EFT
+    // ₺23.000. price = 24.500 ÷ 51,3241 (21 Ara 2026 uygulanan kur, TCMB) = 477,36 USD.
+    // discountPct 6.1 (ONDALIK): 24.500 × 0,939 = 23.005,5 → 50'ye yuvarlanınca 23.000.
+    // Tam sayı oran 23.000'e inmez (%6 → 23.030 → 23.050). Hesap her yerde ondalığı
+    // kabul eder; rozet/metin oranı YUVARLAYARAK yazar ("%6"), tutar ₺23.000'dir.
+    // (@ 49,2 taban kurda ₺23.500 / havale ₺22.050.) oldPrice/kampanya YOK.
+    // warranty:false → site geneli "2 yıl" yazılmaz (süre üreticide yok; teyit
+    // gelince satırı silin ya da süreyi yazın).
+    // KARGO: ağırlık bilinmiyor → "aku-51v" (₺700) VARSAYIM (işletme teyit edecek).
+    // shipDays "1–3" (işletme kararı, 21 Ara 2026): bu ürünler 1–3 iş günü içinde kargoya
+    // verilir (bazen işletmenin kendi stoğuna girmeden satılır). Ürüne özel alan; yoksa
+    // commerce.shipDays geçerlidir (build.js shipDaysOf). stock: 0 iken süre yazılmaz.
+    {
+      id: "webesten-dc-jenerator-12v", ship: "aku-51v", icon: "⚡", tag: "Jeneratör", group: "offgrid",
+      url: "webesten-12v-dc-jenerator.html", sku: "SJTLKUP8G3",
+      brand: "WEBESTEN", warranty: false, shipDays: "1–3",
+      img: "assets/img/products/webesten-dc-jenerator.webp",
+      price: 477.36, currency: "USD", discountPct: 6.1,     // ₺24.500 liste / havale ₺23.000 @ 51,3241
+      chips: ["⚡ Maks. 1200 W", "🔋 12 V DC · maks. 85 A", "🔊 52–58 dB"],
+      for: "Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 12 V akü şarjı",
+      name: "WEBESTEN 12 V DC Portatif Jeneratör 1200 W (12 V Akü Doldurur)",
+      desc: "12 V akü gruplarını şarj eden DC portatif jeneratör: maks. 1200 W, 12 V DC çıkış, maks. 85 A. Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.",
+      features: ["Maks. 1200 W · 12 V DC çıkış · maks. 85 A", "Çalışma gürültüsü 52–58 dB (üretici değeri)", "Manuel çalıştırma · uzaktan kumanda · Bluetooth", "LCD ekran: gerilim, akım, çalışma durumu, uyarılar, enerji verisi", "220 V prizi yoktur; 220 V cihazlar aküden inverter ile çalışır"]
+    },
+    {
+      id: "webesten-dc-jenerator-24v", ship: "aku-51v", icon: "⚡", tag: "Jeneratör", group: "offgrid",
+      url: "webesten-24v-dc-jenerator.html", sku: "006",
+      brand: "WEBESTEN", warranty: false, shipDays: "1–3",
+      img: "assets/img/products/webesten-dc-jenerator.webp",
+      price: 477.36, currency: "USD", discountPct: 6.1,     // ₺24.500 liste / havale ₺23.000 @ 51,3241
+      chips: ["⚡ Maks. 1800 W", "🔋 24 V DC · maks. 65 A", "🔊 52–58 dB"],
+      for: "Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 24 V akü şarjı",
+      name: "WEBESTEN 24 V DC Portatif Jeneratör 1800 W (24 V Akü Doldurur)",
+      desc: "24 V akü gruplarını şarj eden DC portatif jeneratör: maks. 1800 W, 24 V DC çıkış, maks. 65 A. Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.",
+      features: ["Maks. 1800 W · 24 V DC çıkış · maks. 65 A", "Çalışma gürültüsü 52–58 dB (üretici değeri)", "Manuel çalıştırma · uzaktan kumanda · Bluetooth", "LCD ekran: gerilim, akım, çalışma durumu, uyarılar, enerji verisi", "220 V prizi yoktur; 220 V cihazlar aküden inverter ile çalışır"]
+    },
+    // 48 V: HENÜZ STOKTA YOK (yakında gelecek, tarih yok) → stock: 0 = "Stokta yok" +
+    // "WhatsApp'tan sor", sepete girmez. Stoğa girince `stock: 0`'ı SİL.
+    {
+      id: "webesten-dc-jenerator-48v", ship: "aku-51v", icon: "⚡", tag: "Jeneratör", group: "offgrid",
+      url: "webesten-48v-dc-jenerator.html", sku: "007",
+      brand: "WEBESTEN", warranty: false, shipDays: "1–3",
+      img: "assets/img/products/webesten-dc-jenerator.webp",
+      price: 477.36, currency: "USD", discountPct: 6.1, stock: 0,   // ₺24.500 liste / havale ₺23.000 @ 51,3241
+      chips: ["⚡ Maks. 1800 W", "🔋 48 V DC · maks. 35 A", "🔊 52–58 dB"],
+      for: "Off-grid güneş sistemleri, karavan, tekne ve bağ evinde 48 V akü şarjı",
+      name: "WEBESTEN 48 V DC Portatif Jeneratör 1800 W (48 V Akü Doldurur)",
+      desc: "48 V akü gruplarını şarj eden DC portatif jeneratör: maks. 1800 W, 48 V DC çıkış, maks. 35 A. Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.",
+      features: ["Maks. 1800 W · 48 V DC çıkış · maks. 35 A", "Çalışma gürültüsü 52–58 dB (üretici değeri)", "Manuel çalıştırma · uzaktan kumanda · Bluetooth", "LCD ekran: gerilim, akım, çalışma durumu, uyarılar, enerji verisi", "220 V prizi yoktur; 220 V cihazlar aküden inverter ile çalışır"]
     },
 
     // —— Elektrikli araç dönüşümü —— tekil cihaz (panel ve akü ürüne dahil değildir)

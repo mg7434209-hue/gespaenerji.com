@@ -521,6 +521,22 @@ ve sepet simgesi ekran dışında kalır.
   (çok standartlı) tiptir: Türkiye fişine uygunluk sipariş öncesi WhatsApp'tan teyit
   edilir (UNV kuralı gibi). FIT kutusu: `fitGroupOf()` yalnız `lexron-pwm|mppt` için
   "charge" der; `lexron-guc-*` offgrid'dir. 160 W panel Sistem Kurucu kataloğunda YOK.
+- WEBESTEN DC PORTATİF JENERATÖRLER (21 Ara 2026, `webesten-dc-jenerator-12v/24v/48v`,
+  sayfalar `webesten-{12,24,48}v-dc-jenerator.html`, `tools/urun-sayfalar.py` `webesten_gen()`):
+  AKÜ ŞARJ eden DC jeneratör — "Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V
+  cihazlar akünüzden inverter ile çalışır." cümlesi KALIR (test). Değerler YALNIZ üreticinin ürün
+  sayfalarından (güç, gerilim, akım, 52–58 dB, 50 × 30 × 46 cm, kontrol, LCD, kutu içeriği);
+  yakıt/depo/tüketim/süre/ağırlık/garanti süresi/lityum uyumu YAZILMAZ ("bize yazın"). WEBESTEN
+  gerçek marka, logo silinmez; "12V" yazılı ölçü çizimi + beş kontrol modu görseli YALNIZ 12 V
+  sayfasında. Fiyat liste ₺24.500 / havale ₺23.000 (`discountPct: 6.1` — ONDALIK oran; hesap
+  ondalıkla yapılır, metin `pctTxt()` ile yuvarlanmış "%6" yazar, main.js + build.js aynı).
+  `warranty: false` = site geneli "2 yıl" bu üründe YAZILMAZ (şema dahil). `shipDays: "1–3"` =
+  ÜRÜNE ÖZEL kargoya veriliş süresi (build.js `shipDaysOf()`: SHIPROW, #shipDays, Kargo sekmesi
+  cümlesi, Product handlingTime, llms satırı; sepet onayı tüm kalemler aynıysa onu yazar);
+  iade-teslimat ve sözleşme "Ürün sayfasında farklı bir kargoya veriliş süresi belirtilmişse o
+  süre geçerlidir." der. `stock: 0` üründe hiçbir yerde süre sözü verilmez (satır gizli).
+  Kargo sınıfı `aku-51v` VARSAYIM (ağırlık bilinmiyor). Ana sayfa `.m-prods` ilk kartı 12 V
+  jeneratördür ("Yeni Ürün" etiketi `.pkg-badge`).
 - TÜKENEN ÜRÜN (`stock: 0`, 26 Eki 2026): SATILAMAZ. main.js `sellable()`
   false döner (sepete girmez, eski sepetten temizlenir); ürün sayfasında
   düğmeler "⛔ Stokta yok" + "WhatsApp'tan sor", mağaza kartında pasif düğme;

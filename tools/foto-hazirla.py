@@ -168,6 +168,18 @@ JOBS = [
     # inpaint ile silindi (marka yazılmaz kuralı).
     {"src": "panel-700w.png", "out": "panel-700w.webp",
      "crop": (745, 282, 1198, 1108), "canvas": (880, 660), "pad": 30, "quality": 86},
+    # WEBESTEN DC portatif jeneratörler (21 Ara 2026). WEBESTEN GERÇEK MARKADIR:
+    # logo SİLİNMEZ (swap/mark YOK, marka-logo.py çalıştırılmaz). Kaynaklar:
+    # işletmenin yüklediği foto (-isletme) ve üreticinin ürün sayfası görselleri
+    # (webesten.com/urun/...). Ana foto üç modelde ortaktır (üretici de öyle
+    # kullanır); "12V" yazılı ölçü çizimi ve beş kontrol modu görseli (LCD
+    # karesinde "12V" yazar) YALNIZ 12 V sayfasında kullanılır.
+    {"src": "webesten-dc-jenerator-foto-isletme.webp", "out": "webesten-dc-jenerator.webp",
+     "crop": (0, 0, 906, 832), "canvas": (880, 660), "pad": 0, "quality": 86},
+    {"src": "webesten-dc-jenerator-12v-olcu.jpeg", "out": "webesten-dc-jenerator-12v-olcu.webp",
+     "crop": (0, 0, 800, 800), "canvas": (880, 660), "pad": 0, "quality": 86},
+    {"src": "webesten-dc-jenerator-12v-kontrol-isletme.png", "out": "webesten-dc-jenerator-12v-kontrol.webp",
+     "crop": (0, 0, 1009, 821), "canvas": (880, 660), "pad": 0, "quality": 86},
 ]
 
 

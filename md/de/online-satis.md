@@ -3,7 +3,7 @@ title: "Solarmodule, Akkus & MPPT-Laderegler kaufen | GESPA"
 description: "Lexron- und Arçelik-Solarmodule, LiFePO₄-Akkus, MPPT/PWM-Laderegler, Solarkabel und Fertigsets. Preise inkl. MwSt., Versand in die ganze Türkei."
 canonical: https://www.gespaenerji.com/de/online-satis.html
 lang: de
-dateModified: 2026-12-16
+dateModified: 2026-12-21
 publisher: "GESPA Enerji"
 ---
 
@@ -40,6 +40,26 @@ Wohnmobil, Camping und Gartenhaus
 💰 Per Überweisung: **₺104.950**
 
 Inkl. MwSt. · Versand kostenlos
+
+### [WEBESTEN 12 V DC-Stromerzeuger 1200 W (lädt 12-V-Batterien)](https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html)
+
+12-V-Akkuladung in Wohnmobilen, Booten, Gartenhäusern und Insel-Solaranlagen
+
+**₺23.500**≈ $477
+
+💰 Per Überweisung: **₺22.050**
+
+Inkl. MwSt. · Versand ₺700
+
+### [WEBESTEN 24 V DC-Stromerzeuger 1800 W (lädt 24-V-Batterien)](https://www.gespaenerji.com/de/webesten-24v-dc-jenerator.html)
+
+24-V-Akkuladung in Wohnmobilen, Booten, Gartenhäusern und Insel-Solaranlagen
+
+**₺23.500**≈ $477
+
+💰 Per Überweisung: **₺22.050**
+
+Inkl. MwSt. · Versand ₺700
 
 ### [MS Teknik BOOST MPPT 24-72 V Laderegler](https://www.gespaenerji.com/de/elektrikli-arac-donusum.html)
 
@@ -452,6 +472,16 @@ Große Gärten, Straßen, Wohnanlagen, Parkplätze und Fabrikgelände
 💰 Per Überweisung: **₺2.550**
 
 Inkl. MwSt. · Versand ₺250
+
+### [WEBESTEN 48 V DC-Stromerzeuger 1800 W (lädt 48-V-Batterien)](https://www.gespaenerji.com/de/webesten-48v-dc-jenerator.html)
+
+48-V-Akkuladung in Insel-Solaranlagen, Wohnmobilen, Booten und Gartenhäusern
+
+**₺23.500**≈ $477
+
+💰 Per Überweisung: **₺22.050**
+
+Inkl. MwSt. · Versand ₺700
 
 Häufige Fragen
 

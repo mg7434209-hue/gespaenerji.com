@@ -290,7 +290,11 @@
     }
     // İndirim rozeti: indirim YALNIZ havale/EFT ödemesinde uygulanır; rozet de öyle
     // yazar (eski "sepette indirim" yazısı kartla ödeyeni yanıltıyordu). Oran config'ten gelir.
+    // Oran metni: hesap ondalık oranla yapılır (ör. 6.1 → tam ₺23.000), METİN
+    // yuvarlanmış oranı yazar ("%6"); "%6.1" basılmaz. build.js pctTxt ile AYNI.
+    function pctTxt(x) { return Math.round(x); }
     function havaleBadge(pct) {
+      pct = pctTxt(pct);
       return L("Havale/EFT'de %" + pct + " indirim", pct + "% off by bank transfer", pct + " % Rabatt bei Überweisung", "−" + pct + " % при банковском переводе");
     }
     // Fiyat notu: kargo sabit ücretlidir ve ürüne eklenir; `freeShipping: true`
@@ -523,7 +527,8 @@
       if (pct) {
         set("[data-pkg-cart]", "🛒 " + havaleBadge(pct));
         set("[data-pkg-havale]", "₺" + nf.format(unitCart));
-        set("[data-pkg-cta]", "🛒 " + L("Sepete ekle — havale/EFT'de %" + pct + " indirim", "Add to cart — " + pct + "% off by bank transfer", "In den Warenkorb — " + pct + " % Rabatt bei Überweisung", "В корзину — скидка " + pct + " % при переводе"));
+        var pctS = pctTxt(pct);
+        set("[data-pkg-cta]", "🛒 " + L("Sepete ekle — havale/EFT'de %" + pctS + " indirim", "Add to cart — " + pctS + "% off by bank transfer", "In den Warenkorb — " + pctS + " % Rabatt bei Überweisung", "В корзину — скидка " + pctS + " % при переводе"));
       }
       // WhatsApp bilgi linkleri — ürün adı + kod + adet + sayfa adresi (CRO FAZ 2)
       var wa = (CFG.company && CFG.company.phone && CFG.company.phone.wa) || "";
@@ -1148,7 +1153,7 @@
           // Sepette indirime giren kalem yoksa (hepsi net fiyatlı) "−₺0 (%N)" yazma
           var uniq = pctOfLines(ls);
           set("[data-ord-disc]", listT > cartT
-            ? "−₺" + nf.format(listT - cartT) + (uniq != null ? " (%" + uniq + ")" : "")
+            ? "−₺" + nf.format(listT - cartT) + (uniq != null ? " (%" + pctTxt(uniq) + ")" : "")
             : L("Net fiyatlı üründe uygulanmaz", "Not applied to net-priced products",
                 "Bei Nettopreis-Produkten nicht anwendbar", "К товарам по нетто-цене не применяется"));
           set("[data-ord-total]", "₺" + nf.format(cartT + shipT));
@@ -1473,7 +1478,7 @@
           });
           msg.push("Liste toplamı: ₺" + nf.format(t.listT));
           var uniqPct = pctOfLines(t.ls);
-          msg.push("Ödeme: Havale/EFT" + (uniqPct != null ? " (havale/EFT'de %" + uniqPct + " indirim)" : " (indirimli)"));
+          msg.push("Ödeme: Havale/EFT" + (uniqPct != null ? " (havale/EFT'de %" + pctTxt(uniqPct) + " indirim)" : " (indirimli)"));
           msg.push("Ürün tutarı: ₺" + nf.format(t.cartT));
           msg.push(t.pickup ? "Teslimat: İşyerinden teslim (kargo yok)"
             : t.ship.free === "esik" ? "Kargo: Ücretsiz (₺" + nf.format(((CFG.commerce || {}).shipping || {}).freeOverTL) + " üzeri)"
@@ -1526,7 +1531,9 @@
           if (bank.iban) row("IBAN", bank.iban, copyBtn(String(bank.iban).replace(/\s+/g, "")), "ord-iban-row");
           box.appendChild(rows);
           box.appendChild(mk("p", "ord-confirm-desc", "✍️ " + L("Havale/EFT açıklamasına sipariş numaranızı yazın: ", "Write your order number in the transfer description: ", "Bitte geben Sie im Verwendungszweck Ihre Bestellnummer an: ", "В назначении платежа укажите номер заказа: ") + d.no));
-          var days = (CFG.commerce || {}).shipDays;
+          // Ürüne özel kargoya veriliş süresi (config `shipDays`): sepetteki TÜM ürünlerde
+          // aynıysa o, değilse site değeri (build.js shipDaysOf ile aynı kaynak).
+          var days = d.days || (CFG.commerce || {}).shipDays;
           if (d.pickup) box.appendChild(mk("p", "pd-note", "🏢 " + L("Teslimat: Manavgat'taki işyerimizden teslim.", "Delivery: pick-up at our premises in Manavgat.", "Lieferung: Abholung in unserem Betrieb in Manavgat.", "Доставка: самовывоз из нашего офиса в Манавгате.")));
           else if (days) box.appendChild(mk("p", "pd-note", "🚚 " + L("Ödemenin hesabımıza geçmesinden itibaren ürün " + days + " iş günü içinde kargoya verilir.", "The product is handed to the courier within " + days + " business days after the payment reaches our account.", "Die Ware wird innerhalb von " + days + " Werktagen nach Zahlungseingang dem Versand übergeben.", "Товар передаётся в доставку в течение " + days + " рабочих дней после поступления оплаты.")));
           if (d.items && d.items.length) {
@@ -1669,7 +1676,9 @@
             .then(function (out) {
               var j = out.j || {};
               if (out.st === 200 && j.ok && j.no) {
+                var own = t.ls.map(function (l) { return l.p.shipDays || ""; });
                 var d = { no: String(j.no), totalTL: +j.totalTL, pickup: t.pickup, at: Date.now(),
+                  days: own.length && own[0] && own.every(function (x) { return x === own[0]; }) ? own[0] : "",
                   items: t.ls.map(function (l) { return l.p.name + " × " + l.qty; }) };
                 try { sessionStorage.setItem(LAST, JSON.stringify(d)); sessionStorage.removeItem(MEM); } catch (e) {}
                 d.waText = waText(t, d.no);          // kişisel bilgi içerir: saklanmaz, yalnız bu ekranda
@@ -1874,7 +1883,7 @@
             (usdOf(price) ? '<span class="pkg-alt">≈ $' + nf.format(usdOf(price)) + "</span>" : "") + "</span></div>" +
             (showHav ? '<p class="pkg-havale">💰 ' + L("Havale/EFT ile:", "By bank transfer:", "Per Überweisung:", "Банковским переводом:") +
               " <b>₺" + nf.format(havTL) + "</b> (" +
-              L("%" + cartPct + " indirimli", cartPct + "% off", cartPct + " % Rabatt", "скидка " + cartPct + " %") + ")</p>" : "") +
+              L("%" + pctTxt(cartPct) + " indirimli", pctTxt(cartPct) + "% off", pctTxt(cartPct) + " % Rabatt", "скидка " + pctTxt(cartPct) + " %") + ")</p>" : "") +
             '<p class="pkg-price-note">' + vatNote(p) + "</p>";
         } else {
           priceHtml = '<div class="pkg-price"><span class="pkg-price-lbl">' + L("Fiyat", "Price", "Preis", "Цена") + '</span><strong class="pkg-poa">' + L("Teklif alın", "Get a quote", "Angebot", "По запросу") + "</strong></div>";

@@ -3,7 +3,7 @@ title: "Güneş Paneli, Akü ve MPPT Şarj Kontrol Satın Al | GESPA"
 description: "Lexron ve Arçelik güneş panelleri, LiFePO₄ akü, MPPT/PWM şarj kontrol cihazı, solar kablo ve hazır paketler. KDV dahil açık fiyat, Türkiye'ye kargo."
 canonical: https://www.gespaenerji.com/online-satis.html
 lang: tr
-dateModified: 2026-12-16
+dateModified: 2026-12-21
 publisher: "GESPA Enerji"
 ---
 
@@ -40,6 +40,26 @@ Karavan, kamp ve bağ evi
 💰 Havale/EFT ile: **₺104.950**
 
 KDV dahil · kargo ücretsiz
+
+### [WEBESTEN 12 V DC Portatif Jeneratör 1200 W (12 V Akü Doldurur)](https://www.gespaenerji.com/webesten-12v-dc-jenerator.html)
+
+Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 12 V akü şarjı
+
+**₺23.500**≈ $477
+
+💰 Havale/EFT ile: **₺22.050**
+
+KDV dahil · kargo ₺700
+
+### [WEBESTEN 24 V DC Portatif Jeneratör 1800 W (24 V Akü Doldurur)](https://www.gespaenerji.com/webesten-24v-dc-jenerator.html)
+
+Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 24 V akü şarjı
+
+**₺23.500**≈ $477
+
+💰 Havale/EFT ile: **₺22.050**
+
+KDV dahil · kargo ₺700
 
 ### [MS Teknik BOOST MPPT 24-72 V Şarj Kontrol Cihazı](https://www.gespaenerji.com/elektrikli-arac-donusum.html)
 
@@ -452,6 +472,16 @@ Geniş bahçe, sokak, site, otopark ve fabrika sahası
 💰 Havale/EFT ile: **₺2.550**
 
 KDV dahil · kargo ₺250
+
+### [WEBESTEN 48 V DC Portatif Jeneratör 1800 W (48 V Akü Doldurur)](https://www.gespaenerji.com/webesten-48v-dc-jenerator.html)
+
+Off-grid güneş sistemleri, karavan, tekne ve bağ evinde 48 V akü şarjı
+
+**₺23.500**≈ $477
+
+💰 Havale/EFT ile: **₺22.050**
+
+KDV dahil · kargo ₺700
 
 Sıkça Sorulan Sorular
 

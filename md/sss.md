@@ -3,7 +3,7 @@ title: "Sıkça Sorulan Sorular — Güneş Enerjisi, Sipariş ve Kurulum"
 description: "Güneş enerjisi santrali, akü, elektrikli araç güneş dönüşümü, sipariş, kargo, ödeme ve kurulum hakkında sık sorulan soruların cevapları tek sayfada."
 canonical: https://www.gespaenerji.com/sss.html
 lang: tr
-dateModified: 2026-12-16
+dateModified: 2026-12-21
 publisher: "GESPA Enerji"
 ---
 
@@ -432,6 +432,34 @@ LiFePO₄ batarya için 2000 çevrim değeri verilmiştir; günde bir tam şarj-
 Türkiye'nin her yerine kargo ile gönderiyoruz. Antalya bölgesinde isteğe bağlı yerinde kurulum yapıyoruz; diğer illerde bağlantıyı telefonla birlikte planlıyoruz.
 
 [Sayfaya git →](https://www.gespaenerji.com/lexron-guc-istasyonu-1200w.html)
+
+## DC portatif jeneratör — akü şarjı (WEBESTEN 12/24/48 V)
+
+### Hangi modeli seçmeliyim?
+
+Akü bankanızın gerilimine göre seçin: 12 V akü için 12 V model (1200 W, 85 A), 24 V akü için 24 V model (1800 W, 65 A), 48 V akü için 48 V model (1800 W, 35 A). Emin değilseniz akü etiketinin fotoğrafını WhatsApp'tan gönderin.
+
+### 220 V cihaz bağlanır mı?
+
+Doğrudan bağlanmaz. Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.
+
+### Lityum aküyle kullanılır mı?
+
+Lityum akü uyumu üretici bilgisinde yer almıyor. Akünüzün BMS'ine göre sipariş öncesi bizimle teyit edin; üreticiden teyit edelim.
+
+### Ne kadar ses yapar?
+
+Üreticinin verdiği çalışma gürültüsü 52–58 dB'dir. Bu değerin hangi mesafede ve hangi yükte ölçüldüğü belirtilmemiştir.
+
+### Kapalı alanda çalışır mı?
+
+Hayır. Jeneratörde içten yanmalı motor vardır; egzoz gazı nedeniyle yalnız açık havada çalıştırın, kapalı alanda asla çalıştırmayın.
+
+### Yakıt türü, tüketim ve ağırlığı nedir?
+
+Yakıt türü, depo hacmi, tüketim, çalışma süresi ve ağırlık üretici bilgisinde yer almıyor. Bize yazın, üreticiden teyit edelim.
+
+[Sayfaya git →](https://www.gespaenerji.com/webesten-12v-dc-jenerator.html)
 
 ## PV güneş enerjili su ısıtıcı
 
