@@ -3,7 +3,7 @@ title: "Frequently Asked Questions — Solar Power, Orders and Installation"
 description: "Answers about solar power plants, batteries, EV solar conversion, ordering, shipping, payment and installation in one place. GESPA Energy, Manavgat / Antalya."
 canonical: https://www.gespaenerji.com/en/sss.html
 lang: en
-dateModified: 2026-12-16
+dateModified: 2026-12-21
 publisher: "GESPA Enerji"
 ---
 
@@ -390,6 +390,34 @@ A cycle life of 2000 cycles is given for the LiFePO₄ battery; with one full ch
 We ship anywhere in Türkiye. In the Antalya region we offer optional on-site installation; elsewhere we plan the wiring with you by phone.
 
 [Go to page →](https://www.gespaenerji.com/en/lexron-guc-istasyonu-1200w.html)
+
+## DC portable generator — battery charging (WEBESTEN 12/24/48 V)
+
+### Which model should I choose?
+
+Choose by the voltage of your battery bank: the 12 V model (1200 W, 85 A) for a 12 V battery, the 24 V model (1800 W, 65 A) for 24 V, the 48 V model (1800 W, 35 A) for 48 V. If unsure, send a photo of the battery label on WhatsApp.
+
+### Can I plug in 220 V devices?
+
+Not directly. The output is DC and charges the battery; it has no 220 V socket. 220 V devices run from your battery through an inverter.
+
+### Can it be used with a lithium battery?
+
+Lithium battery compatibility is not in the manufacturer's information. Check with us before ordering based on your battery's BMS; we'll confirm with the manufacturer.
+
+### How loud is it?
+
+The manufacturer states an operating noise of 52–58 dB. The distance and load at which this was measured are not stated.
+
+### Can it run indoors?
+
+No. The generator has a combustion engine; because of the exhaust gas, run it outdoors only and never in an enclosed space.
+
+### What are the fuel type, consumption and weight?
+
+Fuel type, tank capacity, consumption, running time and weight are not in the manufacturer's information. Write to us and we'll confirm with the manufacturer.
+
+[Go to page →](https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html)
 
 ## PV solar water heater
 

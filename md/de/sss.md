@@ -3,7 +3,7 @@ title: "Häufige Fragen — Solarenergie, Bestellung und Montage"
 description: "Antworten zu Solaranlagen, Akkus, Solarumrüstung von E-Fahrzeugen, Bestellung, Versand, Zahlung und Montage an einem Ort. GESPA Energy, Manavgat / Antalya."
 canonical: https://www.gespaenerji.com/de/sss.html
 lang: de
-dateModified: 2026-12-16
+dateModified: 2026-12-21
 publisher: "GESPA Enerji"
 ---
 
@@ -390,6 +390,34 @@ Für den LiFePO₄-Akku sind 2000 Zyklen angegeben; bei einem vollen Lade-Entlad
 Wir versenden in die ganze Türkei. In der Region Antalya bieten wir optional die Montage vor Ort an; anderswo planen wir den Anschluss telefonisch mit Ihnen.
 
 [Zur Seite →](https://www.gespaenerji.com/de/lexron-guc-istasyonu-1200w.html)
+
+## DC-Stromerzeuger — Akkuladung (WEBESTEN 12/24/48 V)
+
+### Welches Modell soll ich wählen?
+
+Wählen Sie nach der Spannung Ihrer Batteriebank: 12-V-Modell (1200 W, 85 A) für 12-V-Batterien, 24-V-Modell (1800 W, 65 A) für 24 V, 48-V-Modell (1800 W, 35 A) für 48 V. Wenn Sie unsicher sind, schicken Sie uns ein Foto des Batterieetiketts per WhatsApp.
+
+### Kann ich 220-V-Geräte anschließen?
+
+Nicht direkt. Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.
+
+### Funktioniert er mit Lithium-Batterien?
+
+Die Lithium-Kompatibilität steht nicht in den Herstellerangaben. Klären Sie es vor der Bestellung anhand des BMS Ihrer Batterie mit uns; wir fragen beim Hersteller nach.
+
+### Wie laut ist er?
+
+Der Hersteller gibt ein Betriebsgeräusch von 52–58 dB an. In welchem Abstand und unter welcher Last gemessen wurde, ist nicht angegeben.
+
+### Darf er in Innenräumen laufen?
+
+Nein. Der Generator hat einen Verbrennungsmotor; wegen der Abgase nur im Freien betreiben, niemals in geschlossenen Räumen.
+
+### Welche Kraftstoffart, welchen Verbrauch und welches Gewicht hat er?
+
+Kraftstoffart, Tankinhalt, Verbrauch, Laufzeit und Gewicht stehen nicht in den Herstellerangaben. Schreiben Sie uns, wir klären es mit dem Hersteller.
+
+[Zur Seite →](https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html)
 
 ## PV-Solar-Warmwasserbereiter
 

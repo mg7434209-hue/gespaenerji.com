@@ -3,7 +3,7 @@ title: "İade, Teslimat ve Kargo Koşulları | GESPA Enerji"
 description: "GESPA Enerji teslimat ve iade koşulları: Türkiye geneli kargo, teslim süresi, hasarlı teslimat, 14 gün cayma hakkı, iade adımları, bedel iadesi ve garanti…"
 canonical: https://www.gespaenerji.com/iade-teslimat.html
 lang: tr
-dateModified: 2026-12-18
+dateModified: 2026-12-21
 publisher: "GESPA Enerji"
 ---
 
@@ -69,7 +69,7 @@ Hacimli gönderilerde (panel, tank, konstrüksiyon vb.) kargo yerine ambar/nakli
 
 ## 3. Teslimat Süresi
 
-Ödemenin hesabımıza geçmesinden itibaren ürün **2–5 iş günü** içinde kargoya verilir. Kargo firmasının teslim süresi il/ilçeye göre değişir. Yasal azami teslim süresi **30 gündür**. Stok durumu ürün sayfasında "Stokta / tedarikte " olarak belirtilir; tedarik gerektiren ürünlerde süre sipariş teyidinde ayrıca bildirilir.
+Ödemenin hesabımıza geçmesinden itibaren ürün **2–5 iş günü** içinde kargoya verilir. Ürün sayfasında farklı bir kargoya veriliş süresi belirtilmişse o süre geçerlidir. Kargo firmasının teslim süresi il/ilçeye göre değişir. Yasal azami teslim süresi **30 gündür**. Stok durumu ürün sayfasında "Stokta / tedarikte " olarak belirtilir; tedarik gerektiren ürünlerde süre sipariş teyidinde ayrıca bildirilir.
 
 ## 4. Hasarlı Teslimat
 

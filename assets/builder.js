@@ -346,7 +346,7 @@
         "</small></span><b>" + money(r.shopList) + "</b></div>";
       if (r.shopCart < r.shopList) {
         h += '<p class="bld-havale">💰 ' + L("Mağaza ürünleri havale/EFT ile:", "Shop products by bank transfer:", "Shop-Produkte per Überweisung:", "Товары магазина переводом:") +
-          " <b>" + money(r.shopCart) + "</b>" + (r.pct ? " (" + L("%" + nf1(r.pct) + " indirimli", nf1(r.pct) + "% off", nf1(r.pct) + " % Rabatt", "скидка " + nf1(r.pct) + " %") + ")" : "") + "</p>";
+          " <b>" + money(r.shopCart) + "</b>" + (r.pct ? " (" + L("%" + Math.round(r.pct) + " indirimli", Math.round(r.pct) + "% off", Math.round(r.pct) + " % Rabatt", "скидка " + Math.round(r.pct) + " %") + ")" : "") + "</p>";
       }
     }
     if (r.firm) {

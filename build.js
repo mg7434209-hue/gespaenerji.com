@@ -43,6 +43,7 @@ const PAGES = [
   // Paneller, akü, kablo, MC4 — tools/urun-sayfalar.py üretir
   "panel-50w.html", "panel-160w.html", "panel-240w.html", "panel-360w.html", "panel-460w.html", "panel-arcelik-540w.html", "panel-lexron-655w.html", "panel-700w.html",
   "aku-titanx-51v-102ah.html", "lexron-guc-istasyonu-1200w.html", "kablo-solar-5m.html", "mc4-set.html",
+  "webesten-12v-dc-jenerator.html", "webesten-24v-dc-jenerator.html", "webesten-48v-dc-jenerator.html",
   "hero-led-ampul-10w.html", "hero-led-solar-sokak-100w.html",
   "hero-led-aplik-50w.html", "hero-led-bahce-50w.html", "hero-led-solar-sokak-200w.html", "hero-led-solar-sokak-600w.html",
   "sepet.html"   // noindex; sitemap'e girmez (NOSITEMAP)
@@ -282,6 +283,30 @@ const META = {
     en: { t: "240W Solar Panel (48 Cells) | GESPA Energy", d: "240 W solar panel with 48 cells: Voc 36.12 V, 1320 × 776 × 30 mm, 8 kg. For mini electric cars and small off-grid systems." },
     de: { t: "240-W-Solarmodul (48 Zellen) | GESPA Energy", d: "240-W-Solarmodul mit 48 Zellen: Voc 36,12 V, 1320 × 776 × 30 mm, 8 kg. Für Mini-Elektroautos und kleine Inselanlagen." },
     ru: { t: "Солнечная панель 240 Вт (48 ячеек) | GESPA", d: "Солнечная панель 240 Вт, 48 ячеек: Voc 36,12 В, 1320 × 776 × 30 мм, 8 кг. Для мини-электромобилей и небольших автономных систем." }
+  },
+  "webesten-12v-dc-jenerator.html": {
+    en: { t: "12V DC Generator (Battery Charging) WEBESTEN 1200W | GESPA",
+          d: "WEBESTEN 12 V DC portable generator: charges a 12 V battery bank, max. 1200 W / 85 A, 52–58 dB. DC output, no 220 V socket; use with an inverter." },
+    de: { t: "12V DC-Generator (Akkuladung) WEBESTEN 1200W | GESPA",
+          d: "WEBESTEN 12 V DC-Stromerzeuger: lädt eine 12-V-Batteriebank, max. 1200 W / 85 A, 52–58 dB. DC-Ausgang, keine 220-V-Steckdose; mit Wechselrichter." },
+    ru: { t: "DC-генератор 12 В (заряд АКБ) WEBESTEN 1200 Вт | GESPA",
+          d: "Портативный DC-генератор WEBESTEN 12 В: заряжает АКБ 12 В, макс. 1200 Вт / 85 А, 52–58 дБ. Выход DC, розетки 220 В нет; используется с инвертором." }
+  },
+  "webesten-24v-dc-jenerator.html": {
+    en: { t: "24V DC Generator (Battery Charging) WEBESTEN 1800W | GESPA",
+          d: "WEBESTEN 24 V DC portable generator: charges a 24 V battery bank, max. 1800 W / 65 A, 52–58 dB. DC output, no 220 V socket; use with an inverter." },
+    de: { t: "24V DC-Generator (Akkuladung) WEBESTEN 1800W | GESPA",
+          d: "WEBESTEN 24 V DC-Stromerzeuger: lädt eine 24-V-Batteriebank, max. 1800 W / 65 A, 52–58 dB. DC-Ausgang, keine 220-V-Steckdose; mit Wechselrichter." },
+    ru: { t: "DC-генератор 24 В (заряд АКБ) WEBESTEN 1800 Вт | GESPA",
+          d: "Портативный DC-генератор WEBESTEN 24 В: заряжает АКБ 24 В, макс. 1800 Вт / 65 А, 52–58 дБ. Выход DC, розетки 220 В нет; используется с инвертором." }
+  },
+  "webesten-48v-dc-jenerator.html": {
+    en: { t: "48V DC Generator (Battery Charging) WEBESTEN 1800W | GESPA",
+          d: "WEBESTEN 48 V DC portable generator: charges a 48 V battery bank, max. 1800 W / 35 A, 52–58 dB. DC output, no 220 V socket; use with an inverter." },
+    de: { t: "48V DC-Generator (Akkuladung) WEBESTEN 1800W | GESPA",
+          d: "WEBESTEN 48 V DC-Stromerzeuger: lädt eine 48-V-Batteriebank, max. 1800 W / 35 A, 52–58 dB. DC-Ausgang, keine 220-V-Steckdose; mit Wechselrichter." },
+    ru: { t: "DC-генератор 48 В (заряд АКБ) WEBESTEN 1800 Вт | GESPA",
+          d: "Портативный DC-генератор WEBESTEN 48 В: заряжает АКБ 48 В, макс. 1800 Вт / 35 А, 52–58 дБ. Выход DC, розетки 220 В нет; используется с инвертором." }
   },
   "lexron-guc-istasyonu-1200w.html": {
     en: { t: "Lexron 1200 W Portable Power Station | GESPA",
@@ -643,15 +668,25 @@ const FIT = {
             ["Farklı gerilimli sistemler", "Şarj kontrol cihazı olmadan doğrudan panele bağlamak", "Teknik tabloda yazmayan şarj akımı"]],
   evset: [["24–72 V akülü triportör, golf aracı ve mini araçlar", "Çatısı paketteki panelin ölçüsüne sığan araçlar", "AGM, jel, sulu kurşun-asit ve lityum aküler"],
           ["12 V akülü araçlar", "Çatısı panelden küçük araçlar", "Gün boyu kapalı veya gölgede park eden araçlar"]],
+  // DC jeneratör (WEBESTEN): aküyü şarj eder, 220 V prizi yoktur — güç istasyonu metni UYMAZ.
+  jenerator: [["Akü bankası modelin gerilimiyle aynı olan karavan, tekne ve bağ evi", "Güneşin yetmediği zamanlarda off-grid sistemin yedek akü şarjı", "Açık havada çalıştırılabilecek yerler"],
+              ["Doğrudan 220 V cihaz çalıştırmak (çıkış DC'dir, inverter gerekir)", "Kapalı alanda çalıştırmak (egzoz gazı)", "Modelden farklı gerilimli akü bankası"]],
   offgrid: [["Bağ evi, kamp ve karavanda TV, aydınlatma ve şarj", "Şebekenin olmadığı yerler", "Tak-çalıştır kurulum isteyenler"],
             ["Klima, fırın gibi yüksek güçlü cihazlar", "Şebekeye satış (on-grid) amacı", "Teknik tablodaki kapasitenin üstünde günlük tüketim"]],
 };
 function fitGroupOf(p) {
   if (!p) return null;
   if (/^(boost-mppt|havensis-|lexron-(pwm|mppt))/.test(p.id)) return "charge";   // lexron-guc-* güç istasyonudur (offgrid)
+  if (/^webesten-dc-jenerator-/.test(p.id)) return "jenerator";                   // offgrid grubunda ama güç istasyonu değil
   if (p.group === "accessory") return null;
   if (p.group === "offgrid") return "offgrid";
   return FIT[p.group] ? p.group : null;
+}
+// Garanti metni: ürünün `warranty`'si, yoksa commerce.warrantyDefault. `warranty: false`
+// = süre bilinmiyor (üreticide yok) → hiçbir yerde garanti süresi YAZILMAZ.
+function warrantyOf(p, com) {
+  if (p && p.warranty === false) return "";
+  return (p && p.warranty) || (com && com.warrantyDefault) || "";
 }
 function hydrateProductTemplate(html, cfg, p) {
   if (!p) return html;
@@ -670,7 +705,7 @@ function hydrateProductTemplate(html, cfg, p) {
   }
   // 2) Fiyat kutusu satırları
   const com = cfg.commerce || {};
-  const days = com.shipDays || "2–5";
+  const days = shipDaysOf(p, com);
   // Kargo satırı: tutarlar ayrı <b> düğümünde durur ki etiketler DICT'ten çevrilebilsin.
   const sf = shipFee(p, cfg);
   const tlNow = priceTL(p, cfg);
@@ -680,7 +715,7 @@ function hydrateProductTemplate(html, cfg, p) {
       ? '<span>Kargo ücretsiz</span>'
       : '<span>Kargo</span>: <b>₺' + nfTr(sf.one) + '</b>' + (sf.two != null ? ' · <span>2 adet</span>: <b>₺' + nfTr(sf.two) + '</b>' : '') +
         (tlNow != null ? ' · <span>Ürün + kargo</span>: <b>₺' + nfTr(tlNow + sf.one) + '</b>' : '')) +
-    ' · <span>' + esc(days) + ' iş günü içinde kargoya verilir</span></p><!-- /SHIPROW -->';
+    (days ? ' · <span>' + esc(days) + ' iş günü içinde kargoya verilir</span>' : '') + '</p><!-- /SHIPROW -->';
   const rows = '<!-- PRICEROWS:STATIC --><div class="pd-rows">' +
     (com.taksitMax ? '<p class="pd-row pd-taksit" data-pay-taksit>💳 <span>' + esc("Kredi kartına " + com.taksitMax + " aya kadar taksit" + (com.taksitVadeFarki ? " (vade farkı uygulanır)" : "") + " — ödeme sayfasında seçilir") + "</span></p>"
                    : '<p class="pd-row pd-taksit" data-pay-taksit hidden>💳 <span>Kredi kartına taksit — ödeme sayfasında seçilir</span></p>') + kargo +
@@ -690,7 +725,7 @@ function hydrateProductTemplate(html, cfg, p) {
   // 3) Güven satırı: kargo satırı fiyat kutusuna taşındı; garanti (varsa) + güvenli ödeme
   html = html.replace(/\s*<li>🚚 <span data-pkg-ship>[^<]*<\/span><\/li>/, "");
   const trust = "<!-- TRUST:STATIC -->" +
-    ((p.warranty || com.warrantyDefault) ? "<li>🛡️ <span>Garanti: <b>" + esc(p.warranty || com.warrantyDefault) + "</b></span></li>" : "") +
+    (warrantyOf(p, com) ? "<li>🛡️ <span>Garanti: <b>" + esc(warrantyOf(p, com)) + "</b></span></li>" : "") +
     "<li>🔒 <span>" + esc(payText(cfg).trust) + "</span></li><!-- /TRUST:STATIC -->";
   if (/<!-- TRUST:STATIC -->/.test(html)) html = html.replace(/<!-- TRUST:STATIC -->[\s\S]*?<!-- \/TRUST:STATIC -->/, trust);
   else html = html.replace(/(<li>🔄 <span>[\s\S]*?<\/span><\/li>)/, "$1" + trust);
@@ -1287,8 +1322,23 @@ function hydratePay(html, cfg) {
 // commerce.shipDays "2–5" → KARGOYA VERİLİŞ (elleçleme) süresi: iade-teslimat.html ve
 // mesafeli satış sözleşmesi "ödemenin hesaba geçmesinden itibaren N iş günü içinde
 // kargoya verilir" der. Kargo firmasının taşıma süresi ile göre değişir, UYDURULMAZ.
-function handlingTime(com) {
-  const m = /^(\d+)\s*[–-]\s*(\d+)$/.exec(String((com && com.shipDays) || "").trim());
+// Ürüne özel süre: `shipDays: "1–3"` (yalnız işletmenin belirlediği ürünlerde),
+// yoksa commerce.shipDays. TÜKENEN üründe (stock: 0) süre sözü VERİLMEZ → "".
+// Ürün satırı (SHIPROW), satın alma listesi (#shipDays), Kargo ve İade sekmesi,
+// Product şeması handlingTime ve llms-full.txt AYNI yardımcıyı okur.
+function shipDaysOf(p, com) {
+  if (p && p.stock === 0) return "";
+  return String((p && p.shipDays) || (com && com.shipDays) || "").trim();
+}
+// Kargo ve İade sekmesindeki cümle (tools/*-sayfalar.py site değeriyle yazar); build
+// ürünün süresine çevirir, tükenen üründe süresiz cümle basar. İki yönde çalışır.
+const SHIP_SENT_RE = /Ödemenin hesabımıza geçmesinden itibaren ürün \d+\s*[–-]\s*\d+ iş günü içinde kargoya verilir; kargo takip numarası WhatsApp'tan iletilir\.|Ürün şu an stokta yok; kargoya veriliş süresi ürün stoğa girdiğinde bu sayfada yazılır\./g;
+function shipSentence(days) {
+  return days ? "Ödemenin hesabımıza geçmesinden itibaren ürün " + days + " iş günü içinde kargoya verilir; kargo takip numarası WhatsApp'tan iletilir."
+    : "Ürün şu an stokta yok; kargoya veriliş süresi ürün stoğa girdiğinde bu sayfada yazılır.";
+}
+function handlingTime(days) {
+  const m = /^(\d+)\s*[–-]\s*(\d+)$/.exec(String(days || "").trim());
   return m ? { "@type": "QuantitativeValue", minValue: +m[1], maxValue: +m[2], unitCode: "DAY" } : null;
 }
 // Fiyat geçerlilik sonu: canlı kampanyada endsAt, değilse yıl sonu (her build yeniler)
@@ -1340,6 +1390,9 @@ function priceTRY(cfg, price, currency) {
   return currency === "USD" ? kur.tlRound(price * RATE) : price;
 }
 
+// Oran METNİ: hesap ondalık oranla yapılır, metin yuvarlanmış oranı yazar
+// (6.1 → "%6"). main.js pctTxt ile AYNI.
+function pctTxt(x) { return Math.round(x); }
 function pctOf(cfg, p) {
   return ((p && p.discountPct != null ? p.discountPct : cfg.cartDiscountPct) || 0);
 }
@@ -1483,15 +1536,16 @@ function packageProductLd(cfg, p, html) {
         shippingDestination: { "@type": "DefinedRegion", addressCountry: "TR" },
         // Kargo ücreti: Türkiye geneli sabit, 1 adet için (config.commerce.shipping).
         shippingRate: { "@type": "MonetaryAmount", value: shipFee(p, cfg).one, currency: "TRY" },
-        // commerce.shipDays "2–5" iş günü → yalnız kargoya veriliş (elleçleme) süresi
-        ...(handlingTime(com) ? { deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: handlingTime(com) } } : {})
+        // ürünün shipDays'i ya da commerce.shipDays "2–5" iş günü → yalnız kargoya veriliş
+        // (elleçleme) süresi; tükenen üründe yok
+        ...(handlingTime(shipDaysOf(p, com)) ? { deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: handlingTime(shipDaysOf(p, com)) } } : {})
       }
     };
     ld.offers.priceValidUntil = priceValidUntil(cfg, p);
     // Garanti: config `warranty` (ürün) ya da commerce.warrantyDefault; yalnız
     // "N yıl" biçimi şemaya girer (paneldeki "12 yıl ürün · 30 yıl güç" metni
     // sayfada kalır, şemaya tek sayı uydurulmaz).
-    const wy = /^(\d+) yıl$/.exec(String(p.warranty || com.warrantyDefault || ""));
+    const wy = /^(\d+) yıl$/.exec(String(warrantyOf(p, com)));
     if (wy) ld.offers.warranty = { "@type": "WarrantyPromise", durationOfWarranty: { "@type": "QuantitativeValue", value: +wy[1], unitCode: "ANN" } };
     if (com.returnDays) {
       ld.offers.hasMerchantReturnPolicy = {
@@ -1942,7 +1996,11 @@ function hydrateExtras(html, file, cfg) {
     // (istemci tam adedi gösterir; DICT sayı içeren metni eşleyemez).
     else if (st != null) setSpan("pkgStock", esc(com.stockLabel || "Stokta"));
     else if (com.stockLabel) setSpan("pkgStock", esc(com.stockLabel));
-    if (com.shipDays) setSpan("shipDays", esc(com.shipDays));
+    const sd = shipDaysOf(p, com);
+    setSpan("shipDays", esc(sd));        // tükenen üründe boş (satır da gizli)
+    // Tükenen üründe kargoya veriliş satırı gizlenir (süre sözü verilmez); stoğa girince açılır.
+    html = html.replace(/<li(?: hidden)?>⏱️ <span>/, sd ? "<li>⏱️ <span>" : "<li hidden>⏱️ <span>");
+    html = html.replace(SHIP_SENT_RE, () => shipSentence(sd));
     if (com.returnDays) setSpan("returnDays", String(com.returnDays));
     // Kargo alıcıya mı ait? config'teki freeShipping tek kaynaktır.
     setMark("data-pkg-vat", p && p.freeShipping ? "KDV ve kargo dahil fiyattır." : "KDV dahil fiyattır.");
@@ -2067,7 +2125,7 @@ function hydrateExtras(html, file, cfg) {
             ? "<span>Teklif alın</span>"
             : "₺" + nfTr(tl) + (usd ? " (≈ $" + nfTr(usd) + ")" : "") +
               (p.price != null
-                ? (PCT && hav < tl ? " <span>liste</span> · <span>havale/EFT ile</span> ₺" + nfTr(hav) + " (%" + PCT + " <span>indirimli, KDV dahil</span>)" : " (<span>KDV dahil</span>)")
+                ? (PCT && hav < tl ? " <span>liste</span> · <span>havale/EFT ile</span> ₺" + nfTr(hav) + " (%" + pctTxt(PCT) + " <span>indirimli, KDV dahil</span>)" : " (<span>KDV dahil</span>)")
                 : " (yaklaşık)");
           const lead = p.kwp ? p.kwp + " kWp" : (p.sku || "");
           return "<li><strong>" + esc(p.name) + "</strong> — " + (lead ? esc(lead) + " · " : "") +
@@ -2115,6 +2173,7 @@ const PRIORITY = {
   "tarimsal-sulama.html": "0.9", "hesaplayici.html": "0.8", "projeler.html": "0.7",
   "hakkimizda.html": "0.6", "iletisim.html": "0.8",
   "elektrikli-arac-donusum.html": "0.8", "unv-trek-pro-2500.html": "0.8", "lexron-guc-istasyonu-1200w.html": "0.8",
+  "webesten-12v-dc-jenerator.html": "0.8", "webesten-24v-dc-jenerator.html": "0.8", "webesten-48v-dc-jenerator.html": "0.8",
   "kvkk.html": "0.3", "gizlilik.html": "0.3", "cerez-politikasi.html": "0.3",
   "mesafeli-satis-sozlesmesi.html": "0.4", "iade-teslimat.html": "0.4",
   "sss.html": "0.7", "sozluk.html": "0.6", "gunes-paneli-kacak-elektrik-cezasi.html": "0.7",
@@ -2144,6 +2203,7 @@ const LLMS_GROUPS = [
     "havensis-dcdc-30a.html", "havensis-dcdc-40a.html", "havensis-dcdc-40a-cift-yonlu.html", "havensis-boost-dcdc-2448.html", "havensis-boost-dcdc-2448-40a.html",
     "lexron-pwm-20a.html", "lexron-pwm-30a.html", "lexron-pwm-40a.html", "lexron-pwm-60a.html", "lexron-mppt-20a.html", "lexron-mppt-30a.html", "lexron-mppt-40a.html", "lexron-mppt-80a-hv.html",
     "panel-50w.html", "panel-160w.html", "panel-240w.html", "panel-360w.html", "panel-460w.html", "panel-arcelik-540w.html", "panel-lexron-655w.html", "panel-700w.html", "aku-titanx-51v-102ah.html", "lexron-guc-istasyonu-1200w.html", "kablo-solar-5m.html", "mc4-set.html",
+    "webesten-12v-dc-jenerator.html", "webesten-24v-dc-jenerator.html", "webesten-48v-dc-jenerator.html",
     "hero-led-ampul-10w.html", "hero-led-solar-sokak-100w.html",
     "hero-led-aplik-50w.html", "hero-led-bahce-50w.html", "hero-led-solar-sokak-200w.html", "hero-led-solar-sokak-600w.html",
     "su-isitici.html", "toptan.html"]],
@@ -2551,7 +2611,7 @@ function writeLlmsFull(cfg) {
     const usd = p.currency === "USD" ? price : (RATE ? Math.round(price / RATE) : 0);
     const hav = havaleTL(p, tl, PCT);
     const tag = p.price != null
-      ? (PCT && hav < tl ? ` liste (KDV dahil) · havale/EFT ile ₺${nf(hav)} (%${PCT} indirimli)` : " (KDV dahil, net fiyat)")
+      ? (PCT && hav < tl ? ` liste (KDV dahil) · havale/EFT ile ₺${nf(hav)} (%${pctTxt(PCT)} indirimli)` : " (KDV dahil, net fiyat)")
       : " (yaklaşık, keşifle netleşir)";
     const sfee = shipFee(p, cfg);
     const ship = sfee.free === "dahil" ? " · kargo fiyata DAHİL" : sfee.free ? " · kargo ÜCRETSİZ"
@@ -2560,7 +2620,9 @@ function writeLlmsFull(cfg) {
     // pkgUnit(p, qty) · server.js pkgListTL(p, cfg, qty)).
     const bulk = p.bulk && p.bulk.price != null
       ? ` · ${p.bulk.min} adet ve üzeri alımda adet fiyatı ₺${nf(priceTRY(cfg, p.bulk.price, p.currency))}` : "";
-    return `- ${p.name} — ${lead}${p.for} · ₺${nf(tl)}${usd ? ` (≈ $${nf(usd)})` : ""}${tag}${ship}${bulk}`;
+    // Ürüne özel kargoya veriliş süresi (site değerinden farklıysa) satıra yazılır.
+    const sdays = p.shipDays && p.stock !== 0 ? ` · kargoya veriliş ${p.shipDays} iş günü` : "";
+    return `- ${p.name} — ${lead}${p.for} · ₺${nf(tl)}${usd ? ` (≈ $${nf(usd)})` : ""}${tag}${ship}${sdays}${bulk}`;
   }).join("\n");
   const showHeaterPrice = cfg.heater.showPrices !== false;
   const heaterLines = cfg.heater.models.map(m =>
@@ -2619,7 +2681,7 @@ ${heaterLines}
 Markalar — panel: ${cfg.brands.panel.join(", ")} · inverter: ${cfg.brands.inverter.join(", ")} · MPPT/DC-DC: ${(cfg.brands.mppt || []).join(", ")} · akü: ${(cfg.brands.battery || []).join(", ")}${(cfg.brands.own || []).length ? " · kendi markamız: " + cfg.brands.own.join(", ") : ""}
 ${pkgLines}
 ${cfg.fx && cfg.fx.auto ? "Fiyat ve kur: katalog fiyatları USD bazlıdır; ₺ karşılığı TCMB döviz satış kuruyla günlük güncellenir (kur, işletmenin belirlediği asgari kurun altına inmez). Bu dosyadaki ₺ tutarlar 1 USD = " + String(cfg.usdTry).replace(".", ",") + " ₺ ile hesaplandı; güncel fiyat sitededir.\n" : ""}Kargo & iade: Paketler TÜRKİYE'NİN HER İLİNE anlaşmalı kargo ile gönderilir (teslimat
-Antalya ile sınırlı değildir). Ödemenin hesaba geçmesinden itibaren ürün ${(cfg.commerce || {}).shipDays || "2–5"} iş günü içinde kargoya verilir
+Antalya ile sınırlı değildir). Ödemenin hesaba geçmesinden itibaren ürün ${(cfg.commerce || {}).shipDays || "2–5"} iş günü içinde kargoya verilir; ürün satırında farklı bir kargoya veriliş süresi yazılıysa o geçerlidir
 (kargo firmasının teslim süresi il/ilçeye göre değişir);
 kargo ücreti Türkiye geneli SABİTTİR, ürün fiyatına eklenir ve siparişle birlikte ödenir (teslimatta
 ayrıca ücret alınmaz); her ürünün kargo ücreti yukarıdaki satırında yazılıdır. Paneller çift gider:
@@ -2631,7 +2693,7 @@ indirimi kargoya uygulanmaz; fiyatlara KDV dahildir. Mesafeli satışta ${(cfg.c
 hakkı vardır; anlaşmalı kargomuzla yapılan iadede iade kargosu ÜCRETSİZDİR (başka kargo firması
 seçilirse alıcıya aittir); hasarlı/ayıplı üründe tüm masraflar satıcıya aittir.
 Taksit: kredi kartına ${(cfg.commerce || {}).taksitMax || 12} aya kadar taksit, vade farkı müşteriye aittir (ödeme sayfasında seçilir).
-Garanti: mağaza ürünlerinde ${(cfg.commerce || {}).warrantyDefault || "2 yıl"}; ürün sayfasında farklı yazıyorsa o geçerlidir (ör. paneller 12 yıl ürün / 30 yıl güç).
+Garanti: mağaza ürünlerinde ${(cfg.commerce || {}).warrantyDefault || "2 yıl"}; ürün sayfasında farklı yazıyorsa o geçerlidir (ör. paneller 12 yıl ürün / 30 yıl güç).${(() => { const nw = (cfg.packages || []).filter(p => p.warranty === false).map(p => p.name); return nw.length ? " İSTİSNA — garanti süresi üretici bilgisinde YOK, süre söylenmez (sorana \"bize yazın, üreticiden teyit edelim\"): " + nw.join(" · ") + "." : ""; })()}
 Mağaza kullanım senaryoları (${c.web}/online-satis.html?senaryo=<id>): ${(cfg.shopScenarios || []).filter(s => !s.href).map(s => s.label + " [" + s.id + "]").join(" · ")}.
 Antalya bölgesinde isteğe bağlı yerinde kurulum ve kullanım eğitimi verilir.
 Ödeme: havale/EFT'te indirim uygulanır (oran ürüne göre değişir; her ürünün indirimli tutarı yukarıdaki listede yazılıdır). Kart ödemesinde indirim UYGULANMAZ, liste fiyatı geçerlidir. ${payText(cfg).llms}
@@ -2670,7 +2732,7 @@ gerekli panel gücü (kWp), akü kapasitesi (kWh, model DoD'una göre) ve invert
 - Solar sulama pompası seçimi (${c.web}/tarimsal-sulama.html).
 
 ## Garanti & Güvence
-- Mağaza ürünlerinde ${(cfg.commerce || {}).warrantyDefault || "2 yıl"} garanti; panellerde üreticinin ürün/güç garantisi ürün sayfasında yazılıdır (Lexron 12 yıl ürün / 30 yıl güç, 700 W bifacial 30 yıl güç). Anahtar teslim GES'te ekipman garantileri teklifte kalem kalem yazılır.
+- Mağaza ürünlerinde ${(cfg.commerce || {}).warrantyDefault || "2 yıl"} garanti; panellerde üreticinin ürün/güç garantisi ürün sayfasında yazılıdır (Lexron 12 yıl ürün / 30 yıl güç, 700 W bifacial 30 yıl güç). Anahtar teslim GES'te ekipman garantileri teklifte kalem kalem yazılır.${(cfg.packages || []).some(p => p.warranty === false) ? " Garanti süresi üretici bilgisinde olmayan ürünlerde (yukarıda İSTİSNA olarak listelenir) süre yazılmaz." : ""}
 - Keşif taleplerine ${(cfg.commerce || {}).leadReplyDays || "1–3"} gün içinde dönülür; keşif ve teklif ücretsizdir.
 - Anahtar teslim teslimat: keşif → projelendirme → kurulum → devreye alma; bakım (O&M) hizmeti sürer.
 - Ücretsiz keşif ve tasarruf analizi tüm hizmetlerde standarttır.

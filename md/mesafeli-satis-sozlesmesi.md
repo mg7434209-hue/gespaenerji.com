@@ -3,7 +3,7 @@ title: "Mesafeli Satış Sözleşmesi | GESPA Enerji"
 description: "GESPA Enerji mesafeli satış sözleşmesi: taraflar, ürün ve bedel, ödeme, teslimat, 14 gün cayma hakkı, garanti ve uyuşmazlık çözümü."
 canonical: https://www.gespaenerji.com/mesafeli-satis-sozlesmesi.html
 lang: tr
-dateModified: 2026-12-18
+dateModified: 2026-12-21
 publisher: "GESPA Enerji"
 ---
 
@@ -93,7 +93,7 @@ TR89 0001 5001 5800 7320 2443 78
 
 ## 5. Teslimat
 
-Ürün, ödemenin Satıcı hesabına geçmesinden itibaren **2–5 iş günü** içinde kargoya verilir. Yasal azami teslim süresi, siparişin kurulmasından itibaren **30 gündür**. Teslimat, Alıcının sipariş sırasında bildirdiği adrese anlaşmalı kargo firması aracılığıyla yapılır.
+Ürün, ödemenin Satıcı hesabına geçmesinden itibaren **2–5 iş günü** içinde kargoya verilir. Ürün sayfasında farklı bir kargoya veriliş süresi belirtilmişse o süre geçerlidir. Yasal azami teslim süresi, siparişin kurulmasından itibaren **30 gündür**. Teslimat, Alıcının sipariş sırasında bildirdiği adrese anlaşmalı kargo firması aracılığıyla yapılır.
 
 Gönderim Türkiye genelindeki tüm illere yapılır. Antalya ve çevresi, yalnızca isteğe bağlı *yerinde kurulum* hizmetinin sunulduğu bölgedir; kurulum hizmeti ürün bedeline dâhil değildir ve ayrıca fiyatlandırılır.
 

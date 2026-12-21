@@ -603,6 +603,58 @@ const RECEIPT_TEST_SECRET='test-dekont-anahtari';
  assert.ok(/<g:id>panel-700w<\/g:id>[\s\S]*?<g:price>700\.00 TRY<\/g:price>/.test(fs.readFileSync(path.join(root,'urunler.xml'),'utf8')),'feed carries the shipping fee');
  const cartPage=fs.readFileSync(path.join(root,'sepet.html'),'utf8');assert.ok(/name="teslim" value="isyeri"/.test(cartPage)&&!/kargoOnay/.test(cartPage),'cart offers pick-up; pay-on-delivery checkbox is gone');
  for(const f of ['sepet.html','iade-teslimat.html','sss.html','llms-full.txt'])assert.ok(!/alıcı ödemeli|teslim alırken kargo firmasına öde/.test(fs.readFileSync(path.join(root,f),'utf8')),f+': old pay-on-delivery wording remains');}
+// WEBESTEN DC generators (21 Dec 2026): third-party brand, battery-charging DC output (no 220 V socket),
+// list ₺24.500 / havale ₺23.000 at the applied rate of 21 Dec 2026 (decimal discountPct 6.1, the text prints
+// a rounded "%6"), shared "aku-51v" shipping class, own dispatch time 1–3 business days, the 48 V out of stock.
+{const sbw={window:{}};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),sbw);const C=sbw.window.GESPA.config;
+ const kurW=require(path.join(root,'kur.js'));
+ const list=(p,r)=>kurW.tlRound(p.price*r),hav=(p,r)=>{const l=list(p,r);return Math.min(l,Math.round(l*(100-p.discountPct)/100/50)*50);};
+ const W=[['webesten-dc-jenerator-12v','webesten-12v-dc-jenerator.html','12 V','1200 W','85 A'],['webesten-dc-jenerator-24v','webesten-24v-dc-jenerator.html','24 V','1800 W','65 A'],['webesten-dc-jenerator-48v','webesten-48v-dc-jenerator.html','48 V','1800 W','35 A']];
+ const forbidden=/ultra sessiz|en iyi fiyat|benzin|yakıt tüketimi \d|garanti(si)? \d|Garanti: <b>|özel olarak tasarlanmış|uzun ömürlü|güvenli kullanım|gece rahatsız etmez|anında teslim|aynı gün kargo/i;
+ const acOut=/(220|230) ?V (AC )?(çıkış|çıkışı vardır|prizi vardır|prizli)|saf sinüs/i;
+ for(const [id,file,v,w,a] of W){
+  const p=C.packages.find(x=>x.id===id);assert.ok(p,id+': in config.packages');
+  assert.equal(p.brand,'WEBESTEN',id+': brand');assert.equal(p.ship,'aku-51v',id+': shipping class');assert.equal(p.group,'offgrid',id+': group');
+  assert.equal(p.currency,'USD',id+': USD price');assert.equal(p.url,file,id+': url');assert.equal(p.warranty,false,id+': no warranty period');
+  assert.ok(p.oldPrice==null&&!p.noCartDiscount,id+': no reference price / campaign');assert.equal(p.shipDays,'1–3',id+': own dispatch time');
+  // owner's price: list ₺24.500 / havale ₺23.000 at the applied rate of 21 Dec 2026; the static build uses config.usdTry
+  assert.equal(list(p,51.3241),24500,id+': list ₺24.500 at 51,3241');assert.equal(hav(p,51.3241),23000,id+': havale ₺23.000 at 51,3241');
+  const h=fs.readFileSync(path.join(root,file),'utf8'),nf=x=>x.toLocaleString('tr-TR');
+  assert.ok(h.includes('data-pkg-price>₺'+nf(list(p,C.usdTry))+'<')&&h.includes('data-pkg-havale>₺'+nf(hav(p,C.usdTry))+'<'),file+': static list/havale = formula at usdTry');
+  const ld=[...h.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(x=>x['@type']==='Product');
+  assert.equal(ld.brand.name,'WEBESTEN',file+': Product brand');assert.ok(!ld.aggregateRating&&!ld.review&&!ld.offers.warranty,file+': no rating, review or warranty in schema');
+  const body=h.slice(h.indexOf('<main'),h.indexOf('</main>'));
+  assert.ok(!forbidden.test(h),file+': forbidden claim');assert.ok(!acOut.test(body),file+': no 220/230 V AC output claim');
+  assert.ok(body.includes("Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır."),file+': DC / inverter sentence');
+  assert.ok(body.includes('52–58 dB')&&body.includes('50 × 30 × 46 cm')&&body.includes('<td>'+w+'</td>')&&body.includes('<td>'+v+' DC</td>')&&body.includes('<td>'+a+'</td>'),file+': manufacturer values');
+  assert.ok(/kapalı alanda asla çalıştırmayın/.test(body),file+': outdoor-only safety line');
+  assert.equal((body.match(/<tr class="is-cur">/g)||[]).length,1,file+': comparison table highlights this model');
+  for(const [,f2] of W)if(f2!==file)assert.ok(body.includes('href="'+f2+'"'),file+': links '+f2);
+  assert.equal(h.includes('webesten-dc-jenerator-12v-olcu')||h.includes('webesten-dc-jenerator-12v-kontrol'),v==='12 V',file+': "12V"-labelled images only on the 12 V page');
+  const md=fs.readFileSync(path.join(root,'md',file.replace(/\.html$/,'.md')),'utf8');assert.ok(!forbidden.test(md)&&!acOut.test(md),file+': markdown mirror clean');
+  if(v==='48 V'){
+   assert.equal(p.stock,0,id+': not in stock yet');assert.equal(ld.offers.availability,'https://schema.org/OutOfStock',file+': OutOfStock');
+   assert.ok(!ld.offers.shippingDetails.deliveryTime,file+': no handling time while out of stock');
+   assert.ok(/<li hidden>⏱️/.test(h)&&!/iş günü içinde kargoya verilir/.test(body)&&body.includes('Ürün şu an stokta yok; kargoya veriliş süresi ürün stoğa girdiğinde bu sayfada yazılır.'),file+': no dispatch promise while out of stock');
+  } else {
+   assert.ok(!('stock' in p),id+': in stock, no quantity given');assert.equal(ld.offers.availability,'https://schema.org/InStock',file+': InStock');
+   assert.deepEqual([ld.offers.shippingDetails.deliveryTime.handlingTime.minValue,ld.offers.shippingDetails.deliveryTime.handlingTime.maxValue],[1,3],file+': handlingTime 1–3');
+   assert.ok(body.includes('<b id="shipDays">1–3</b>')&&body.includes('<span>1–3 iş günü içinde kargoya verilir</span>')&&body.includes('Ödemenin hesabımıza geçmesinden itibaren ürün 1–3 iş günü içinde kargoya verilir;')&&!/2–5 iş günü/.test(body),file+': dispatch 1–3 business days');
+  }
+ }
+ // other products keep the site dispatch time; the binding policy allows a product-specific one
+ {const pp=fs.readFileSync(path.join(root,'panel-700w.html'),'utf8');assert.ok(pp.includes('<b id="shipDays">2–5</b>')&&pp.includes('<span>2–5 iş günü içinde kargoya verilir</span>')&&pp.includes('ürün 2–5 iş günü içinde kargoya verilir;'),'other products still dispatch in 2–5 business days');}
+ for(const f of ['iade-teslimat.html','mesafeli-satis-sozlesmesi.html']){const t=fs.readFileSync(path.join(root,f),'utf8');assert.ok(t.includes('Ürün sayfasında farklı bir kargoya veriliş süresi belirtilmişse o süre geçerlidir.')&&/commerce\.shipDays">2–5<\/span> iş günü/.test(t),f+': product-specific dispatch sentence next to the 2–5 rule');}
+ const lf=fs.readFileSync(path.join(root,'llms-full.txt'),'utf8');
+ assert.ok(/WEBESTEN 12 V[^\n]*%6 indirimli[^\n]*kargoya veriliş 1–3 iş günü/.test(lf)&&!/%6[.,]1/.test(lf),'llms-full: rounded rate text and own dispatch time');
+ for(const lang of ['en','de','ru'])assert.ok(fs.existsSync(path.join(root,lang,'webesten-12v-dc-jenerator.html')),lang+': generator page');
+ // homepage: the 12 V generator is the first of exactly four featured cards, marked "Yeni Ürün"
+ {const ix=fs.readFileSync(path.join(root,'index.html'),'utf8');const mp=ix.match(/<div class="m-prods">([\s\S]*?)<\/div>/)[1];
+  assert.equal((mp.match(/<a class="m-prod"/g)||[]).length,4,'home: four featured cards');
+  assert.ok(/^<a class="m-prod" href="webesten-12v-dc-jenerator.html"><span class="pkg-badge">Yeni Ürün<\/span>[\s\S]*?data-pkg-list="webesten-dc-jenerator-12v"/.test(mp),'home: generator first, labelled new, price from config');}
+ // rate text is rounded, the computation keeps the decimal
+ {const mj=fs.readFileSync(path.join(root,'assets/main.js'),'utf8'),bj=fs.readFileSync(path.join(root,'build.js'),'utf8');
+  assert.ok(/function pctTxt\(x\) \{ return Math\.round\(x\); \}/.test(mj)&&/function pctTxt\(x\) \{ return Math\.round\(x\); \}/.test(bj),'one rounding rule for the rate text');}}
 // Card provider (16 Dec 2026, business decision): tami (Garanti BBVA) is the only customer-facing card
 // provider; iyzico stays installed as an invisible fallback. Customer-visible provider text comes from ONE
 // build helper (build.js PAY_TEXT/payText → data-pay elements), the receipt from the token's `prov`.

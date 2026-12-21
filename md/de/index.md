@@ -3,7 +3,7 @@ title: "GESPA Energy — Solarprodukte & schlüsselfertige PV | Antalya"
 description: "Solarmodule, Akkus, Laderegler und fertige Sets mit Versand in die ganze Türkei; Dach-, Freiflächen- und Agrar-PV schlüsselfertig in Manavgat/Antalya seit 2005."
 canonical: https://www.gespaenerji.com/de/
 lang: de
-dateModified: 2026-12-16
+dateModified: 2026-12-21
 publisher: "GESPA Enerji"
 ---
 
@@ -30,7 +30,7 @@ Module, Akkus, Laderegler und fertige Sets mit Versand in die ganze Türkei. In 
 
 [Alle Produkte →](https://www.gespaenerji.com/de/online-satis.html)
 
-[![240-W-Solarmodul-Paket](https://www.gespaenerji.com/assets/img/products/kit-285w.webp)285W Güneş Paneli Paketi ₺24.000](https://www.gespaenerji.com/de/paket-285w.html)[![700 W Bifaziales TOPCon-Solarmodul](https://www.gespaenerji.com/assets/img/products/panel-700w.webp)700 W Bifaziales TOPCon-Solarmodul ₺8.700](https://www.gespaenerji.com/de/panel-700w.html)[![MS Teknik BOOST MPPT 24-72 V Laderegler](https://www.gespaenerji.com/assets/img/products/ev/boost-mppt-on.webp)MS Teknik BOOST MPPT 24-72 V Laderegler ₺7.200](https://www.gespaenerji.com/de/elektrikli-arac-donusum.html)[![Hero LED 200 W Solar-Straßenleuchte (Sensor, Fernbedienung)](https://www.gespaenerji.com/assets/img/products/hero-led-solar-sokak-200w.webp)Hero LED 200 W Solar-Straßenleuchte (Sensor, Fernbedienung) ₺2.250](https://www.gespaenerji.com/de/hero-led-solar-sokak-200w.html)
+[Neues Produkt ![WEBESTEN 12 V DC-Stromerzeuger 1200 W (lädt 12-V-Batterien)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 12 V DC-Stromerzeuger 1200 W (lädt 12-V-Batterien) ₺23.500](https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html)[![240-W-Solarmodul-Paket](https://www.gespaenerji.com/assets/img/products/kit-285w.webp)285W Güneş Paneli Paketi ₺24.000](https://www.gespaenerji.com/de/paket-285w.html)[![700 W Bifaziales TOPCon-Solarmodul](https://www.gespaenerji.com/assets/img/products/panel-700w.webp)700 W Bifaziales TOPCon-Solarmodul ₺8.700](https://www.gespaenerji.com/de/panel-700w.html)[![Hero LED 200 W Solar-Straßenleuchte (Sensor, Fernbedienung)](https://www.gespaenerji.com/assets/img/products/hero-led-solar-sokak-200w.webp)Hero LED 200 W Solar-Straßenleuchte (Sensor, Fernbedienung) ₺2.250](https://www.gespaenerji.com/de/hero-led-solar-sokak-200w.html)
 
 Unsere Leistungen
 

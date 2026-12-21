@@ -5,16 +5,16 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.gespaenerji.com/</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/" />
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/hero-gespa-villa.webp</image:loc><image:title>GESPA Enerji çatı güneş enerjisi sistemi kurulmuş modern villa ve saha ekibi</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN 12 V DC Portatif Jeneratör 1200 W (12 V Akü Doldurur)</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kit-285w.webp</image:loc><image:title>240W Güneş Paneli Paketi</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/panel-700w.webp</image:loc><image:title>700 W Bifacial TOPCon Güneş Paneli</image:title></image:image>
-    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/ev/boost-mppt-on.webp</image:loc><image:title>MS Teknik BOOST MPPT 24-72 V Şarj Kontrol Cihazı</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/hero-led-solar-sokak-200w.webp</image:loc><image:title>Hero LED 200 W Solar Sokak Armatürü (Sensörlü, Kumandalı)</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/projects/kemer-villa-800.webp</image:loc><image:title>Kiremit çatıya kurulu güneş enerjisi santrali — Kemer</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/projects/kirsehir-tarimsal.webp</image:loc><image:title>Arazi tipi güneş enerjisi kurulumu</image:title></image:image>
@@ -33,16 +33,16 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/en/</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/" />
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/hero-gespa-villa.webp</image:loc><image:title>GESPA Enerji çatı güneş enerjisi sistemi kurulmuş modern villa ve saha ekibi</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN 12 V DC Portable Generator 1200 W (Charges 12 V Batteries)</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kit-285w.webp</image:loc><image:title>240W Solar Panel Package</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/panel-700w.webp</image:loc><image:title>700 W Bifacial TOPCon Solar Panel</image:title></image:image>
-    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/ev/boost-mppt-on.webp</image:loc><image:title>MS Teknik BOOST MPPT 24-72 V Charge Controller</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/hero-led-solar-sokak-200w.webp</image:loc><image:title>Hero LED 200 W Solar Street Light (Sensor, Remote)</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/projects/kemer-villa-800.webp</image:loc><image:title>Solar power system on a tiled roof — Kemer</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/projects/kirsehir-tarimsal.webp</image:loc><image:title>Ground-mounted solar installation</image:title></image:image>
@@ -61,16 +61,16 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/de/</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/" />
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/hero-gespa-villa.webp</image:loc><image:title>GESPA Enerji çatı güneş enerjisi sistemi kurulmuş modern villa ve saha ekibi</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN 12 V DC-Stromerzeuger 1200 W (lädt 12-V-Batterien)</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kit-285w.webp</image:loc><image:title>240-W-Solarmodul-Paket</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/panel-700w.webp</image:loc><image:title>700 W Bifaziales TOPCon-Solarmodul</image:title></image:image>
-    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/ev/boost-mppt-on.webp</image:loc><image:title>MS Teknik BOOST MPPT 24-72 V Laderegler</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/hero-led-solar-sokak-200w.webp</image:loc><image:title>Hero LED 200 W Solar-Straßenleuchte (Sensor, Fernbedienung)</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/projects/kemer-villa-800.webp</image:loc><image:title>Solaranlage auf einem Ziegeldach — Kemer</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/projects/kirsehir-tarimsal.webp</image:loc><image:title>Freiflächen-Solaranlage</image:title></image:image>
@@ -89,16 +89,16 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/ru/</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/" />
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/hero-gespa-villa.webp</image:loc><image:title>GESPA Enerji çatı güneş enerjisi sistemi kurulmuş modern villa ve saha ekibi</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>Портативный DC-генератор WEBESTEN 12 В 1200 Вт (заряд АКБ 12 В)</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kit-285w.webp</image:loc><image:title>Пакет с панелью 240 Вт</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/panel-700w.webp</image:loc><image:title>Двусторонняя солнечная панель TOPCon 700 Вт</image:title></image:image>
-    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/ev/boost-mppt-on.webp</image:loc><image:title>Контроллер заряда MS Teknik BOOST MPPT 24-72 В</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/hero-led-solar-sokak-200w.webp</image:loc><image:title>Солнечный уличный светильник Hero LED 200 Вт (датчик, пульт)</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/projects/kemer-villa-800.webp</image:loc><image:title>Солнечная электростанция на черепичной крыше — Кемер</image:title></image:image>
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/projects/kirsehir-tarimsal.webp</image:loc><image:title>Наземная солнечная установка</image:title></image:image>
@@ -153,7 +153,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/urunler.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/urunler.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/urunler.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/urunler.html" />
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/en/urunler.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/urunler.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/urunler.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/urunler.html" />
@@ -171,7 +171,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/de/urunler.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/urunler.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/urunler.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/urunler.html" />
@@ -180,7 +180,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/ru/urunler.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/urunler.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/urunler.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/urunler.html" />
@@ -189,7 +189,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/online-satis.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/online-satis.html" />
@@ -198,7 +198,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/en/online-satis.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/online-satis.html" />
@@ -207,7 +207,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/de/online-satis.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/online-satis.html" />
@@ -216,7 +216,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/ru/online-satis.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/online-satis.html" />
@@ -2836,6 +2836,170 @@
     <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/lexron-mppt-30a.webp</image:loc><image:title>Солнечный контроллер заряда Lexron MPPT 30 А 12/24 В</image:title></image:image>
   </url>
   <url>
+    <loc>https://www.gespaenerji.com/webesten-12v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN DC portatif jeneratör, uzaktan kumanda ve akü bağlantı kablosuyla</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator-12v-olcu.webp</image:loc><image:title>WEBESTEN 12 V DC jeneratör ölçüleri: 50 × 30 × 46 cm</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator-12v-kontrol.webp</image:loc><image:title>Beş kontrol modu: manuel çalıştırma, Bluetooth, uzaktan kumanda, güç göstergesi ve LCD ekran</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps100.webp</image:loc><image:title>Havensis Solar-60AMPS-100 MPPT Şarj Kontrol Cihazı 12/24 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Havensis Solar-60AMPS 150|60 MPPT Şarj Kontrol Cihazı 12/24/36/48 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kablo-solar-5m.webp</image:loc><image:title>Solar Kablo Takımı (5 m Siyah + 5 m Kırmızı)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN DC portable generator with remote control and battery connection cable</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator-12v-olcu.webp</image:loc><image:title>WEBESTEN 12 V DC generator dimensions: 50 × 30 × 46 cm</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator-12v-kontrol.webp</image:loc><image:title>Five control modes: manual start, Bluetooth, remote control, power indicator and LCD display</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps100.webp</image:loc><image:title>Havensis Solar-60AMPS-100 MPPT Charge Controller 12/24 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Havensis Solar-60AMPS 150|60 MPPT Charge Controller 12/24/36/48 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kablo-solar-5m.webp</image:loc><image:title>Solar Cable Set (5 m Black + 5 m Red)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN DC-Stromerzeuger mit Fernbedienung und Batterieanschlusskabel</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator-12v-olcu.webp</image:loc><image:title>Maße des WEBESTEN 12 V DC-Generators: 50 × 30 × 46 cm</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator-12v-kontrol.webp</image:loc><image:title>Fünf Bedienarten: manueller Start, Bluetooth, Fernbedienung, Betriebsanzeige und LCD-Display</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps100.webp</image:loc><image:title>Havensis Solar-60AMPS-100 MPPT-Laderegler 12/24 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Havensis Solar-60AMPS 150|60 MPPT-Laderegler 12/24/36/48 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kablo-solar-5m.webp</image:loc><image:title>Solarkabel-Set (5 m Schwarz + 5 m Rot)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.gespaenerji.com/ru/webesten-12v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-12v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>Портативный DC-генератор WEBESTEN с пультом ДУ и кабелем подключения АКБ</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator-12v-olcu.webp</image:loc><image:title>Размеры DC-генератора WEBESTEN 12 В: 50 × 30 × 46 см</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator-12v-kontrol.webp</image:loc><image:title>Пять способов управления: ручной запуск, Bluetooth, пульт ДУ, индикатор питания и ЖК-дисплей</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps100.webp</image:loc><image:title>Контроллер заряда MPPT Havensis Solar-60AMPS-100 12/24 В 60 А</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Контроллер заряда MPPT Havensis Solar-60AMPS 150|60 12/24/36/48 В 60 А</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kablo-solar-5m.webp</image:loc><image:title>Комплект солнечного кабеля (5 м чёрный + 5 м красный)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.gespaenerji.com/webesten-24v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-24v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN DC portatif jeneratör, uzaktan kumanda ve akü bağlantı kablosuyla</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps100.webp</image:loc><image:title>Havensis Solar-60AMPS-100 MPPT Şarj Kontrol Cihazı 12/24 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Havensis Solar-60AMPS 150|60 MPPT Şarj Kontrol Cihazı 12/24/36/48 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kablo-solar-5m.webp</image:loc><image:title>Solar Kablo Takımı (5 m Siyah + 5 m Kırmızı)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.gespaenerji.com/en/webesten-24v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-24v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN DC portable generator with remote control and battery connection cable</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps100.webp</image:loc><image:title>Havensis Solar-60AMPS-100 MPPT Charge Controller 12/24 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Havensis Solar-60AMPS 150|60 MPPT Charge Controller 12/24/36/48 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kablo-solar-5m.webp</image:loc><image:title>Solar Cable Set (5 m Black + 5 m Red)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.gespaenerji.com/de/webesten-24v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-24v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN DC-Stromerzeuger mit Fernbedienung und Batterieanschlusskabel</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps100.webp</image:loc><image:title>Havensis Solar-60AMPS-100 MPPT-Laderegler 12/24 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Havensis Solar-60AMPS 150|60 MPPT-Laderegler 12/24/36/48 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kablo-solar-5m.webp</image:loc><image:title>Solarkabel-Set (5 m Schwarz + 5 m Rot)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.gespaenerji.com/ru/webesten-24v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-24v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-24v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>Портативный DC-генератор WEBESTEN с пультом ДУ и кабелем подключения АКБ</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps100.webp</image:loc><image:title>Контроллер заряда MPPT Havensis Solar-60AMPS-100 12/24 В 60 А</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Контроллер заряда MPPT Havensis Solar-60AMPS 150|60 12/24/36/48 В 60 А</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/kablo-solar-5m.webp</image:loc><image:title>Комплект солнечного кабеля (5 м чёрный + 5 м красный)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.gespaenerji.com/webesten-48v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-48v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN DC portatif jeneratör, uzaktan kumanda ve akü bağlantı kablosuyla</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/aku-titanx-51v-102ah.webp</image:loc><image:title>TitanX 51,2 V 102 Ah LiFePO₄ Akü</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Havensis Solar-60AMPS 150|60 MPPT Şarj Kontrol Cihazı 12/24/36/48 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/lexron-mppt-80a-hv.webp</image:loc><image:title>Lexron 80 A HV (15~230 V) MPPT Şarj Kontrol Cihazı 12/24/36/48 V</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.gespaenerji.com/en/webesten-48v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-48v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN DC portable generator with remote control and battery connection cable</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/aku-titanx-51v-102ah.webp</image:loc><image:title>TitanX 51.2 V 102 Ah LiFePO₄ Battery</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Havensis Solar-60AMPS 150|60 MPPT Charge Controller 12/24/36/48 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/lexron-mppt-80a-hv.webp</image:loc><image:title>Lexron 80 A HV (15~230 V) MPPT Solar Charge Controller 12/24/36/48 V</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.gespaenerji.com/de/webesten-48v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-48v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>WEBESTEN DC-Stromerzeuger mit Fernbedienung und Batterieanschlusskabel</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/aku-titanx-51v-102ah.webp</image:loc><image:title>TitanX 51,2 V 102 Ah LiFePO₄ Batterie</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Havensis Solar-60AMPS 150|60 MPPT-Laderegler 12/24/36/48 V 60 A</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/lexron-mppt-80a-hv.webp</image:loc><image:title>Lexron 80 A HV (15~230 V) MPPT Solar-Laderegler 12/24/36/48 V</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.gespaenerji.com/ru/webesten-48v-dc-jenerator.html</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.gespaenerji.com/ru/webesten-48v-dc-jenerator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/webesten-48v-dc-jenerator.html" />
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp</image:loc><image:title>Портативный DC-генератор WEBESTEN с пультом ДУ и кабелем подключения АКБ</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/aku-titanx-51v-102ah.webp</image:loc><image:title>Аккумулятор TitanX 51,2 В 102 А·ч LiFePO₄</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/havensis-s60amps150.webp</image:loc><image:title>Контроллер заряда MPPT Havensis Solar-60AMPS 150|60 12/24/36/48 В 60 А</image:title></image:image>
+    <image:image><image:loc>https://www.gespaenerji.com/assets/img/products/lexron-mppt-80a-hv.webp</image:loc><image:title>Солнечный контроллер заряда Lexron MPPT HV (15~230 В) 80 А 12/24/36/48 В</image:title></image:image>
+  </url>
+  <url>
     <loc>https://www.gespaenerji.com/hero-led-ampul-10w.html</loc>
     <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/hero-led-ampul-10w.html" />
@@ -3529,7 +3693,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/sss.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/sss.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/sss.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/sss.html" />
@@ -3538,7 +3702,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/en/sss.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/sss.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/sss.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/sss.html" />
@@ -3547,7 +3711,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/de/sss.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/sss.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/sss.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/sss.html" />
@@ -3556,7 +3720,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/ru/sss.html</loc>
-    <lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/sss.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/sss.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/sss.html" />
@@ -3583,13 +3747,13 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/mesafeli-satis-sozlesmesi.html</loc>
-    <lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.4</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/mesafeli-satis-sozlesmesi.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/mesafeli-satis-sozlesmesi.html" />
   </url>
   <url>
     <loc>https://www.gespaenerji.com/iade-teslimat.html</loc>
-    <lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.4</priority>
+    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/iade-teslimat.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gespaenerji.com/iade-teslimat.html" />
   </url>
