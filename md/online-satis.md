@@ -45,9 +45,9 @@ KDV dahil · kargo ücretsiz
 
 Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 12 V akü şarjı
 
-**₺23.500**≈ $477
+**₺23.400**≈ $476
 
-💰 Havale/EFT ile: **₺22.050**
+💰 Havale/EFT ile: **₺21.950**
 
 KDV dahil · kargo ₺700
 
@@ -55,9 +55,9 @@ KDV dahil · kargo ₺700
 
 Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 24 V akü şarjı
 
-**₺23.500**≈ $477
+**₺23.400**≈ $476
 
-💰 Havale/EFT ile: **₺22.050**
+💰 Havale/EFT ile: **₺21.950**
 
 KDV dahil · kargo ₺700
 
@@ -477,9 +477,9 @@ KDV dahil · kargo ₺250
 
 Off-grid güneş sistemleri, karavan, tekne ve bağ evinde 48 V akü şarjı
 
-**₺23.500**≈ $477
+**₺23.400**≈ $476
 
-💰 Havale/EFT ile: **₺22.050**
+💰 Havale/EFT ile: **₺21.950**
 
 KDV dahil · kargo ₺700
 

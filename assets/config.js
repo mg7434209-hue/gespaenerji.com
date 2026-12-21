@@ -385,7 +385,7 @@ window.GESPA.config = {
     // WEBESTEN gerçek marka: foto logosu SİLİNMEZ. Sayfaları tools/urun-sayfalar.py
     // üretir (webesten_gen()). sku = üreticinin ürün sayfasındaki kod.
     // FİYAT (işletme kararı, 21 Ara 2026): liste ₺24.500 (kartla ödenen), havale/EFT
-    // ₺23.000. price = 24.500 ÷ 51,3241 (21 Ara 2026 uygulanan kur, TCMB) = 477,36 USD.
+    // ₺23.000. price = 24.500 ÷ 51,4406 (21 Ara 2026 uygulanan kur, TCMB) = 476,28 USD.
     // discountPct 6.1 (ONDALIK): 24.500 × 0,939 = 23.005,5 → 50'ye yuvarlanınca 23.000.
     // Tam sayı oran 23.000'e inmez (%6 → 23.030 → 23.050). Hesap her yerde ondalığı
     // kabul eder; rozet/metin oranı YUVARLAYARAK yazar ("%6"), tutar ₺23.000'dir.
@@ -401,7 +401,7 @@ window.GESPA.config = {
       url: "webesten-12v-dc-jenerator.html", sku: "SJTLKUP8G3",
       brand: "WEBESTEN", warranty: false, shipDays: "1–3",
       img: "assets/img/products/webesten-dc-jenerator.webp",
-      price: 477.36, currency: "USD", discountPct: 6.1,     // ₺24.500 liste / havale ₺23.000 @ 51,3241
+      price: 476.28, currency: "USD", discountPct: 6.1,     // ₺24.500 liste / havale ₺23.000 @ 51,4406
       chips: ["⚡ Maks. 1200 W", "🔋 12 V DC · maks. 85 A", "🔊 52–58 dB"],
       for: "Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 12 V akü şarjı",
       name: "WEBESTEN 12 V DC Portatif Jeneratör 1200 W (12 V Akü Doldurur)",
@@ -413,7 +413,7 @@ window.GESPA.config = {
       url: "webesten-24v-dc-jenerator.html", sku: "006",
       brand: "WEBESTEN", warranty: false, shipDays: "1–3",
       img: "assets/img/products/webesten-dc-jenerator.webp",
-      price: 477.36, currency: "USD", discountPct: 6.1,     // ₺24.500 liste / havale ₺23.000 @ 51,3241
+      price: 476.28, currency: "USD", discountPct: 6.1,     // ₺24.500 liste / havale ₺23.000 @ 51,4406
       chips: ["⚡ Maks. 1800 W", "🔋 24 V DC · maks. 65 A", "🔊 52–58 dB"],
       for: "Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 24 V akü şarjı",
       name: "WEBESTEN 24 V DC Portatif Jeneratör 1800 W (24 V Akü Doldurur)",
@@ -427,7 +427,7 @@ window.GESPA.config = {
       url: "webesten-48v-dc-jenerator.html", sku: "007",
       brand: "WEBESTEN", warranty: false, shipDays: "1–3",
       img: "assets/img/products/webesten-dc-jenerator.webp",
-      price: 477.36, currency: "USD", discountPct: 6.1, stock: 0,   // ₺24.500 liste / havale ₺23.000 @ 51,3241
+      price: 476.28, currency: "USD", discountPct: 6.1, stock: 0,   // ₺24.500 liste / havale ₺23.000 @ 51,4406
       chips: ["⚡ Maks. 1800 W", "🔋 48 V DC · maks. 35 A", "🔊 52–58 dB"],
       for: "Off-grid güneş sistemleri, karavan, tekne ve bağ evinde 48 V akü şarjı",
       name: "WEBESTEN 48 V DC Portatif Jeneratör 1800 W (48 V Akü Doldurur)",

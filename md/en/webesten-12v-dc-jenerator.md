@@ -19,15 +19,15 @@ Product code: **SJTLKUP8G3** In stock / available to order
 
 A DC portable generator that charges a 12 V battery bank: max. 1200 W, max. 85 A. The output is DC and charges the battery; it has no 220 V socket. 220 V devices run from your battery through an inverter.
 
-**₺23.500** ≈ $477
+**₺23.400** ≈ $476
 
 Price includes VAT.
 
-💰 By bank transfer: **₺22.050**
+💰 By bank transfer: **₺21.950**
 
 💳 Up to 12 monthly instalments by card (interest applies) — chosen on the payment page
 
-🚚 Shipping: **₺700** · Product + shipping: **₺24.200** · dispatched within 1–3 business days
+🚚 Shipping: **₺700** · Product + shipping: **₺24.100** · dispatched within 1–3 business days
 
 [🛒 Add to cart](https://www.gespaenerji.com/en/sepet.html)
 

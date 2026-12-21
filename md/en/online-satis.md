@@ -45,9 +45,9 @@ VAT included · free shipping
 
 12 V battery charging in caravans, boats, country houses and off-grid solar systems
 
-**₺23.500**≈ $477
+**₺23.400**≈ $476
 
-💰 By bank transfer: **₺22.050**
+💰 By bank transfer: **₺21.950**
 
 VAT included · shipping ₺700
 
@@ -55,9 +55,9 @@ VAT included · shipping ₺700
 
 24 V battery charging in caravans, boats, country houses and off-grid solar systems
 
-**₺23.500**≈ $477
+**₺23.400**≈ $476
 
-💰 By bank transfer: **₺22.050**
+💰 By bank transfer: **₺21.950**
 
 VAT included · shipping ₺700
 
@@ -477,9 +477,9 @@ VAT included · shipping ₺250
 
 48 V battery charging in off-grid solar systems, caravans, boats and country houses
 
-**₺23.500**≈ $477
+**₺23.400**≈ $476
 
-💰 By bank transfer: **₺22.050**
+💰 By bank transfer: **₺21.950**
 
 VAT included · shipping ₺700
 
