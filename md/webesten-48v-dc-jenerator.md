@@ -19,15 +19,15 @@ publisher: "GESPA Enerji"
 
 48 V akü bankasını şarj eden DC portatif jeneratör: maks. 1800 W, maks. 35 A. Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.
 
-**₺23.500** ≈ $477
+**₺23.400** ≈ $476
 
 KDV dahil fiyattır.
 
-💰 Havale/EFT ile: **₺22.050**
+💰 Havale/EFT ile: **₺21.950**
 
 💳 Kredi kartına 12 aya kadar taksit (vade farkı uygulanır) — ödeme sayfasında seçilir
 
-🚚 Kargo: **₺700** · Ürün + kargo: **₺24.200**
+🚚 Kargo: **₺700** · Ürün + kargo: **₺24.100**
 
 [🛒 Sepete ekle](https://www.gespaenerji.com/sepet.html)
 

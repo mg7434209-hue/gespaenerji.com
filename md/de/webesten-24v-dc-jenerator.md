@@ -19,15 +19,15 @@ Artikelnummer: **006** Auf Lager / bestellbar
 
 Tragbarer DC-Stromerzeuger, der eine 24-V-Batteriebank lädt: max. 1800 W, max. 65 A. Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.
 
-**₺23.500** ≈ $477
+**₺23.400** ≈ $476
 
 Preis inkl. MwSt.
 
-💰 Per Überweisung: **₺22.050**
+💰 Per Überweisung: **₺21.950**
 
 💳 Bis zu 12 Monatsraten per Karte (mit Zinsaufschlag) — auf der Zahlungsseite wählbar
 
-🚚 Versand: **₺700** · Produkt + Versand: **₺24.200** · Versand innerhalb von 1–3 Werktagen
+🚚 Versand: **₺700** · Produkt + Versand: **₺24.100** · Versand innerhalb von 1–3 Werktagen
 
 [🛒 In den Warenkorb](https://www.gespaenerji.com/de/sepet.html)
 

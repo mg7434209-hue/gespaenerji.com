@@ -19,15 +19,15 @@ Product code: **007** Out of stock
 
 A DC portable generator that charges a 48 V battery bank: max. 1800 W, max. 35 A. The output is DC and charges the battery; it has no 220 V socket. 220 V devices run from your battery through an inverter.
 
-**₺23.500** ≈ $477
+**₺23.400** ≈ $476
 
 Price includes VAT.
 
-💰 By bank transfer: **₺22.050**
+💰 By bank transfer: **₺21.950**
 
 💳 Up to 12 monthly instalments by card (interest applies) — chosen on the payment page
 
-🚚 Shipping: **₺700** · Product + shipping: **₺24.200**
+🚚 Shipping: **₺700** · Product + shipping: **₺24.100**
 
 [🛒 Add to cart](https://www.gespaenerji.com/en/sepet.html)
 

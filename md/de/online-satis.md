@@ -45,9 +45,9 @@ Inkl. MwSt. · Versand kostenlos
 
 12-V-Akkuladung in Wohnmobilen, Booten, Gartenhäusern und Insel-Solaranlagen
 
-**₺23.500**≈ $477
+**₺23.400**≈ $476
 
-💰 Per Überweisung: **₺22.050**
+💰 Per Überweisung: **₺21.950**
 
 Inkl. MwSt. · Versand ₺700
 
@@ -55,9 +55,9 @@ Inkl. MwSt. · Versand ₺700
 
 24-V-Akkuladung in Wohnmobilen, Booten, Gartenhäusern und Insel-Solaranlagen
 
-**₺23.500**≈ $477
+**₺23.400**≈ $476
 
-💰 Per Überweisung: **₺22.050**
+💰 Per Überweisung: **₺21.950**
 
 Inkl. MwSt. · Versand ₺700
 
@@ -477,9 +477,9 @@ Inkl. MwSt. · Versand ₺250
 
 48-V-Akkuladung in Insel-Solaranlagen, Wohnmobilen, Booten und Gartenhäusern
 
-**₺23.500**≈ $477
+**₺23.400**≈ $476
 
-💰 Per Überweisung: **₺22.050**
+💰 Per Überweisung: **₺21.950**
 
 Inkl. MwSt. · Versand ₺700
 
