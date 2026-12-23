@@ -617,8 +617,8 @@ const RECEIPT_TEST_SECRET='test-dekont-anahtari';
   assert.equal(p.brand,'WEBESTEN',id+': brand');assert.equal(p.ship,'aku-51v',id+': shipping class');assert.equal(p.group,'offgrid',id+': group');
   assert.equal(p.currency,'USD',id+': USD price');assert.equal(p.url,file,id+': url');assert.equal(p.warranty,false,id+': no warranty period');
   assert.ok(p.oldPrice==null&&!p.noCartDiscount,id+': no reference price / campaign');assert.equal(p.shipDays,'1–3',id+': own dispatch time');
-  // owner's price: list ₺24.500 / havale ₺23.000 at the applied rate of 21 Dec 2026; the static build uses config.usdTry
-  assert.equal(list(p,51.4406),24500,id+': list ₺24.500 at 51,4406');assert.equal(hav(p,51.4406),23000,id+': havale ₺23.000 at 51,4406');
+  // owner's prices (23 Ara 2026): 12 V ₺24.500 · 24 V ₺26.500 · 48 V ₺28.500 list; havale = %6,1 at the applied rate 51,467; the static build uses config.usdTry
+  const WANT={'webesten-dc-jenerator-12v':[24500,23000],'webesten-dc-jenerator-24v':[26500,24900],'webesten-dc-jenerator-48v':[28500,26750]}[id];assert.equal(list(p,51.467),WANT[0],id+': list at 51,467');assert.equal(hav(p,51.467),WANT[1],id+': havale at 51,467');
   const h=fs.readFileSync(path.join(root,file),'utf8'),nf=x=>x.toLocaleString('tr-TR');
   assert.ok(h.includes('data-pkg-price>₺'+nf(list(p,C.usdTry))+'<')&&h.includes('data-pkg-havale>₺'+nf(hav(p,C.usdTry))+'<'),file+': static list/havale = formula at usdTry');
   const ld=[...h.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(x=>x['@type']==='Product');

@@ -3,7 +3,7 @@ title: "24V DC-Generator (Akkuladung) WEBESTEN 1800W | GESPA"
 description: "WEBESTEN 24 V DC-Stromerzeuger: lädt eine 24-V-Batteriebank, max. 1800 W / 65 A, 52–58 dB. DC-Ausgang, keine 220-V-Steckdose; mit Wechselrichter."
 canonical: https://www.gespaenerji.com/de/webesten-24v-dc-jenerator.html
 lang: de
-dateModified: 2026-12-21
+dateModified: 2026-12-23
 publisher: "GESPA Enerji"
 ---
 
@@ -19,15 +19,15 @@ Artikelnummer: **006** Auf Lager / bestellbar
 
 Tragbarer DC-Stromerzeuger, der eine 24-V-Batteriebank lädt: max. 1800 W, max. 65 A. Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.
 
-**₺23.400** ≈ $476
+**₺25.300** ≈ $515
 
 Preis inkl. MwSt.
 
-💰 Per Überweisung: **₺21.950**
+💰 Per Überweisung: **₺23.750**
 
 💳 Bis zu 12 Monatsraten per Karte (mit Zinsaufschlag) — auf der Zahlungsseite wählbar
 
-🚚 Versand: **₺700** · Produkt + Versand: **₺24.100** · Versand innerhalb von 1–3 Werktagen
+🚚 Versand: **₺700** · Produkt + Versand: **₺26.000** · Versand innerhalb von 1–3 Werktagen
 
 [🛒 In den Warenkorb](https://www.gespaenerji.com/de/sepet.html)
 
