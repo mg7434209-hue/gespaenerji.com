@@ -3,7 +3,7 @@ title: "24V DC Jeneratör (Akü Şarj) WEBESTEN 1800W | GESPA Enerji"
 description: "WEBESTEN 24 V DC portatif jeneratör: 24 V akü bankasını şarj eder, maks. 1800 W / 65 A, 52–58 dB. Çıkışı DC, 220 V prizi yok; inverterle kullanılır."
 canonical: https://www.gespaenerji.com/webesten-24v-dc-jenerator.html
 lang: tr
-dateModified: 2026-12-21
+dateModified: 2026-12-23
 publisher: "GESPA Enerji"
 ---
 
@@ -19,15 +19,15 @@ publisher: "GESPA Enerji"
 
 24 V akü bankasını şarj eden DC portatif jeneratör: maks. 1800 W, maks. 65 A. Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.
 
-**₺23.400** ≈ $476
+**₺25.300** ≈ $515
 
 KDV dahil fiyattır.
 
-💰 Havale/EFT ile: **₺21.950**
+💰 Havale/EFT ile: **₺23.750**
 
 💳 Kredi kartına 12 aya kadar taksit (vade farkı uygulanır) — ödeme sayfasında seçilir
 
-🚚 Kargo: **₺700** · Ürün + kargo: **₺24.100** · 1–3 iş günü içinde kargoya verilir
+🚚 Kargo: **₺700** · Ürün + kargo: **₺26.000** · 1–3 iş günü içinde kargoya verilir
 
 [🛒 Sepete ekle](https://www.gespaenerji.com/sepet.html)
 

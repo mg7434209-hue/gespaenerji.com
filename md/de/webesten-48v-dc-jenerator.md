@@ -3,7 +3,7 @@ title: "48V DC-Generator (Akkuladung) WEBESTEN 1800W | GESPA"
 description: "WEBESTEN 48 V DC-Stromerzeuger: lädt eine 48-V-Batteriebank, max. 1800 W / 35 A, 52–58 dB. DC-Ausgang, keine 220-V-Steckdose; mit Wechselrichter."
 canonical: https://www.gespaenerji.com/de/webesten-48v-dc-jenerator.html
 lang: de
-dateModified: 2026-12-21
+dateModified: 2026-12-23
 publisher: "GESPA Enerji"
 ---
 
@@ -19,15 +19,15 @@ Artikelnummer: **007** Ausverkauft
 
 Tragbarer DC-Stromerzeuger, der eine 48-V-Batteriebank lädt: max. 1800 W, max. 35 A. Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.
 
-**₺23.400** ≈ $476
+**₺27.200** ≈ $554
 
 Preis inkl. MwSt.
 
-💰 Per Überweisung: **₺21.950**
+💰 Per Überweisung: **₺25.550**
 
 💳 Bis zu 12 Monatsraten per Karte (mit Zinsaufschlag) — auf der Zahlungsseite wählbar
 
-🚚 Versand: **₺700** · Produkt + Versand: **₺24.100**
+🚚 Versand: **₺700** · Produkt + Versand: **₺27.900**
 
 [🛒 In den Warenkorb](https://www.gespaenerji.com/de/sepet.html)
 
