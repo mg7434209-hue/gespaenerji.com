@@ -3,7 +3,7 @@ title: "Solar-Pakete — Off-Grid & Bewässerung | GESPA Energy"
 description: "240-W- und 2×540-W-Solarsets für Camping, Wohnmobile und Ferienhäuser. Module, Power-Box und Kabel vergleichen; Versand in die ganze Türkei."
 canonical: https://www.gespaenerji.com/de/urunler.html
 lang: de
-dateModified: 2026-12-23
+dateModified: 2026-12-25
 publisher: "GESPA Enerji"
 ---
 
@@ -28,7 +28,7 @@ Fertige Solarpakete — klarer Lieferumfang, transparente Preise, Versand in die
 
 - **240-W-Solarmodul-Paket** — 0.24 kWp · Camping, Wohnmobil und kleine Verbraucher · ₺24.000 (≈ $488) Listenpreis · per Überweisung ₺23.300 (%3 Rabatt, inkl. MwSt. ). Komplettsystem: Plug-and-Play-Mobilkit mit 240-W-Modul, Powerbox und Kabeln. Betreibt TV, Licht und Handy-Ladung; 23–25 kg.
 - **Komplettes Solarenergiesystem** — 1.08 kWp · Wohnmobil, Camping und Gartenhaus · ₺108.200 (≈ $2.200) Listenpreis · per Überweisung ₺104.950 (%3 Rabatt, inkl. MwSt. ). Komplettes Mobilsystem mit 2× 540-W-Modulen: mit LiFePO₄-Batterie und großer Powerbox betreibt es Kühlschrank, TV, Wasch- und Spülmaschine.
-- **WEBESTEN 12 V DC-Stromerzeuger 1200 W (lädt 12-V-Batterien)** — SJTLKUP8G3 · 12-V-Akkuladung in Wohnmobilen, Booten, Gartenhäusern und Insel-Solaranlagen · ₺23.400 (≈ $476) Listenpreis · per Überweisung ₺21.950 (%6 Rabatt, inkl. MwSt. ). Tragbarer DC-Stromerzeuger, der 12-V-Batteriebänke lädt: max. 1200 W, 12 V DC-Ausgang, max. 85 A. Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.
+- **WEBESTEN 12 V DC-Stromerzeuger 1200 W (lädt 12-V-Batterien)** — SJTLKUP8G3 · 12-V-Akkuladung in Wohnmobilen, Booten, Gartenhäusern und Insel-Solaranlagen · ₺21.000 (≈ $427) Listenpreis · per Überweisung ₺19.700 (%6 Rabatt, inkl. MwSt. ). Tragbarer DC-Stromerzeuger, der 12-V-Batteriebänke lädt: max. 1200 W, 12 V DC-Ausgang, max. 85 A. Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.
 - **WEBESTEN 24 V DC-Stromerzeuger 1800 W (lädt 24-V-Batterien)** — 006 · 24-V-Akkuladung in Wohnmobilen, Booten, Gartenhäusern und Insel-Solaranlagen · ₺25.300 (≈ $515) Listenpreis · per Überweisung ₺23.750 (%6 Rabatt, inkl. MwSt. ). Tragbarer DC-Stromerzeuger, der 24-V-Batteriebänke lädt: max. 1800 W, 24 V DC-Ausgang, max. 65 A. Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.
 - **WEBESTEN 48 V DC-Stromerzeuger 1800 W (lädt 48-V-Batterien)** — 007 · 48-V-Akkuladung in Insel-Solaranlagen, Wohnmobilen, Booten und Gartenhäusern · ₺27.200 (≈ $554) Listenpreis · per Überweisung ₺25.550 (%6 Rabatt, inkl. MwSt. ). Tragbarer DC-Stromerzeuger, der 48-V-Batteriebänke lädt: max. 1800 W, 48 V DC-Ausgang, max. 35 A. Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.
 - **UNV Trek Pro 2500 W tragbare Powerstation** — ES-E2500-A2 · Camping, Wohnmobil, Außeneinsatz und Notstrom zu Hause · ₺122.800 (≈ $2.495) Listenpreis · per Überweisung ₺119.100 (%3 Rabatt, inkl. MwSt. ). Tragbare Powerstation mit 2.496 Wh Kapazität und 2.500 W Dauerleistung. Vier 230-V-Steckdosen mit reiner Sinuswelle sowie USB- und Type-C-Ausgänge versorgen bis zu 14 Geräte gleichzeitig; mit 30 ms Reaktionszeit arbeitet sie auch als unterbrechungsfreie Stromversorgung (USV). Solarmodul nicht im Lieferumfang.

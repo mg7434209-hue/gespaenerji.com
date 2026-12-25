@@ -3,7 +3,7 @@ title: "Gold-Dieselheizung mit Akku WEBESTEN | GESPA"
 description: "Tragbare WEBESTEN-Gold-Dieselheizung mit eingebautem Akku: läuft ohne Steckdose, 46 × 21 × 32 cm, Bluetooth. Abgas ins Freie führen."
 canonical: https://www.gespaenerji.com/de/webesten-gold-akulu-dizel-isitici.html
 lang: de
-dateModified: 2026-12-23
+dateModified: 2026-12-25
 publisher: "GESPA Enerji"
 ---
 
@@ -192,7 +192,7 @@ Passendes Zubehör
 
 Zusammen bestellen, alles kommt in einer Sendung.
 
-[![Lexron 1200 W Tragbare Powerstation](https://www.gespaenerji.com/assets/img/products/lexron-guc-1200w.webp)Lexron 1200 W Tragbare Powerstation1200-W-Powerstation, die 220 V liefert, wo keine Steckdose ist; die Kompatibilität mit der Heizung wird vor der Bestellung geklärt.₺26.000 Produkt ansehen →](https://www.gespaenerji.com/de/lexron-guc-istasyonu-1200w.html)[![WEBESTEN 12 V DC-Stromerzeuger 1200 W (lädt 12-V-Batterien)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 12 V DC-Stromerzeuger 1200 W (lädt 12-V-Batterien)DC-Stromerzeuger, der die 12-V-Batteriebank in Wohnmobil und Boot lädt.₺23.400 Produkt ansehen →](https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html)[![WEBESTEN 24 V DC-Stromerzeuger 1800 W (lädt 24-V-Batterien)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 24 V DC-Stromerzeuger 1800 W (lädt 24-V-Batterien)DC-Stromerzeuger für Wohnmobile und Boote mit 24-V-Batteriebank.₺25.300 Produkt ansehen →](https://www.gespaenerji.com/de/webesten-24v-dc-jenerator.html)
+[![Lexron 1200 W Tragbare Powerstation](https://www.gespaenerji.com/assets/img/products/lexron-guc-1200w.webp)Lexron 1200 W Tragbare Powerstation1200-W-Powerstation, die 220 V liefert, wo keine Steckdose ist; die Kompatibilität mit der Heizung wird vor der Bestellung geklärt.₺26.000 Produkt ansehen →](https://www.gespaenerji.com/de/lexron-guc-istasyonu-1200w.html)[![WEBESTEN 12 V DC-Stromerzeuger 1200 W (lädt 12-V-Batterien)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 12 V DC-Stromerzeuger 1200 W (lädt 12-V-Batterien)DC-Stromerzeuger, der die 12-V-Batteriebank in Wohnmobil und Boot lädt.₺21.000 Produkt ansehen →](https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html)[![WEBESTEN 24 V DC-Stromerzeuger 1800 W (lädt 24-V-Batterien)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 24 V DC-Stromerzeuger 1800 W (lädt 24-V-Batterien)DC-Stromerzeuger für Wohnmobile und Boote mit 24-V-Batteriebank.₺25.300 Produkt ansehen →](https://www.gespaenerji.com/de/webesten-24v-dc-jenerator.html)
 
 Häufige Fragen
 

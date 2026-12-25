@@ -3,7 +3,7 @@ title: "Переносной дизельный обогреватель WEBESTE
 description: "Переносной дизельный воздушный обогреватель WEBESTEN: питание от АКБ авто 12/24 В или розетки 220 В, бак 5 л, Bluetooth и пульт. Выхлоп выводится наружу."
 canonical: https://www.gespaenerji.com/ru/webesten-canta-tipi-dizel-isitici.html
 lang: ru
-dateModified: 2026-12-23
+dateModified: 2026-12-25
 publisher: "GESPA Enerji"
 ---
 
@@ -193,7 +193,7 @@ publisher: "GESPA Enerji"
 
 Закажите вместе, и всё придёт одной посылкой.
 
-[![Портативная электростанция Lexron 1200 Вт](https://www.gespaenerji.com/assets/img/products/lexron-guc-1200w.webp)Портативная электростанция Lexron 1200 ВтЭлектростанция 1200 Вт, дающая 220 В там, где нет розетки; совместимость с обогревателем уточняется до заказа.₺26.000 Смотреть продукт →](https://www.gespaenerji.com/ru/lexron-guc-istasyonu-1200w.html)[![Портативный DC-генератор WEBESTEN 12 В 1200 Вт (заряд АКБ 12 В)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)Портативный DC-генератор WEBESTEN 12 В 1200 Вт (заряд АКБ 12 В)DC-генератор для заряда АКБ 12 В в автодоме и на лодке.₺23.400 Смотреть продукт →](https://www.gespaenerji.com/ru/webesten-12v-dc-jenerator.html)[![Портативный DC-генератор WEBESTEN 24 В 1800 Вт (заряд АКБ 24 В)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)Портативный DC-генератор WEBESTEN 24 В 1800 Вт (заряд АКБ 24 В)DC-генератор для автодомов и лодок с АКБ 24 В.₺25.300 Смотреть продукт →](https://www.gespaenerji.com/ru/webesten-24v-dc-jenerator.html)
+[![Портативная электростанция Lexron 1200 Вт](https://www.gespaenerji.com/assets/img/products/lexron-guc-1200w.webp)Портативная электростанция Lexron 1200 ВтЭлектростанция 1200 Вт, дающая 220 В там, где нет розетки; совместимость с обогревателем уточняется до заказа.₺26.000 Смотреть продукт →](https://www.gespaenerji.com/ru/lexron-guc-istasyonu-1200w.html)[![Портативный DC-генератор WEBESTEN 12 В 1200 Вт (заряд АКБ 12 В)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)Портативный DC-генератор WEBESTEN 12 В 1200 Вт (заряд АКБ 12 В)DC-генератор для заряда АКБ 12 В в автодоме и на лодке.₺21.000 Смотреть продукт →](https://www.gespaenerji.com/ru/webesten-12v-dc-jenerator.html)[![Портативный DC-генератор WEBESTEN 24 В 1800 Вт (заряд АКБ 24 В)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)Портативный DC-генератор WEBESTEN 24 В 1800 Вт (заряд АКБ 24 В)DC-генератор для автодомов и лодок с АКБ 24 В.₺25.300 Смотреть продукт →](https://www.gespaenerji.com/ru/webesten-24v-dc-jenerator.html)
 
 Частые вопросы
 

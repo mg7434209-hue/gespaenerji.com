@@ -3,7 +3,7 @@ title: "12V DC Jeneratör (Akü Şarj) WEBESTEN 1200W | GESPA Enerji"
 description: "WEBESTEN 12 V DC portatif jeneratör: 12 V akü bankasını şarj eder, maks. 1200 W / 85 A, 52–58 dB. Çıkışı DC, 220 V prizi yok; inverterle kullanılır."
 canonical: https://www.gespaenerji.com/webesten-12v-dc-jenerator.html
 lang: tr
-dateModified: 2026-12-21
+dateModified: 2026-12-25
 publisher: "GESPA Enerji"
 ---
 
@@ -19,15 +19,15 @@ publisher: "GESPA Enerji"
 
 12 V akü bankasını şarj eden DC portatif jeneratör: maks. 1200 W, maks. 85 A. Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.
 
-**₺23.400** ≈ $476
+**₺21.000** ≈ $427
 
 KDV dahil fiyattır.
 
-💰 Havale/EFT ile: **₺21.950**
+💰 Havale/EFT ile: **₺19.700**
 
 💳 Kredi kartına 12 aya kadar taksit (vade farkı uygulanır) — ödeme sayfasında seçilir
 
-🚚 Kargo: **₺700** · Ürün + kargo: **₺24.100** · 1–3 iş günü içinde kargoya verilir
+🚚 Kargo: **₺700** · Ürün + kargo: **₺21.700** · 1–3 iş günü içinde kargoya verilir
 
 [🛒 Sepete ekle](https://www.gespaenerji.com/sepet.html)
 

@@ -3,7 +3,7 @@ title: "Solarmodule, Akkus & MPPT-Laderegler kaufen | GESPA"
 description: "Lexron- und Arçelik-Solarmodule, LiFePO₄-Akkus, MPPT/PWM-Laderegler, Solarkabel und Fertigsets. Preise inkl. MwSt., Versand in die ganze Türkei."
 canonical: https://www.gespaenerji.com/de/online-satis.html
 lang: de
-dateModified: 2026-12-23
+dateModified: 2026-12-25
 publisher: "GESPA Enerji"
 ---
 
@@ -45,9 +45,9 @@ Inkl. MwSt. · Versand kostenlos
 
 12-V-Akkuladung in Wohnmobilen, Booten, Gartenhäusern und Insel-Solaranlagen
 
-**₺23.400**≈ $476
+**₺21.000**≈ $427
 
-💰 Per Überweisung: **₺21.950**
+💰 Per Überweisung: **₺19.700**
 
 Inkl. MwSt. · Versand ₺700
 

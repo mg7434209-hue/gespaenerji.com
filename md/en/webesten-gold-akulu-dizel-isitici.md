@@ -3,7 +3,7 @@ title: "Gold Battery Diesel Heater WEBESTEN | GESPA"
 description: "WEBESTEN Gold portable diesel heater with built-in battery: runs without a socket, 46 × 21 × 32 cm, Bluetooth. Exhaust must be led outdoors."
 canonical: https://www.gespaenerji.com/en/webesten-gold-akulu-dizel-isitici.html
 lang: en
-dateModified: 2026-12-23
+dateModified: 2026-12-25
 publisher: "GESPA Enerji"
 ---
 
@@ -192,7 +192,7 @@ Complementary products
 
 Order them together and everything arrives in one shipment.
 
-[![Lexron 1200 W Portable Power Station](https://www.gespaenerji.com/assets/img/products/lexron-guc-1200w.webp)Lexron 1200 W Portable Power StationA 1200 W power station that provides 220 V where there is no socket; compatibility with the heater is confirmed before ordering.₺26.000 View the Product →](https://www.gespaenerji.com/en/lexron-guc-istasyonu-1200w.html)[![WEBESTEN 12 V DC Portable Generator 1200 W (Charges 12 V Batteries)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 12 V DC Portable Generator 1200 W (Charges 12 V Batteries)A DC generator that charges the 12 V battery bank in caravans and boats.₺23.400 View the Product →](https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html)[![WEBESTEN 24 V DC Portable Generator 1800 W (Charges 24 V Batteries)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 24 V DC Portable Generator 1800 W (Charges 24 V Batteries)A DC generator for caravans and boats with a 24 V battery bank.₺25.300 View the Product →](https://www.gespaenerji.com/en/webesten-24v-dc-jenerator.html)
+[![Lexron 1200 W Portable Power Station](https://www.gespaenerji.com/assets/img/products/lexron-guc-1200w.webp)Lexron 1200 W Portable Power StationA 1200 W power station that provides 220 V where there is no socket; compatibility with the heater is confirmed before ordering.₺26.000 View the Product →](https://www.gespaenerji.com/en/lexron-guc-istasyonu-1200w.html)[![WEBESTEN 12 V DC Portable Generator 1200 W (Charges 12 V Batteries)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 12 V DC Portable Generator 1200 W (Charges 12 V Batteries)A DC generator that charges the 12 V battery bank in caravans and boats.₺21.000 View the Product →](https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html)[![WEBESTEN 24 V DC Portable Generator 1800 W (Charges 24 V Batteries)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 24 V DC Portable Generator 1800 W (Charges 24 V Batteries)A DC generator for caravans and boats with a 24 V battery bank.₺25.300 View the Product →](https://www.gespaenerji.com/en/webesten-24v-dc-jenerator.html)
 
 Frequently Asked Questions
 

@@ -3,7 +3,7 @@ title: "Buy Solar Panels, Batteries & MPPT Controllers | GESPA"
 description: "Lexron and Arçelik solar panels, LiFePO₄ batteries, MPPT/PWM charge controllers, solar cable and ready kits. VAT-inclusive prices, shipping across Türkiye."
 canonical: https://www.gespaenerji.com/en/online-satis.html
 lang: en
-dateModified: 2026-12-23
+dateModified: 2026-12-25
 publisher: "GESPA Enerji"
 ---
 
@@ -45,9 +45,9 @@ VAT included · free shipping
 
 12 V battery charging in caravans, boats, country houses and off-grid solar systems
 
-**₺23.400**≈ $476
+**₺21.000**≈ $427
 
-💰 By bank transfer: **₺21.950**
+💰 By bank transfer: **₺19.700**
 
 VAT included · shipping ₺700
 

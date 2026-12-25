@@ -3,7 +3,7 @@ title: "Çanta Tipi Dizel Isıtıcı 12/24/220V WEBESTEN | GESPA Enerji"
 description: "WEBESTEN çanta tipi dizel ısıtıcı: 12/24 V araç aküsü ya da 220 V prizle çalışır, 5 L depo, Bluetooth ve kumanda. Karavan, çadır, tekne; egzoz dışarı verilir."
 canonical: https://www.gespaenerji.com/webesten-canta-tipi-dizel-isitici.html
 lang: tr
-dateModified: 2026-12-23
+dateModified: 2026-12-25
 publisher: "GESPA Enerji"
 ---
 
@@ -193,7 +193,7 @@ Tamamlayıcı ürünler
 
 Aynı siparişte alın; hepsi aynı kargoyla gelsin.
 
-[![Lexron 1200 W Taşınabilir Güç İstasyonu](https://www.gespaenerji.com/assets/img/products/lexron-guc-1200w.webp)Lexron 1200 W Taşınabilir Güç İstasyonuPrizin olmadığı yerde 220 V sağlayan 1200 W güç istasyonu; ısıtıcıyla uyumu sipariş öncesi teyit edilir.₺26.000 Ürünü İncele →](https://www.gespaenerji.com/lexron-guc-istasyonu-1200w.html)[![WEBESTEN 12 V DC Portatif Jeneratör 1200 W (12 V Akü Doldurur)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 12 V DC Portatif Jeneratör 1200 W (12 V Akü Doldurur)Karavan ve teknede 12 V akü bankasını şarj eden DC jeneratör.₺23.400 Ürünü İncele →](https://www.gespaenerji.com/webesten-12v-dc-jenerator.html)[![WEBESTEN 24 V DC Portatif Jeneratör 1800 W (24 V Akü Doldurur)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 24 V DC Portatif Jeneratör 1800 W (24 V Akü Doldurur)24 V akü bankası olan karavan ve tekneler için DC jeneratör.₺25.300 Ürünü İncele →](https://www.gespaenerji.com/webesten-24v-dc-jenerator.html)
+[![Lexron 1200 W Taşınabilir Güç İstasyonu](https://www.gespaenerji.com/assets/img/products/lexron-guc-1200w.webp)Lexron 1200 W Taşınabilir Güç İstasyonuPrizin olmadığı yerde 220 V sağlayan 1200 W güç istasyonu; ısıtıcıyla uyumu sipariş öncesi teyit edilir.₺26.000 Ürünü İncele →](https://www.gespaenerji.com/lexron-guc-istasyonu-1200w.html)[![WEBESTEN 12 V DC Portatif Jeneratör 1200 W (12 V Akü Doldurur)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 12 V DC Portatif Jeneratör 1200 W (12 V Akü Doldurur)Karavan ve teknede 12 V akü bankasını şarj eden DC jeneratör.₺21.000 Ürünü İncele →](https://www.gespaenerji.com/webesten-12v-dc-jenerator.html)[![WEBESTEN 24 V DC Portatif Jeneratör 1800 W (24 V Akü Doldurur)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)WEBESTEN 24 V DC Portatif Jeneratör 1800 W (24 V Akü Doldurur)24 V akü bankası olan karavan ve tekneler için DC jeneratör.₺25.300 Ürünü İncele →](https://www.gespaenerji.com/webesten-24v-dc-jenerator.html)
 
 Sıkça Sorulan Sorular
 
