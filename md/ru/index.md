@@ -3,7 +3,7 @@ title: "GESPA Energy — Солнечные электростанции | Ре�
 description: "GESPA Energy: монтаж под ключ, инжиниринг, финансирование и обслуживание солнечных электростанций на крыше и на земле. Манавгат / Анталья, Турция."
 canonical: https://www.gespaenerji.com/ru/
 lang: ru
-dateModified: 2026-12-21
+dateModified: 2026-12-25
 publisher: "GESPA Enerji"
 ---
 
@@ -30,7 +30,7 @@ publisher: "GESPA Enerji"
 
 [Все товары →](https://www.gespaenerji.com/ru/online-satis.html)
 
-[Новинка ![Портативный DC-генератор WEBESTEN 12 В 1200 Вт (заряд АКБ 12 В)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)Портативный DC-генератор WEBESTEN 12 В 1200 Вт (заряд АКБ 12 В) ₺23.400](https://www.gespaenerji.com/ru/webesten-12v-dc-jenerator.html)[![Пакет с панелью 240 Вт](https://www.gespaenerji.com/assets/img/products/kit-285w.webp)285W Güneş Paneli Paketi ₺24.000](https://www.gespaenerji.com/ru/paket-285w.html)[![Двусторонняя солнечная панель TOPCon 700 Вт](https://www.gespaenerji.com/assets/img/products/panel-700w.webp)Двусторонняя солнечная панель TOPCon 700 Вт ₺8.700](https://www.gespaenerji.com/ru/panel-700w.html)[![Солнечный уличный светильник Hero LED 200 Вт (датчик, пульт)](https://www.gespaenerji.com/assets/img/products/hero-led-solar-sokak-200w.webp)Солнечный уличный светильник Hero LED 200 Вт (датчик, пульт) ₺2.250](https://www.gespaenerji.com/ru/hero-led-solar-sokak-200w.html)
+[Новинка ![Портативный DC-генератор WEBESTEN 12 В 1200 Вт (заряд АКБ 12 В)](https://www.gespaenerji.com/assets/img/products/webesten-dc-jenerator.webp)Портативный DC-генератор WEBESTEN 12 В 1200 Вт (заряд АКБ 12 В) ₺21.000](https://www.gespaenerji.com/ru/webesten-12v-dc-jenerator.html)[![Пакет с панелью 240 Вт](https://www.gespaenerji.com/assets/img/products/kit-285w.webp)285W Güneş Paneli Paketi ₺24.000](https://www.gespaenerji.com/ru/paket-285w.html)[![Двусторонняя солнечная панель TOPCon 700 Вт](https://www.gespaenerji.com/assets/img/products/panel-700w.webp)Двусторонняя солнечная панель TOPCon 700 Вт ₺8.700](https://www.gespaenerji.com/ru/panel-700w.html)[![Солнечный уличный светильник Hero LED 200 Вт (датчик, пульт)](https://www.gespaenerji.com/assets/img/products/hero-led-solar-sokak-200w.webp)Солнечный уличный светильник Hero LED 200 Вт (датчик, пульт) ₺2.250](https://www.gespaenerji.com/ru/hero-led-solar-sokak-200w.html)
 
 Наши услуги
 

@@ -5,7 +5,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.gespaenerji.com/</loc>
-    <lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/" />
@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/en/</loc>
-    <lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/" />
@@ -61,7 +61,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/de/</loc>
-    <lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/" />
@@ -89,7 +89,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/ru/</loc>
-    <lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/" />
@@ -153,7 +153,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/urunler.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/urunler.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/urunler.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/urunler.html" />
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/en/urunler.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/urunler.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/urunler.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/urunler.html" />
@@ -171,7 +171,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/de/urunler.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/urunler.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/urunler.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/urunler.html" />
@@ -180,7 +180,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/ru/urunler.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/urunler.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/urunler.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/urunler.html" />
@@ -189,7 +189,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/online-satis.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/online-satis.html" />
@@ -198,7 +198,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/en/online-satis.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/online-satis.html" />
@@ -207,7 +207,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/de/online-satis.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/online-satis.html" />
@@ -216,7 +216,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/ru/online-satis.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/online-satis.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/online-satis.html" />
@@ -2837,7 +2837,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/webesten-12v-dc-jenerator.html</loc>
-    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html" />
@@ -2852,7 +2852,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html</loc>
-    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html" />
@@ -2867,7 +2867,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html</loc>
-    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html" />
@@ -2882,7 +2882,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/ru/webesten-12v-dc-jenerator.html</loc>
-    <lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-12v-dc-jenerator.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html" />
@@ -3001,7 +3001,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/webesten-canta-tipi-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-canta-tipi-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-canta-tipi-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-canta-tipi-dizel-isitici.html" />
@@ -3013,7 +3013,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/en/webesten-canta-tipi-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-canta-tipi-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-canta-tipi-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-canta-tipi-dizel-isitici.html" />
@@ -3025,7 +3025,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/de/webesten-canta-tipi-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-canta-tipi-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-canta-tipi-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-canta-tipi-dizel-isitici.html" />
@@ -3037,7 +3037,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/ru/webesten-canta-tipi-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-canta-tipi-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-canta-tipi-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-canta-tipi-dizel-isitici.html" />
@@ -3049,7 +3049,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/webesten-akulu-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-akulu-dizel-isitici.html" />
@@ -3064,7 +3064,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/en/webesten-akulu-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-akulu-dizel-isitici.html" />
@@ -3079,7 +3079,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/de/webesten-akulu-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-akulu-dizel-isitici.html" />
@@ -3094,7 +3094,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/ru/webesten-akulu-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-akulu-dizel-isitici.html" />
@@ -3109,7 +3109,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/webesten-gold-akulu-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-gold-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-gold-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-gold-akulu-dizel-isitici.html" />
@@ -3121,7 +3121,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/en/webesten-gold-akulu-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-gold-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-gold-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-gold-akulu-dizel-isitici.html" />
@@ -3133,7 +3133,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/de/webesten-gold-akulu-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-gold-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-gold-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-gold-akulu-dizel-isitici.html" />
@@ -3145,7 +3145,7 @@
   </url>
   <url>
     <loc>https://www.gespaenerji.com/ru/webesten-gold-akulu-dizel-isitici.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gespaenerji.com/webesten-gold-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gespaenerji.com/en/webesten-gold-akulu-dizel-isitici.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.gespaenerji.com/de/webesten-gold-akulu-dizel-isitici.html" />

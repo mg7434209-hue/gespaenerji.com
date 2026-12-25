@@ -401,7 +401,7 @@ window.GESPA.config = {
       url: "webesten-12v-dc-jenerator.html", sku: "SJTLKUP8G3",
       brand: "WEBESTEN", warranty: false, shipDays: "1–3",
       img: "assets/img/products/webesten-dc-jenerator.webp",
-      price: 476.28, currency: "USD", discountPct: 6.1,     // ₺24.500 liste / havale ₺23.000 @ 51,467 (23 Ara 2026)
+      price: 426.78, currency: "USD", discountPct: 6.1,     // ₺22.000 liste / havale ₺20.650 @ 51,5492 (25 Ara 2026)
       chips: ["⚡ Maks. 1200 W", "🔋 12 V DC · maks. 85 A", "🔊 52–58 dB"],
       for: "Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 12 V akü şarjı",
       name: "WEBESTEN 12 V DC Portatif Jeneratör 1200 W (12 V Akü Doldurur)",
@@ -413,7 +413,7 @@ window.GESPA.config = {
       url: "webesten-24v-dc-jenerator.html", sku: "006",
       brand: "WEBESTEN", warranty: false, shipDays: "1–3",
       img: "assets/img/products/webesten-dc-jenerator.webp",
-      price: 514.90, currency: "USD", discountPct: 6.1,     // ₺26.500 liste / havale ₺24.900 @ 51,467 (23 Ara 2026)
+      price: 514.90, currency: "USD", discountPct: 6.1,     // ₺26.500 liste / havale ₺24.900 @ 51,5492 (25 Ara 2026)
       chips: ["⚡ Maks. 1800 W", "🔋 24 V DC · maks. 65 A", "🔊 52–58 dB"],
       for: "Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 24 V akü şarjı",
       name: "WEBESTEN 24 V DC Portatif Jeneratör 1800 W (24 V Akü Doldurur)",
@@ -427,7 +427,7 @@ window.GESPA.config = {
       url: "webesten-48v-dc-jenerator.html", sku: "007",
       brand: "WEBESTEN", warranty: false, shipDays: "1–3",
       img: "assets/img/products/webesten-dc-jenerator.webp",
-      price: 553.70, currency: "USD", discountPct: 6.1, stock: 0,   // ₺28.500 liste / havale ₺26.750 @ 51,467 (23 Ara 2026)
+      price: 553.70, currency: "USD", discountPct: 6.1, stock: 0,   // ₺28.500 liste / havale ₺26.750 @ 51,5492 (25 Ara 2026)
       chips: ["⚡ Maks. 1800 W", "🔋 48 V DC · maks. 35 A", "🔊 52–58 dB"],
       for: "Off-grid güneş sistemleri, karavan, tekne ve bağ evinde 48 V akü şarjı",
       name: "WEBESTEN 48 V DC Portatif Jeneratör 1800 W (48 V Akü Doldurur)",
