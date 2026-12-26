@@ -3,6 +3,11 @@
 > Repo kök dizinindedir; Claude Code her oturum başında otomatik okur.
 > 200 satırı geçirme; uzayan içerikleri `@dosya/yolu.md` ile import et.
 
+## Çalışma tercihi (işletme, 25 Ara 2026)
+İşler alt ajanlara dağıtılır, ana oturum yalnız yönetir ve denetler; kredi
+tüketimi düşük tutulur (dar kapsamlı görev, gereksiz keşif ve ekran görüntüsü
+yok). Her oturumda geçerlidir.
+
 ## Proje
 Gespa Enerji kurumsal sitesi (gespaenerji.com). Antalya/Manavgat'ta anahtar
 teslim güneş enerjisi (GES) hizmetleri. **Çok sayfalı statik site.**
@@ -537,6 +542,9 @@ ve sepet simgesi ekran dışında kalır.
   süre geçerlidir." der. `stock: 0` üründe hiçbir yerde süre sözü verilmez (satır gizli).
   Kargo sınıfı `aku-51v` VARSAYIM (ağırlık bilinmiyor). Ana sayfa `.m-prods` ilk kartı 12 V
   jeneratördür ("Yeni Ürün" etiketi `.pkg-badge`).
+  25 Ara 2026: 12 V liste ₺22.000 (@ 51,5492), `oldPrice` ₺24.500 (21–25 Ara liste fiyatı; kurla kayar,
+  yeniden doğrula), kampanya `endsAt` 31 Oca 2027 — bitince üstü çizili fiyat/rozet KENDİLİĞİNDEN kalkar.
+  Ürün sayfasında da gösterilir: build.js `OLDPRICE` bloğu + main.js (`.pd-old`, `.pd-off`). 24/48 V'ta oldPrice yok.
 - WEBESTEN ÇANTA TİPİ DİZEL ISITICILAR (21 Ara 2026, `webesten-dizel-isitici-canta/-akulu/-gold`,
   sayfalar `webesten-canta-tipi-dizel-isitici.html` · `webesten-akulu-dizel-isitici.html` ·
   `webesten-gold-akulu-dizel-isitici.html`, `tools/urun-sayfalar.py` `webesten_heater()` + `add_heat()`):

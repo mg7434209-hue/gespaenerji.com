@@ -3,7 +3,7 @@ title: "Solar-Pakete — Off-Grid & Bewässerung | GESPA Energy"
 description: "240-W- und 2×540-W-Solarsets für Camping, Wohnmobile und Ferienhäuser. Module, Power-Box und Kabel vergleichen; Versand in die ganze Türkei."
 canonical: https://www.gespaenerji.com/de/urunler.html
 lang: de
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 publisher: "GESPA Enerji"
 ---
 

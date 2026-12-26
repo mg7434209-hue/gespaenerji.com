@@ -340,9 +340,10 @@ window.GESPA.config = {
   ],
 
   campaign: {
-    endsAt: "2026-09-20T23:59:59+03:00",
+    endsAt: "2027-01-31T23:59:00+03:00",
     title: "İndirimli Ürünler",
-    note: "Kampanya fiyatları stoklarla sınırlıdır."
+    // note boş: "stoklarla sınırlıdır" gibi doğrulanamayan kıtlık/aciliyet sözü yazılmaz (25 Ara 2026).
+    note: ""
   },
 
   packages: [
@@ -389,7 +390,8 @@ window.GESPA.config = {
     // discountPct 6.1 (ONDALIK): 24.500 × 0,939 = 23.005,5 → 50'ye yuvarlanınca 23.000.
     // Tam sayı oran 23.000'e inmez (%6 → 23.030 → 23.050). Hesap her yerde ondalığı
     // kabul eder; rozet/metin oranı YUVARLAYARAK yazar ("%6"), tutar ₺23.000'dir.
-    // (@ 49,2 taban kurda ₺23.500 / havale ₺22.050.) oldPrice/kampanya YOK.
+    // (@ 49,2 taban kurda ₺23.500 / havale ₺22.050.) 25 Ara 2026: 12 V ₺22.000'e indi ve
+    // oldPrice aldı (aşağıda); 24 V ve 48 V'ta oldPrice/kampanya YOK.
     // warranty:false → site geneli "2 yıl" yazılmaz (süre üreticide yok; teyit
     // gelince satırı silin ya da süreyi yazın).
     // KARGO: ağırlık bilinmiyor → "aku-51v" (₺700) VARSAYIM (işletme teyit edecek).
@@ -402,6 +404,12 @@ window.GESPA.config = {
       brand: "WEBESTEN", warranty: false, shipDays: "1–3",
       img: "assets/img/products/webesten-dc-jenerator.webp",
       price: 426.78, currency: "USD", discountPct: 6.1,     // ₺22.000 liste / havale ₺20.650 @ 51,5492 (25 Ara 2026)
+      // oldPrice (USD) × 51,5492 = ₺24.500 (tlRound). Bu, ürünün bu sitede 21–25 Ara 2026 arasında
+      // uygulanan liste fiyatıdır; ürün ilk kez 21 Ara 2026'da listelendi ve o günden beri en düşük
+      // liste fiyatı budur — fiyat mevzuatının "önceki fiyat" (indirimden önceki 30 günün en düşük
+      // fiyatı) koşulu. oldPrice USD'dir, ₺ karşılığı KURLA KAYAR (51,654 üstünde ₺24.600 görünür):
+      // kur oynadığında yeniden hesapla. Üstü çizili fiyat config.campaign.endsAt geçince kendiliğinden kalkar.
+      oldPrice: 474.40,
       chips: ["⚡ Maks. 1200 W", "🔋 12 V DC · maks. 85 A", "🔊 52–58 dB"],
       for: "Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 12 V akü şarjı",
       name: "WEBESTEN 12 V DC Portatif Jeneratör 1200 W (12 V Akü Doldurur)",

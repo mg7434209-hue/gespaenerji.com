@@ -3,7 +3,7 @@ title: "Купить солнечные панели, АКБ и MPPT-контр�
 description: "Солнечные панели Lexron и Arçelik, LiFePO₄ АКБ, MPPT/PWM-контроллеры, кабель и готовые комплекты. Цены с НДС, доставка по Турции."
 canonical: https://www.gespaenerji.com/ru/online-satis.html
 lang: ru
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 publisher: "GESPA Enerji"
 ---
 
@@ -45,7 +45,7 @@ publisher: "GESPA Enerji"
 
 Заряд АКБ 12 В в автодомах, на лодках, дачах и в автономных солнечных системах
 
-**₺21.000**≈ $427
+**₺21.000**~~₺23.300~~≈ $427
 
 💰 Банковским переводом: **₺19.700**
 

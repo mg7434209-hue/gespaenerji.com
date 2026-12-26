@@ -616,7 +616,22 @@ const RECEIPT_TEST_SECRET='test-dekont-anahtari';
   const p=C.packages.find(x=>x.id===id);assert.ok(p,id+': in config.packages');
   assert.equal(p.brand,'WEBESTEN',id+': brand');assert.equal(p.ship,'aku-51v',id+': shipping class');assert.equal(p.group,'offgrid',id+': group');
   assert.equal(p.currency,'USD',id+': USD price');assert.equal(p.url,file,id+': url');assert.equal(p.warranty,false,id+': no warranty period');
-  assert.ok(p.oldPrice==null&&!p.noCartDiscount,id+': no reference price / campaign');assert.equal(p.shipDays,'1–3',id+': own dispatch time');
+  // 25 Ara 2026: the 12 V carries a reference price (₺24.500, its list price 21–25 Dec 2026); the 24 V and 48 V must not
+  assert.ok((v==='12 V'||p.oldPrice==null)&&!p.noCartDiscount,id+': no reference price / campaign');assert.equal(p.shipDays,'1–3',id+': own dispatch time');
+  if(v==='12 V'){
+   assert.equal(kurW.tlRound(p.oldPrice*51.5492),24500,id+': oldPrice = ₺24.500 at 51,5492');assert.equal(list(p,51.5492),22000,id+': price = ₺22.000 at 51,5492');
+   const live=C.campaign&&C.campaign.endsAt&&new Date(C.campaign.endsAt)>new Date(),nfo=x=>x.toLocaleString('tr-TR'),oldTL=kurW.tlRound(p.oldPrice*C.usdTry),off=Math.round((1-p.price/p.oldPrice)*100);
+   const pg=fs.readFileSync(path.join(root,file),'utf8'),shop=fs.readFileSync(path.join(root,'online-satis.html'),'utf8');
+   const card=(shop.match(/<!-- SHOP:STATIC -->([\s\S]*?)<!-- \/SHOP:STATIC -->/)||[])[1].split('<article').find(x=>x.includes('href="'+file+'"'))||'';
+   const blk='<s class="pd-old" data-pkg-old>₺'+nfo(oldTL)+'</s> <b class="pd-off" data-pkg-off>−%'+off+'</b>';
+   assert.equal(off,10,id+': badge −%10');assert.ok(card.includes('₺'+nfo(list(p,C.usdTry))),'online-satis: 12 V generator in the static list');
+   // while the campaign runs the old price and badge are printed; once endsAt has passed the build drops them by itself
+   assert.equal(pg.includes(blk),!!live,file+': crossed-out old price + badge only while the campaign is live');
+   assert.equal(card.includes('<s class="sh-old">₺'+nfo(oldTL)+'</s>'),!!live,'online-satis: static old price only while the campaign is live');
+   if(!live)assert.ok(!/data-pkg-old|sh-old/.test(pg+card),id+': no reference price after the campaign');
+   for(const o of C.packages)if(o.id!==id)assert.ok(o.oldPrice==null,o.id+': no other product carries an oldPrice (would re-appear as discounted)');
+   assert.ok(!/stok|son \d|acele|kaçırma/i.test((C.campaign.title||'')+(C.campaign.note||'')),'campaign text: neutral, no urgency or scarcity claim');
+  }
   // owner's prices (23 Ara 2026): 12 V ₺22.000 · 24 V ₺26.500 · 48 V ₺28.500 list; havale = %6,1 at the applied rate 51,5492; the static build uses config.usdTry
   const WANT={'webesten-dc-jenerator-12v':[22000,20650],'webesten-dc-jenerator-24v':[26500,24900],'webesten-dc-jenerator-48v':[28500,26750]}[id];assert.equal(list(p,51.5492),WANT[0],id+': list at 51,5492');assert.equal(hav(p,51.5492),WANT[1],id+': havale at 51,5492');
   const h=fs.readFileSync(path.join(root,file),'utf8'),nf=x=>x.toLocaleString('tr-TR');
