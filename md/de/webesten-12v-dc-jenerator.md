@@ -3,7 +3,7 @@ title: "12V DC-Generator (Akkuladung) WEBESTEN 1200W | GESPA"
 description: "WEBESTEN 12 V DC-Stromerzeuger: lädt eine 12-V-Batteriebank, max. 1200 W / 85 A, 52–58 dB. DC-Ausgang, keine 220-V-Steckdose; mit Wechselrichter."
 canonical: https://www.gespaenerji.com/de/webesten-12v-dc-jenerator.html
 lang: de
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 publisher: "GESPA Enerji"
 ---
 
@@ -19,7 +19,7 @@ Artikelnummer: **SJTLKUP8G3** Auf Lager / bestellbar
 
 Tragbarer DC-Stromerzeuger, der eine 12-V-Batteriebank lädt: max. 1200 W, max. 85 A. Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.
 
-**₺21.000** ≈ $427
+**₺21.000** ~~₺23.300~~ **−%10** ≈ $427
 
 Preis inkl. MwSt.
 

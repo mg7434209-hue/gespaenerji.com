@@ -3,7 +3,7 @@ title: "Güneş Paneli, Akü ve MPPT Şarj Kontrol Satın Al | GESPA"
 description: "Lexron ve Arçelik güneş panelleri, LiFePO₄ akü, MPPT/PWM şarj kontrol cihazı, solar kablo ve hazır paketler. KDV dahil açık fiyat, Türkiye'ye kargo."
 canonical: https://www.gespaenerji.com/online-satis.html
 lang: tr
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 publisher: "GESPA Enerji"
 ---
 
@@ -45,7 +45,7 @@ KDV dahil · kargo ücretsiz
 
 Karavan, tekne, bağ evi ve off-grid güneş sistemlerinde 12 V akü şarjı
 
-**₺21.000**≈ $427
+**₺21.000**~~₺23.300~~≈ $427
 
 💰 Havale/EFT ile: **₺19.700**
 

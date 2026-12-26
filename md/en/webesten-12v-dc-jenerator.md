@@ -3,7 +3,7 @@ title: "12V DC Generator (Battery Charging) WEBESTEN 1200W | GESPA"
 description: "WEBESTEN 12 V DC portable generator: charges a 12 V battery bank, max. 1200 W / 85 A, 52–58 dB. DC output, no 220 V socket; use with an inverter."
 canonical: https://www.gespaenerji.com/en/webesten-12v-dc-jenerator.html
 lang: en
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 publisher: "GESPA Enerji"
 ---
 
@@ -19,7 +19,7 @@ Product code: **SJTLKUP8G3** In stock / available to order
 
 A DC portable generator that charges a 12 V battery bank: max. 1200 W, max. 85 A. The output is DC and charges the battery; it has no 220 V socket. 220 V devices run from your battery through an inverter.
 
-**₺21.000** ≈ $427
+**₺21.000** ~~₺23.300~~ **−%10** ≈ $427
 
 Price includes VAT.
 

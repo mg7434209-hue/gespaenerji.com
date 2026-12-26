@@ -474,6 +474,20 @@
       var qty = 1;                                                          // adet (adet kutusu değiştirir)
       var set = function (sel, txt) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = txt; }); };
       set("[data-pkg-price]", "₺" + nf.format(unitList));
+      // İndirimli ürün: üstü çizili önceki fiyat + −%N rozeti (build.js OLDPRICE bloğu).
+      // Yalnız kampanya SÜRERKEN gösterilir; süre dolduysa statik blok silinir.
+      (function () {
+        var end = (CFG.campaign || {}).endsAt ? new Date(CFG.campaign.endsAt).getTime() : 0;
+        var on = end > 0 && Date.now() < end && p.oldPrice > p.price && tlOf(p.oldPrice) > unitList;
+        var olds = document.querySelectorAll("[data-pkg-old],[data-pkg-off]");
+        if (!on) { olds.forEach(function (el) { el.remove(); }); return; }
+        var pr = document.querySelector(".pd-price [data-pkg-price]");
+        if (!olds.length && pr) {
+          pr.insertAdjacentHTML("afterend", ' <s class="pd-old" data-pkg-old></s> <b class="pd-off" data-pkg-off></b>');
+        }
+        set("[data-pkg-old]", "₺" + nf.format(tlOf(p.oldPrice)));
+        set("[data-pkg-off]", "−%" + Math.round((1 - p.price / p.oldPrice) * 100));
+      })();
       if (usdOf(p.price)) set("[data-pkg-alt]", "≈ $" + nf.format(usdOf(p.price)));
       if (p.sku) set("[data-pkg-sku]", p.sku);
       // Stok: config'teki `stock` GERÇEK adettir; az kalanda "Son N adet" yazar.

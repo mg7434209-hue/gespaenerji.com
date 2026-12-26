@@ -2012,6 +2012,18 @@ function hydrateExtras(html, file, cfg) {
       setSpan("pkgPrice", "₺" + nfTr(tl));
       setSpan("pkgAlt", usd ? "≈ $" + nfTr(usd) : "");
       setSpan("pkgHavale", "₺" + nfTr(havaleTL(p, tl, PCT)));
+      // İndirimli ürün (oldPrice + canlı kampanya): üstü çizili önceki fiyat + −%N rozeti.
+      // Katalog kartıyla (main.js saleOf / SHOP:STATIC) aynı kural; kampanya bitince
+      // blok build'de basılmaz, main.js de tarayıcıda siler.
+      const oldTL = p.oldPrice && priceTRY(cfg, p.oldPrice, p.currency);
+      const camp = cfg.campaign || {};
+      const onSale = oldTL && oldTL > tl && p.oldPrice > p.price && camp.endsAt && new Date(camp.endsAt) > new Date();
+      html = html.replace(/\s*<!-- OLDPRICE -->[\s\S]*?<!-- \/OLDPRICE -->/g, "");
+      if (onSale) {
+        html = html.replace(/(<strong id="pkgPrice"[^>]*>[^<]*<\/strong>)/, (m) => m +
+          ' <!-- OLDPRICE --><s class="pd-old" data-pkg-old>₺' + nfTr(oldTL) + '</s> <b class="pd-off" data-pkg-off>−%' +
+          Math.round((1 - p.price / p.oldPrice) * 100) + "</b><!-- /OLDPRICE -->");
+      }
       if (p.sku) setSpan("pkgSku", esc(p.sku));
     }
     const com = cfg.commerce || {};
@@ -2376,6 +2388,8 @@ function htmlToMd(mainHtml, base) {
     return "\n\n" + line(rows[0]) + "\n|" + Array(w).fill(" --- ").join("|") + "|\n" + rows.slice(1).map(line).join("\n") + "\n\n";
   });
   h = h.replace(/<br\s*\/?>/gi, "\n");
+  // Üstü çizili önceki fiyat: çizgi kaybolursa okuyan iki fiyatı karıştırır
+  h = h.replace(/<s\b[^>]*>([\s\S]*?)<\/s>/gi, (m, x) => { const v = text(x); return v ? "~~" + v + "~~" : ""; });
   h = h.replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, (m, t, x) => { const v = text(x); return v ? "**" + v + "**" : ""; });
   h = h.replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, (m, t, x) => { const v = text(x); return v ? "*" + v + "*" : ""; });
   h = h.replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (m, x) => "`" + text(x) + "`");

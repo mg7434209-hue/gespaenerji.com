@@ -387,6 +387,7 @@ html,body{overflow-x:clip}   /* olası taşmalar sayfayı yana kaydırmasın (mo
 .pd-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:12px 0 4px}
 .pd-price strong{font-family:var(--font);font-size:2.1rem;color:var(--green);font-weight:800}
 .pd-price s{color:var(--muted);font-size:1.15rem;font-weight:600}
+.pd-price .pd-off{align-self:center;background:#c0392b;color:#fff;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
 .pd-price .pd-alt{color:var(--muted);font-weight:700;font-size:1.05rem}
 .pd-disc{display:inline-block;background:var(--sun);color:#3a2c00;font-weight:800;font-size:.78rem;padding:3px 11px;border-radius:999px;vertical-align:middle;margin-left:8px}
 .pd-havale{display:inline-block;margin:4px 0 6px;font-size:1rem;font-weight:700;color:var(--green);
