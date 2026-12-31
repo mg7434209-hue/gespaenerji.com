@@ -3,7 +3,7 @@ title: "48V DC-Generator (Akkuladung) WEBESTEN 1800W | GESPA"
 description: "WEBESTEN 48 V DC-Stromerzeuger: lädt eine 48-V-Batteriebank, max. 1800 W / 35 A, 52–58 dB. DC-Ausgang, keine 220-V-Steckdose; mit Wechselrichter."
 canonical: https://www.gespaenerji.com/de/webesten-48v-dc-jenerator.html
 lang: de
-dateModified: 2026-12-23
+dateModified: 2026-12-31
 publisher: "GESPA Enerji"
 ---
 
@@ -15,7 +15,7 @@ publisher: "GESPA Enerji"
 
 # WEBESTEN 48 V DC-Stromerzeuger 1800 W (lädt 48-V-Batterien)
 
-Artikelnummer: **007** Ausverkauft
+Artikelnummer: **007** Auf Lager / bestellbar
 
 Tragbarer DC-Stromerzeuger, der eine 48-V-Batteriebank lädt: max. 1800 W, max. 35 A. Der Ausgang ist DC und lädt die Batterie; eine 220-V-Steckdose gibt es nicht. 220-V-Geräte laufen über einen Wechselrichter an Ihrer Batterie.
 
@@ -27,13 +27,14 @@ Preis inkl. MwSt.
 
 💳 Bis zu 12 Monatsraten per Karte (mit Zinsaufschlag) — auf der Zahlungsseite wählbar
 
-🚚 Versand: **₺700** · Produkt + Versand: **₺27.900**
+🚚 Versand: **₺700** · Produkt + Versand: **₺27.900** · Versand innerhalb von 1–3 Werktagen
 
 [🛒 In den Warenkorb](https://www.gespaenerji.com/de/sepet.html)
 
 [⚡ Jetzt kaufen](https://www.gespaenerji.com/de/sepet.html)
 [💬 Per WhatsApp fragen](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22WEBESTEN%2048%20V%20DC%20Portatif%20Jenerat%C3%B6r%201800%20W%20(48%20V%20Ak%C3%BC%20Doldurur)%22%20(007)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Fwebesten-48v-dc-jenerator.html)
 
+- ⏱️ Versand nach Zahlungseingang: **1–3** Werktage.
 - 🔄 Widerrufsrecht (Fernabsatz): **14** Tage — Rücksendung über unseren Vertragskurier ist kostenlos.
 - 🔒 Sichere Zahlung: Garanti BBVA tami · Rechnung zu jeder Bestellung
 - 🏷️ Marke: WEBESTEN
@@ -91,7 +92,7 @@ Die Werte stammen von der Produktseite des Herstellers (WEBESTEN). Kraftstoffart
 Was ist ein Wechselrichter? [Solar-Glossar →](https://www.gespaenerji.com/de/sozluk.html#inverter)
 
 - Die Produkte werden per Vertragsspedition in alle Provinzen der Türkei geliefert; die Lieferung ist nicht auf Antalya beschränkt.
-- Das Produkt ist derzeit nicht auf Lager; die Versandzeit steht auf dieser Seite, sobald es wieder verfügbar ist.
+- Die Ware wird innerhalb von 1–3 Werktagen nach Zahlungseingang dem Versand übergeben; die Sendungsnummer kommt per WhatsApp.
 - Die Versandkosten werden zum Produktpreis addiert und im Warenkorb separat ausgewiesen; bei mehreren Produkten gibt es einen Versandrabatt. Preise inkl. MwSt.
 - Nach Fernabsatzrecht können Sie binnen 14 Tagen ab Lieferung widerrufen; die Rücksendekosten tragen wir bei Versand mit unserem Vertragskurier, bei einem anderen Kurier der Käufer.
 - Bei beschädigter oder mangelhafter Ware tragen wir alle Kosten — bitte prüfen Sie das Paket bei der Übergabe vor dem Zusteller.

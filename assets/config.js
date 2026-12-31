@@ -428,14 +428,14 @@ window.GESPA.config = {
       desc: "24 V akü gruplarını şarj eden DC portatif jeneratör: maks. 1800 W, 24 V DC çıkış, maks. 65 A. Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.",
       features: ["Maks. 1800 W · 24 V DC çıkış · maks. 65 A", "Çalışma gürültüsü 52–58 dB (üretici değeri)", "Manuel çalıştırma · uzaktan kumanda · Bluetooth", "LCD ekran: gerilim, akım, çalışma durumu, uyarılar, enerji verisi", "220 V prizi yoktur; 220 V cihazlar aküden inverter ile çalışır"]
     },
-    // 48 V: HENÜZ STOKTA YOK (yakında gelecek, tarih yok) → stock: 0 = "Stokta yok" +
-    // "WhatsApp'tan sor", sepete girmez. Stoğa girince `stock: 0`'ı SİL.
+    // 48 V: 31 Ara 2026'da stoğa girdi (işletme). Yeniden tükenirse `stock: 0` yazılır:
+    // "Stokta yok" + "WhatsApp'tan sor" olur, sepete girmez.
     {
       id: "webesten-dc-jenerator-48v", ship: "aku-51v", icon: "⚡", tag: "Jeneratör", group: "offgrid",
       url: "webesten-48v-dc-jenerator.html", sku: "007",
       brand: "WEBESTEN", warranty: false, shipDays: "1–3",
       img: "assets/img/products/webesten-dc-jenerator.webp",
-      price: 553.70, currency: "USD", discountPct: 6.1, stock: 0,   // ₺28.500 liste / havale ₺26.750 @ 51,5492 (25 Ara 2026)
+      price: 553.70, currency: "USD", discountPct: 6.1,     // ₺28.500 liste / havale ₺26.750 @ 51,5492 (25 Ara 2026)
       chips: ["⚡ Maks. 1800 W", "🔋 48 V DC · maks. 35 A", "🔊 52–58 dB"],
       for: "Off-grid güneş sistemleri, karavan, tekne ve bağ evinde 48 V akü şarjı",
       name: "WEBESTEN 48 V DC Portatif Jeneratör 1800 W (48 V Akü Doldurur)",

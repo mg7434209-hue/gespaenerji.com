@@ -605,7 +605,7 @@ const RECEIPT_TEST_SECRET='test-dekont-anahtari';
  for(const f of ['sepet.html','iade-teslimat.html','sss.html','llms-full.txt'])assert.ok(!/alıcı ödemeli|teslim alırken kargo firmasına öde/.test(fs.readFileSync(path.join(root,f),'utf8')),f+': old pay-on-delivery wording remains');}
 // WEBESTEN DC generators (21 Dec 2026): third-party brand, battery-charging DC output (no 220 V socket),
 // list ₺24.500 / havale ₺23.000 at the applied rate of 21 Dec 2026 (decimal discountPct 6.1, the text prints
-// a rounded "%6"), shared "aku-51v" shipping class, own dispatch time 1–3 business days, the 48 V out of stock.
+// a rounded "%6"), shared "aku-51v" shipping class, own dispatch time 1–3 business days; a model with stock: 0 shows no dispatch promise (48 V in stock since 31 Dec 2026).
 {const sbw={window:{}};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'),sbw);const C=sbw.window.GESPA.config;
  const kurW=require(path.join(root,'kur.js'));
  const list=(p,r)=>kurW.tlRound(p.price*r),hav=(p,r)=>{const l=list(p,r);return Math.min(l,Math.round(l*(100-p.discountPct)/100/50)*50);};
@@ -647,7 +647,7 @@ const RECEIPT_TEST_SECRET='test-dekont-anahtari';
   for(const [,f2] of W)if(f2!==file)assert.ok(body.includes('href="'+f2+'"'),file+': links '+f2);
   assert.equal(h.includes('webesten-dc-jenerator-12v-olcu')||h.includes('webesten-dc-jenerator-12v-kontrol'),v==='12 V',file+': "12V"-labelled images only on the 12 V page');
   const md=fs.readFileSync(path.join(root,'md',file.replace(/\.html$/,'.md')),'utf8');assert.ok(!forbidden.test(md)&&!acOut.test(md),file+': markdown mirror clean');
-  if(v==='48 V'){
+  if(p.stock===0){
    assert.equal(p.stock,0,id+': not in stock yet');assert.equal(ld.offers.availability,'https://schema.org/OutOfStock',file+': OutOfStock');
    assert.ok(!ld.offers.shippingDetails.deliveryTime,file+': no handling time while out of stock');
    assert.ok(/<li hidden>⏱️/.test(h)&&!/iş günü içinde kargoya verilir/.test(body)&&body.includes('Ürün şu an stokta yok; kargoya veriliş süresi ürün stoğa girdiğinde bu sayfada yazılır.'),file+': no dispatch promise while out of stock');
