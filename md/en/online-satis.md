@@ -3,7 +3,7 @@ title: "Buy Solar Panels, Batteries & MPPT Controllers | GESPA"
 description: "Lexron and Arçelik solar panels, LiFePO₄ batteries, MPPT/PWM charge controllers, solar cable and ready kits. VAT-inclusive prices, shipping across Türkiye."
 canonical: https://www.gespaenerji.com/en/online-satis.html
 lang: en
-dateModified: 2026-12-26
+dateModified: 2026-12-31
 publisher: "GESPA Enerji"
 ---
 
@@ -58,6 +58,16 @@ VAT included · shipping ₺700
 **₺25.300**≈ $515
 
 💰 By bank transfer: **₺23.750**
+
+VAT included · shipping ₺700
+
+### [WEBESTEN 48 V DC Portable Generator 1800 W (Charges 48 V Batteries)](https://www.gespaenerji.com/en/webesten-48v-dc-jenerator.html)
+
+48 V battery charging in off-grid solar systems, caravans, boats and country houses
+
+**₺27.200**≈ $554
+
+💰 By bank transfer: **₺25.550**
 
 VAT included · shipping ₺700
 
@@ -502,16 +512,6 @@ Large gardens, streets, estates, car parks and factory yards
 💰 By bank transfer: **₺2.550**
 
 VAT included · shipping ₺250
-
-### [WEBESTEN 48 V DC Portable Generator 1800 W (Charges 48 V Batteries)](https://www.gespaenerji.com/en/webesten-48v-dc-jenerator.html)
-
-48 V battery charging in off-grid solar systems, caravans, boats and country houses
-
-**₺27.200**≈ $554
-
-💰 By bank transfer: **₺25.550**
-
-VAT included · shipping ₺700
 
 Frequently Asked Questions
 

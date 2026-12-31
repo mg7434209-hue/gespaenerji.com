@@ -3,7 +3,7 @@ title: "48V DC Generator (Battery Charging) WEBESTEN 1800W | GESPA"
 description: "WEBESTEN 48 V DC portable generator: charges a 48 V battery bank, max. 1800 W / 35 A, 52–58 dB. DC output, no 220 V socket; use with an inverter."
 canonical: https://www.gespaenerji.com/en/webesten-48v-dc-jenerator.html
 lang: en
-dateModified: 2026-12-23
+dateModified: 2026-12-31
 publisher: "GESPA Enerji"
 ---
 
@@ -15,7 +15,7 @@ publisher: "GESPA Enerji"
 
 # WEBESTEN 48 V DC Portable Generator 1800 W (Charges 48 V Batteries)
 
-Product code: **007** Out of stock
+Product code: **007** In stock / available to order
 
 A DC portable generator that charges a 48 V battery bank: max. 1800 W, max. 35 A. The output is DC and charges the battery; it has no 220 V socket. 220 V devices run from your battery through an inverter.
 
@@ -27,13 +27,14 @@ Price includes VAT.
 
 💳 Up to 12 monthly instalments by card (interest applies) — chosen on the payment page
 
-🚚 Shipping: **₺700** · Product + shipping: **₺27.900**
+🚚 Shipping: **₺700** · Product + shipping: **₺27.900** · dispatched within 1–3 business days
 
 [🛒 Add to cart](https://www.gespaenerji.com/en/sepet.html)
 
 [⚡ Buy it now](https://www.gespaenerji.com/en/sepet.html)
 [💬 Ask on WhatsApp](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22WEBESTEN%2048%20V%20DC%20Portatif%20Jenerat%C3%B6r%201800%20W%20(48%20V%20Ak%C3%BC%20Doldurur)%22%20(007)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Fwebesten-48v-dc-jenerator.html)
 
+- ⏱️ Dispatch after your payment reaches our account: **1–3** business days.
 - 🔄 Right of withdrawal (distance sales): **14** days — returns via our contracted courier are free.
 - 🔒 Secure payment: Garanti BBVA tami · invoice with every order
 - 🏷️ Brand: WEBESTEN
@@ -91,7 +92,7 @@ Values are taken from the manufacturer's (WEBESTEN) product page. Fuel type, tan
 What is an inverter? [Solar Glossary →](https://www.gespaenerji.com/en/sozluk.html#inverter)
 
 - Products are shipped by contracted courier to every province of Türkiye; delivery is not limited to Antalya.
-- The product is currently out of stock; the dispatch time will be given on this page once it is back in stock.
+- The product is handed to the courier within 1–3 business days after the payment reaches our account; the tracking number is sent via WhatsApp.
 - The shipping fee is added to the product price and shown separately in the cart; a shipping discount applies when you order more than one product. Prices include VAT.
 - Under distance-selling rules you may withdraw within 14 days of delivery; return shipping is paid by us when sent with our contracted courier, and by the buyer if a different courier is chosen.
 - For damaged or defective goods all costs are ours — please inspect the parcel in front of the courier on delivery.

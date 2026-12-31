@@ -3,7 +3,7 @@ title: "48V DC Jeneratör (Akü Şarj) WEBESTEN 1800W | GESPA Enerji"
 description: "WEBESTEN 48 V DC portatif jeneratör: 48 V akü bankasını şarj eder, maks. 1800 W / 35 A, 52–58 dB. Çıkışı DC, 220 V prizi yok; inverterle kullanılır."
 canonical: https://www.gespaenerji.com/webesten-48v-dc-jenerator.html
 lang: tr
-dateModified: 2026-12-23
+dateModified: 2026-12-31
 publisher: "GESPA Enerji"
 ---
 
@@ -15,7 +15,7 @@ publisher: "GESPA Enerji"
 
 # WEBESTEN 48 V DC Portatif Jeneratör 1800 W (48 V Akü Doldurur)
 
-Ürün kodu: **007** Tükendi
+Ürün kodu: **007** Stokta / tedarikte
 
 48 V akü bankasını şarj eden DC portatif jeneratör: maks. 1800 W, maks. 35 A. Çıkışı DC'dir, aküyü şarj eder; 220 V prizi yoktur. 220 V cihazlar akünüzden inverter ile çalışır.
 
@@ -27,13 +27,14 @@ KDV dahil fiyattır.
 
 💳 Kredi kartına 12 aya kadar taksit (vade farkı uygulanır) — ödeme sayfasında seçilir
 
-🚚 Kargo: **₺700** · Ürün + kargo: **₺27.900**
+🚚 Kargo: **₺700** · Ürün + kargo: **₺27.900** · 1–3 iş günü içinde kargoya verilir
 
 [🛒 Sepete ekle](https://www.gespaenerji.com/sepet.html)
 
 [⚡ Hemen satın al](https://www.gespaenerji.com/sepet.html)
 [💬 WhatsApp'tan sor](https://wa.me/905437434209?text=Merhaba%20GESPA%2C%20%22WEBESTEN%2048%20V%20DC%20Portatif%20Jenerat%C3%B6r%201800%20W%20(48%20V%20Ak%C3%BC%20Doldurur)%22%20(007)%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%20Adet%3A%201.%20https%3A%2F%2Fwww.gespaenerji.com%2Fwebesten-48v-dc-jenerator.html)
 
+- ⏱️ Ödemeniz hesabımıza geçtikten sonra kargoya veriliş: **1–3** iş günü.
 - 🔄 Cayma hakkı (mesafeli satış): **14** gün — anlaşmalı kargomuzla iade ücretsizdir.
 - 🔒 Güvenli ödeme: Garanti BBVA tami · her siparişe fatura
 - 🏷️ Marka: WEBESTEN
@@ -91,7 +92,7 @@ Değerler üreticinin (WEBESTEN) ürün sayfasından alınmıştır. Yakıt tür
 İnverter nedir? [GES Sözlüğü →](https://www.gespaenerji.com/sozluk.html#inverter)
 
 - Ürünler Türkiye'nin her iline anlaşmalı kargo ile gönderilir; teslimat için Antalya şartı yoktur.
-- Ürün şu an stokta yok; kargoya veriliş süresi ürün stoğa girdiğinde bu sayfada yazılır.
+- Ödemenin hesabımıza geçmesinden itibaren ürün 1–3 iş günü içinde kargoya verilir; kargo takip numarası WhatsApp'tan iletilir.
 - Kargo ücreti ürün fiyatına eklenir ve sepette ayrıca gösterilir; birden fazla üründe kargoda indirim uygulanır. Fiyatlara KDV dahildir.
 - Mesafeli satış mevzuatı gereği teslim tarihinden itibaren 14 gün içinde cayma hakkınız vardır; anlaşmalı kargo firmamızla yapılan iadede iade kargo bedeli bize, farklı bir kargo firması tercih edilirse alıcıya aittir.
 - Hasarlı veya ayıplı üründe tüm masraflar bize aittir — kargoyu teslim alırken paketi görevli önünde kontrol edin.
